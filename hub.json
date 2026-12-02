@@ -6,25 +6,37 @@
       "nome": "Calendário",
       "nota": "Reuniões, aprovações, sprints e lançamentos",
       "url": "calendario/",
-      "versao": "V1",
-      "atualizado": "2026-12-02",
-      "anteriores": []
+      "historico": [
+        {
+          "versao": "V1",
+          "data": "2026-12-02",
+          "nota": "Datas revistas: parte 1 a 3 dez, direção de arte a 16 dez, parte 2 a 18 dez, UI a 6 jan. CPD em aberto."
+        }
+      ]
     },
     {
       "nome": "Protótipo · Casa de São Lourenço",
       "nota": "Wireframes navegáveis do site da CSL",
       "url": "prototipos/csl/",
-      "versao": "V1",
-      "atualizado": "2026-12-02",
-      "anteriores": []
+      "historico": [
+        {
+          "versao": "V1",
+          "data": "2026-12-02",
+          "nota": "Primeira versão publicada."
+        }
+      ]
     },
     {
       "nome": "Protótipo · Casa das Penhas Douradas",
       "nota": "Wireframes navegáveis do site da CPD",
       "url": "prototipos/cpd/",
-      "versao": "V1",
-      "atualizado": "2026-12-02",
-      "anteriores": []
+      "historico": [
+        {
+          "versao": "V1",
+          "data": "2026-12-02",
+          "nota": "Primeira versão publicada."
+        }
+      ]
     }
   ],
   "apresentacoes": [
@@ -32,12 +44,25 @@
       "nome": "Protótipo CSL · parte 1",
       "data": "2026-12-03",
       "url": "prototipo-csl-1/",
-      "versao": "V1",
-      "anteriores": []
+      "historico": [
+        {
+          "versao": "V1",
+          "data": "2026-12-02",
+          "nota": "Preparada para a reunião de 3 dez."
+        }
+      ]
     }
   ],
-  "versao": "V3",
+  "versao": "V4",
   "registo": [
+    {
+      "versao": "V4",
+      "data": "2026-12-02",
+      "notas": [
+        "Micro mapa de versões em cada peça",
+        "«Projeto» passa a «Hub»"
+      ]
+    },
     {
       "versao": "V3",
       "data": "2026-12-02",
