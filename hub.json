@@ -36,8 +36,15 @@
       "anteriores": []
     }
   ],
-  "versao": "V2",
+  "versao": "V3",
   "registo": [
+    {
+      "versao": "V3",
+      "data": "2026-12-02",
+      "notas": [
+        "Botão «← Projeto» em todas as peças para regressar ao hub"
+      ]
+    },
     {
       "versao": "V2",
       "data": "2026-12-02",
