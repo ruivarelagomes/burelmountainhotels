@@ -1,6 +1,6 @@
 {
   "projeto": "Burel Mountain Hotels",
-  "subtitulo": "Novos sites da Casa de São Lourenço e da Casa das Penhas Douradas",
+  "subtitulo": "Novo site da Casa de São Lourenço",
   "links": [
     {
       "nome": "Calendário",
@@ -25,18 +25,6 @@
           "nota": "Primeira versão publicada."
         }
       ]
-    },
-    {
-      "nome": "Protótipo · Casa das Penhas Douradas",
-      "nota": "Wireframes navegáveis do site da CPD",
-      "url": "prototipos/cpd/",
-      "historico": [
-        {
-          "versao": "V1",
-          "data": "2026-12-02",
-          "nota": "Primeira versão publicada."
-        }
-      ]
     }
   ],
   "apresentacoes": [
@@ -53,8 +41,15 @@
       ]
     }
   ],
-  "versao": "V4",
+  "versao": "V5",
   "registo": [
+    {
+      "versao": "V5",
+      "data": "2026-12-02",
+      "notas": [
+        "Casa das Penhas Douradas escondida por agora"
+      ]
+    },
     {
       "versao": "V4",
       "data": "2026-12-02",
