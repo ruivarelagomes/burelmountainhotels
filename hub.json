@@ -5,24 +5,53 @@
     {
       "nome": "Calendário",
       "nota": "Reuniões, aprovações, sprints e lançamentos",
-      "url": "calendario/"
+      "url": "calendario/",
+      "versao": "V1",
+      "atualizado": "2026-12-02",
+      "anteriores": []
     },
     {
       "nome": "Protótipo · Casa de São Lourenço",
       "nota": "Wireframes navegáveis do site da CSL",
-      "url": "prototipos/csl/"
+      "url": "prototipos/csl/",
+      "versao": "V1",
+      "atualizado": "2026-12-02",
+      "anteriores": []
     },
     {
       "nome": "Protótipo · Casa das Penhas Douradas",
       "nota": "Wireframes navegáveis do site da CPD",
-      "url": "prototipos/cpd/"
+      "url": "prototipos/cpd/",
+      "versao": "V1",
+      "atualizado": "2026-12-02",
+      "anteriores": []
     }
   ],
   "apresentacoes": [
     {
       "nome": "Protótipo CSL · parte 1",
       "data": "2026-12-03",
-      "url": "prototipo-csl-1/"
+      "url": "prototipo-csl-1/",
+      "versao": "V1",
+      "anteriores": []
+    }
+  ],
+  "versao": "V2",
+  "registo": [
+    {
+      "versao": "V2",
+      "data": "2026-12-02",
+      "notas": [
+        "Protótipos navegáveis da CSL e da CPD juntos ao hub",
+        "Calendário: parte 1 a 3 dez, direção de arte a 16 dez, parte 2 a 18 dez, UI a 6 jan, design CSL fechado a 8 jan, CPD em aberto"
+      ]
+    },
+    {
+      "versao": "V1",
+      "data": "2026-12-02",
+      "notas": [
+        "Hub criado com o calendário e a apresentação do protótipo CSL parte 1"
+      ]
     }
   ]
 }

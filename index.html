@@ -46,6 +46,15 @@ h2{font-size:14px;font-weight:500;color:var(--mute);margin:0 0 12px}
 .idx .n{font-size:32px;font-weight:500;letter-spacing:-.02em}
 .idx .t{font-size:clamp(26px,3.4vw,38px);font-weight:300;letter-spacing:-.02em;line-height:1.1}
 .idx .t small{display:block;font-size:16px;letter-spacing:0;color:var(--mute);margin-top:6px}
+.ver{display:inline-block;font-size:12px;font-weight:500;letter-spacing:0;border-radius:100px;padding:1px 8px;margin-left:8px;vertical-align:4px;background:var(--ink);color:#fff}
+.old{font-size:14px;color:var(--mute);margin:-14px 0 0 72px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.old a{margin-right:12px}
+.log{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.log>li{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.log b{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:32px;line-height:1}
+.log b span{display:block;font:400 14px Heebo,sans-serif;color:var(--mute);text-transform:none;margin-top:6px}
+.log ul{margin:0;padding-left:18px;font-size:17px;font-weight:300}
+@media(max-width:760px){.log>li{grid-template-columns:minmax(0,1fr)}.old{margin-left:52px}}
 .idx .go{width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-size:20px;transition:background .2s,color .2s}
 .idx a:hover .go,.idx a:focus-visible .go{background:var(--red);border-color:var(--red);color:#fff}
 .idx a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
@@ -65,7 +74,7 @@ footer .in{display:flex;align-items:center;gap:12px;font-size:15px}
 </head>
 <body>
 <aside class="side" aria-label="Documento">
-  <div class="pills"><span class="pill">Projeto</span><span class="pill" id="pproj">Burel Mountain Hotels</span></div>
+  <div class="pills"><span class="pill">Projeto</span><span class="pill" id="pproj">Burel Mountain Hotels</span><span class="pill" id="pver">V1</span></div>
   <div class="for"><span>For Burel Mountain Hotels</span><img class="logo" src="logo.svg" width="32" height="32" alt="Casulo Studio"></div>
 </aside>
 <main>
@@ -84,6 +93,8 @@ footer .in{display:flex;align-items:center;gap:12px;font-size:15px}
       <ul class="idx" id="links"></ul>
       <h2>Apresentações</h2>
       <ul class="idx" id="decks"></ul>
+      <h2>Registo de alterações</h2>
+      <ol class="log" id="log"></ol>
     </div>
   </section>
   <footer class="band"><div class="in"><img class="logo" src="logo.svg" width="32" height="32" alt="">Casulo Studio</div></footer>
@@ -99,15 +110,18 @@ footer .in{display:flex;align-items:center;gap:12px;font-size:15px}
   const now = new Date();
   const hoje = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 
-  const item = (n, nome, nota, url, ext) =>
-    `<li><a href="${esc(url)}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="n">${n}</span><span class="t">${esc(nome)}${nota ? `<small>${esc(nota)}</small>` : ''}</span><span class="go" aria-hidden="true">${ext ? '↗' : '→'}</span></a></li>`;
+  const item = (n, nome, nota, url, ext, ver, ant) =>
+    `<li><a href="${esc(url)}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="n">${n}</span><span class="t">${esc(nome)}${ver ? `<span class="ver">${esc(ver)}</span>` : ''}${nota ? `<small>${esc(nota)}</small>` : ''}</span><span class="go" aria-hidden="true">${ext ? '↗' : '→'}</span></a>` +
+    (ant && ant.length ? `<p class="old">Versões anteriores: ${ant.map(a => `<a href="${esc(a.url)}">${esc(a.versao)}</a>`).join('')}</p>` : '') + `</li>`;
 
   fetch('hub.json').then(r => r.json()).then(H => {
     document.getElementById('sub').textContent = H.subtitulo || '';
-    document.getElementById('links').innerHTML = H.links.map((l, i) => item(i + 1, l.nome, l.nota, l.url, l.externo)).join('');
+    if (H.versao) document.getElementById('pver').textContent = H.versao;
+    document.getElementById('links').innerHTML = H.links.map((l, i) => item(i + 1, l.nome, [l.nota, l.atualizado ? `atualizado ${curto(l.atualizado)}` : ''].filter(Boolean).join(' · '), l.url, l.externo, l.versao, l.anteriores)).join('');
+    document.getElementById('log').innerHTML = (H.registo || []).map(r => `<li><b>${esc(r.versao)}<span>${dia(r.data)} ${curto(r.data)}</span></b><ul>${r.notas.map(x => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('');
     const ap = [...(H.apresentacoes || [])].sort((a, b) => b.data.localeCompare(a.data));
     document.getElementById('decks').innerHTML = ap.length
-      ? ap.map((a, i) => item(i + 1, a.nome, `${dia(a.data)} ${curto(a.data)}`, a.url)).join('')
+      ? ap.map((a, i) => item(i + 1, a.nome, `${dia(a.data)} ${curto(a.data)}`, a.url, false, a.versao, a.anteriores)).join('')
       : '<li style="padding:20px 0;color:#6f6f6f">Ainda sem apresentações.</li>';
   }).catch(() => {});
 
