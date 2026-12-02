@@ -41,8 +41,15 @@
       ]
     }
   ],
-  "versao": "V7",
+  "versao": "V8",
   "registo": [
+    {
+      "versao": "V8",
+      "data": "2026-12-02",
+      "notas": [
+        "Hub simplificado: «A seguir» numa faixa por baixo do título"
+      ]
+    },
     {
       "versao": "V7",
       "data": "2026-12-02",
