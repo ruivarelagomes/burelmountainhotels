@@ -20,6 +20,6 @@ Site estático (Vercel) com tudo o que o cliente vê:
    - `atualizado` → a data (`AAAA-MM-DD`);
    - `anteriores` → acrescentar `{"versao": "V1", "url": "arquivo/prototipo-csl/v1/"}`.
 4. **Registo:** acrescentar uma entrada no topo de `registo` em `hub.json` e subir o `versao` do hub.
-5. **Commit** com a versão na mensagem (ex.: `Protótipo CSL V2: …`) e tag `hub-vN`.
+5. **Commit** com a versão na mensagem (ex.: `Protótipo CSL V2: …`).
 
 O link da versão atual é sempre o mesmo; as antigas ficam acessíveis em "Versões anteriores".
