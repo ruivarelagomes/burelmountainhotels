@@ -98,6 +98,10 @@ h2.t{font-size:40px;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin
 .nav .count{min-width:72px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;background:#fff;border-radius:100px;padding:6px 10px}
 @media (prefers-reduced-motion:reduce){.s.on{animation:none}}
 .tp{display:none}
+.proto{display:inline-block;margin-top:40px;background:#F64040;color:#fff;font:500 18px/1 Heebo,sans-serif;padding:16px 24px;border-radius:100px;text-decoration:none}
+.proto:hover{background:#111}
+@media print{.proto{display:none}}
+.tp .tpbar a{color:#fff;background:#F64040;border-radius:100px;padding:8px 16px;text-decoration:none;font:500 15px Heebo,sans-serif}
 body.guiao{background:#111;color:#fff;overflow:auto}
 body.guiao .stage,body.guiao .nav,body.guiao .hub-back{display:none!important}
 body.guiao .tp{display:flex;position:relative;z-index:5;flex-direction:column;min-height:100vh;padding:32px 48px;gap:24px}
@@ -288,7 +292,7 @@ body.guiao .tp{display:flex;position:relative;z-index:5;flex-direction:column;mi
 </div></div>
 
 <div class="tp" aria-live="polite">
-  <div class="tpbar"><span><b id="tpTitle"></b> · <span id="tpCount"></span></span><span id="tpClock">00:00</span><span><button id="tpPrev">← Anterior</button> <button id="tpNext">Seguinte →</button></span></div>
+  <div class="tpbar"><span><b id="tpTitle"></b> · <span id="tpCount"></span></span><span id="tpClock">00:00</span><span><a id="tpProto" target="prototipo" hidden>Abrir no protótipo ↗</a> <button id="tpPrev">← Anterior</button> <button id="tpNext">Seguinte →</button></span></div>
   <p class="now" id="tpNow"></p>
   <p class="nx" id="tpNext2"></p>
 </div>
@@ -303,10 +307,10 @@ body.guiao .tp{display:flex;position:relative;z-index:5;flex-direction:column;mi
   const OBJ = {1:'Reservas diretas',2:'Valor da reserva',3:'Responder às hesitações',4:'O que torna a CSL especial',5:'Valorizar a Serra',6:'Gestão fácil'};
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const MOMENTS = [
-    {t:'Primeira impressão', q:'Um casal ouve falar da Casa de São Lourenço e chega ao site pela página do grupo.', p:['Landing do grupo','Homepage'], o:[4,5]},
-    {t:'Planear a visita', q:'Uma família pensa em três dias em fevereiro: como se chega, como é o inverno, o que há para fazer.', p:['Como chegar','O que fazer','À volta'], o:[3,5]},
-    {t:'Escolher e reservar', q:'O casal escolhe o quarto, encontra um programa de três noites e junta um jantar e uma massagem.', p:['Quartos','Programas','Juntar à estadia','Reserva'], o:[1,2], n:'O protótipo para na passagem para o motor de reservas: essa ligação ainda está em aberto.'},
-    {t:'Oferecer', q:'Alguém quer oferecer um jantar no Fatiga a um amigo.', p:['Gift Vouchers'], o:[2]}
+    {t:'Primeira impressão', q:'Um casal ouve falar da Casa de São Lourenço e chega ao site pela página do grupo.', p:['Landing do grupo','Homepage'], o:[4,5], u:'/prototipos/csl/#home'},
+    {t:'Planear a visita', q:'Uma família pensa em três dias em fevereiro: como se chega, como é o inverno, o que há para fazer.', p:['Como chegar','O que fazer','À volta'], o:[3,5], u:'/prototipos/csl/#como-chegar'},
+    {t:'Escolher e reservar', q:'O casal escolhe o quarto, encontra um programa de três noites e junta um jantar e uma massagem.', p:['Quartos','Programas','Juntar à estadia','Reserva'], o:[1,2], u:'/prototipos/csl/#quartos', n:'O protótipo para na passagem para o motor de reservas: essa ligação ainda está em aberto.'},
+    {t:'Oferecer', q:'Alguém quer oferecer um jantar no Fatiga a um amigo.', p:['Gift Vouchers'], o:[2], u:'/prototipos/csl/#vouchers'}
   ];
   const tpl = document.getElementById('moments');
   tpl.insertAdjacentHTML('beforebegin', MOMENTS.map((m, i) => `<section class="s task" aria-label="Momento ${i + 1}: ${esc(m.t)}"><div class="body">
@@ -314,6 +318,7 @@ body.guiao .tp{display:flex;position:relative;z-index:5;flex-direction:column;mi
     <p class="q">${esc(m.q)}</p>
     <div class="meta">${m.p.map(x => `<span class="tag f">${esc(x)}</span>`).join('')}${m.o.map(o => `<span class="tag r">${esc(OBJ[o])}</span>`).join('')}</div>
     ${m.n ? `<p class="note">${esc(m.n)}</p>` : ''}
+    <a class="proto" href="${m.u}" target="prototipo">Abrir no protótipo ↗</a>
   </div></section>`).join(''));
   tpl.remove();
 
@@ -361,6 +366,8 @@ body.guiao .tp{display:flex;position:relative;z-index:5;flex-direction:column;mi
       document.getElementById('tpTitle').textContent = slides[i].getAttribute('aria-label');
       document.getElementById('tpCount').textContent = `${i + 1} / ${slides.length}`;
       document.getElementById('tpNow').textContent = NOTES[i] || '';
+      const pr = slides[i].querySelector('a.proto'), tl = document.getElementById('tpProto');
+      tl.hidden = !pr; if (pr) tl.href = pr.getAttribute('href');
       document.getElementById('tpNext2').textContent = slides[i + 1] ? `A seguir: ${slides[i + 1].getAttribute('aria-label')}` : 'Fim';
     }
   };
