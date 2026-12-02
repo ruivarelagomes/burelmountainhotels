@@ -41,8 +41,15 @@
       ]
     }
   ],
-  "versao": "V9",
+  "versao": "V10",
   "registo": [
+    {
+      "versao": "V10",
+      "data": "2026-12-02",
+      "notas": [
+        "Formulário de feedback novo, com tom mais aberto"
+      ]
+    },
     {
       "versao": "V9",
       "data": "2026-12-02",
@@ -113,7 +120,7 @@
     {
       "nome": "Protótipo CSL · parte 1",
       "prazo": "2026-12-10",
-      "url": "https://docs.google.com/forms/d/e/1FAIpQLSc4XgYibxQWRVVnbk9y5pzIQX26MmBf8Nf2cOlBjDHat0KuDA/viewform"
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLScoLvYE-6bSuuyTPnmn_YMTZWHxR-NAHu1SjP2ZD8unO0BkDw/viewform"
     }
   ]
 }
