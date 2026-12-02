@@ -66,7 +66,7 @@ h2.t{font-size:40px;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin
 .cols h3.r{color:var(--red)}
 .note{margin-top:32px;font-size:17px;color:var(--mute)}
 /* task */
-.task .num{font-size:120px;color:var(--red);margin-bottom:28px}
+.task .num{font-size:88px;color:var(--red);margin-bottom:28px}
 .task .q{font-size:52px;font-weight:300;letter-spacing:-.02em;line-height:1.12;max-width:1000px}
 .meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px}
 .tag{border-radius:100px;padding:8px 20px;font-size:17px;border:1px solid var(--ink);white-space:nowrap}
@@ -97,6 +97,16 @@ h2.t{font-size:40px;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin
 .nav button:disabled{opacity:.3;cursor:default;background:#fff;color:var(--ink)}
 .nav .count{min-width:72px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;background:#fff;border-radius:100px;padding:6px 10px}
 @media (prefers-reduced-motion:reduce){.s.on{animation:none}}
+.tp{display:none}
+body.guiao{background:#111;color:#fff;overflow:auto}
+body.guiao .stage,body.guiao .nav,body.guiao .hub-back{display:none!important}
+body.guiao .tp{display:flex;position:relative;z-index:5;flex-direction:column;min-height:100vh;padding:32px 48px;gap:24px}
+.tp .tpbar{display:flex;justify-content:space-between;align-items:center;font-size:16px;color:#aaa;gap:16px;flex-wrap:wrap}
+.tp .tpbar b{color:#F64040;font-weight:500}
+.tp .tpbar button{background:none;border:1px solid #555;color:#fff;border-radius:100px;padding:8px 16px;font:500 15px Heebo,sans-serif;cursor:pointer}
+.tp .now{font-size:clamp(28px,3.4vw,46px);line-height:1.35;font-weight:300;max-width:34ch;flex:1}
+.tp .now em{font-style:normal;color:#F64040;font-size:.6em;display:block;margin-bottom:8px}
+.tp .nx{font-size:18px;color:#888;border-top:1px solid #333;padding-top:16px}
 @media print{
   @page{size:1400px 800px;margin:0}
   body{background:#fff;overflow:visible}
@@ -127,17 +137,16 @@ h2.t{font-size:40px;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin
   <div class="body"><div class="idx">
     <h1 class="cap">Index</h1>
     <ul class="list">
-      <li><span><b>1</b>O que decidimos hoje</span><small>5 min</small></li>
+      <li><span><b>1</b>O que vamos ver hoje</span><small>5 min</small></li>
       <li><span><b>2</b>Os vossos objetivos</span><small>5 min</small></li>
-      <li><span><b>3</b>Tarefas no protótipo</span><small>35 min</small></li>
-      <li><span><b>4</b>Decisões que já tomámos</span><small>10 min</small></li>
-      <li><span><b>5</b>Feedback e próximos passos</span><small>5 min</small></li>
+      <li><span><b>3</b>Quatro momentos do hóspede</span><small>40 min</small></li>
+      <li><span><b>4</b>Para fechar</span><small>10 min</small></li>
     </ul>
   </div></div>
 </section>
 
 <!-- 3 · separador 01 -->
-<section class="s dark" aria-label="01 O que decidimos hoje"><div class="body sep"><span class="cap n">01</span><h2>O que<br>decidimos hoje</h2></div></section>
+<section class="s dark" aria-label="01 O que vamos ver hoje"><div class="body sep"><span class="cap n">01</span><h2>O que vamos<br>ver hoje</h2></div></section>
 
 <!-- 4 · hoje / fora -->
 <section class="s" aria-label="Âmbito da reunião">
@@ -156,7 +165,7 @@ h2.t{font-size:40px;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin
           <li><span>Cores e tipografia</span></li>
           <li><span>Fotografia final</span></li>
           <li><span>Textos finais</span></li>
-          <li><span>Parte 2: Restaurante, Spa, Actividades, A Casa<span class="sub">Apresentada a 18 de dezembro.</span></span></li>
+          <li><span>Parte 2: Restaurante, Spa, Atividades, A Casa<span class="sub">Apresentada a 18 de dezembro.</span></span></li>
         </ul>
         <p class="note">A direção de arte é apresentada a 16 de dezembro.</p></div>
     </div>
@@ -218,32 +227,24 @@ h2.t{font-size:40px;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin
 </section>
 
 <!-- 8 · separador 03 -->
-<section class="s dark" aria-label="03 Tarefas no protótipo"><div class="body sep"><span class="cap n">03</span><h2>Tarefas no<br>protótipo</h2></div></section>
+<section class="s dark" aria-label="03 Quatro momentos do hóspede"><div class="body sep"><span class="cap n">03</span><h2>Quatro momentos<br>do hóspede</h2></div></section>
 
-<!-- 9 · como funciona -->
-<section class="s" aria-label="Como funcionam as tarefas">
+<section class="s" aria-label="Os quatro momentos">
   <div class="body">
-    <h2 class="t">Cada tarefa está ligada a um objetivo</h2>
-    <div class="steps">
-      <p class="step"><span class="cap">01</span>Lemos a tarefa e o objetivo que ela testa</p>
-      <p class="step"><span class="cap">02</span>Fazemos a tarefa no protótipo, como um hóspede</p>
-      <p class="step"><span class="cap">03</span>Respondem às perguntas-guia</p>
-    </div>
-    <h3 style="font-size:16px;font-weight:500;margin-bottom:10px">Perguntas-guia</h3>
-    <ul class="list tight">
-      <li><span>O que esperavam encontrar aqui?</span></li>
-      <li><span>Conseguiram fazer o que queriam? Onde hesitaram?</span></li>
-      <li><span>O que vos preocupa nisto, pensando no hóspede?</span></li>
-      <li><span>O que gostariam de ver aqui que não está?</span></li>
+    <h2 class="t">Vamos percorrer o site como um hóspede</h2>
+    <ul class="list">
+      <li><span><b>1</b>Primeira impressão<span class="sub">Landing do grupo, Homepage</span></span></li>
+      <li><span><b>2</b>Planear a visita<span class="sub">A Serra: Como chegar, O que fazer, À volta</span></span></li>
+      <li><span><b>3</b>Escolher e reservar<span class="sub">Quartos, Programas, Juntar à estadia, passagem para a reserva</span></span></li>
+      <li><span><b>4</b>Oferecer<span class="sub">Gift Vouchers</span></span></li>
     </ul>
   </div>
 </section>
 
-<!-- tarefas parte 1 (geradas) -->
-<template id="tasks1"></template>
+<!-- momentos (gerados) -->
+<template id="moments"></template>
 
-<!-- 18 · separador 04 -->
-<section class="s dark" aria-label="04 Decisões que já tomámos"><div class="body sep"><span class="cap n">04</span><h2>Decisões que<br>já tomámos</h2></div></section>
+<section class="s dark" aria-label="04 Para fechar"><div class="body sep"><span class="cap n">04</span><h2>Para fechar</h2></div></section>
 
 <!-- 19 · decisões -->
 <section class="s" aria-label="Decisões">
@@ -262,7 +263,7 @@ h2.t{font-size:40px;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin
 </section>
 
 <!-- 20 · separador 05 -->
-<section class="s dark" aria-label="05 Feedback e próximos passos"><div class="body sep"><span class="cap n">05</span><h2>Feedback e<br>próximos passos</h2></div></section>
+
 
 <!-- 21 · calendário -->
 <section class="s" aria-label="Próximos passos">
@@ -274,29 +275,23 @@ h2.t{font-size:40px;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin
       <div class="r"><div class="lab">Versão ajustada<span>sex 11 dez</span></div><div class="track"><span class="bar" style="left:52%">Uma ronda de ajustes</span></div></div>
       <div class="r"><div class="lab">Aprovação<span>até seg 14 dez</span></div><div class="track"><span class="bar k" style="left:72%">Confirmação para avançar</span></div></div>
     </div>
-    <p class="note">A seguir: direção de arte da CSL, qua 16 dez · protótipo CSL parte 2, sex 18 dez.</p>
-    <p class="note">Formulário de feedback: no hub do projeto, botão «Dar feedback».</p>
+    <p class="note">O vosso feedback segue por escrito, no formulário do hub, até qui 10 dez.<br>A seguir: direção de arte da CSL, qua 16 dez · protótipo CSL parte 2, sex 18 dez.</p>
   </div>
 </section>
 
 <!-- 22 · regras -->
-<section class="s" aria-label="Como vamos trabalhar juntos">
-  <div class="body">
-    <h2 class="t">Como vamos trabalhar juntos</h2>
-    <ul class="list tight">
-      <li><span><b>1</b>Digam-nos o que sentem<span class="sub">O que funciona, o que vos deixa dúvidas, o que gostariam de ver.</span></span></li>
-      <li><span><b>2</b>Feedback por escrito, no formulário<span class="sub">Até quinta-feira, 10 de dezembro.</span></span></li>
-      <li><span><b>3</b>Um só formulário para a equipa</span></li>
-      <li><span><b>4</b>Uma ronda de ajustes por parte</span></li>
-    </ul>
-  </div>
-</section>
+
 
 <!-- 23 · final -->
 <section class="s final" aria-label="Perguntas"><h2 class="cap">Perguntas?</h2></section>
 
 </div></div>
 
+<div class="tp" aria-live="polite">
+  <div class="tpbar"><span><b id="tpTitle"></b> · <span id="tpCount"></span></span><span id="tpClock">00:00</span><span><button id="tpPrev">← Anterior</button> <button id="tpNext">Seguinte →</button></span></div>
+  <p class="now" id="tpNow"></p>
+  <p class="nx" id="tpNext2"></p>
+</div>
 <nav class="nav" aria-label="Navegação">
   <button id="prev" aria-label="Slide anterior">←</button>
   <span class="count" id="count">1 / 1</span>
@@ -306,34 +301,48 @@ h2.t{font-size:40px;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin
 <script>
 {
   const OBJ = {1:'Reservas diretas',2:'Valor da reserva',3:'Responder às hesitações',4:'O que torna a CSL especial',5:'Valorizar a Serra',6:'Gestão fácil'};
-  const TASKS1 = [
-    {q:'Em 10 segundos na Homepage, digam o que torna a CSL diferente de outro hotel de 5 estrelas.', p:'Homepage', o:[4]},
-    {q:'Descubram quanto tempo demora a chegar do Porto e como é o acesso no inverno.', p:'A Serra › Como chegar', o:[3]},
-    {q:'Planeiem três dias em fevereiro: o que fariam?', p:'A Serra › O que fazer, À volta', o:[3,5]},
-    {q:'Escolham um quarto para um casal e expliquem porquê esse.', p:'Quartos, Detalhe Quarto', o:[1]},
-    {q:'Encontrem um programa de 3 noites e cheguem ao passo de reserva.', p:'Programas, Detalhe Programa, flow de reserva', o:[1,2], n:'O protótipo para na passagem para o motor de reservas: essa ligação ainda está em aberto.'},
-    {q:'A partir do quarto escolhido, juntem um jantar e uma massagem à estadia.', p:'Detalhe Quarto › Juntar à estadia', o:[2]},
-    {q:'Ofereçam um jantar a alguém.', p:'Gift Vouchers', o:[2]},
-    {q:'A partir da página do grupo, cheguem à CSL e expliquem a ligação à CPD e à Burel Factory.', p:'Landing do grupo, navegação', o:[5]}
-  ];
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const render = (id, list, off) => {
-  const tpl = document.getElementById(id);
-  const html = list.map((t, k) => { const i = k + off; return `<section class="s task" aria-label="Tarefa ${i + 1}"><div class="body">
-    <p class="cap num">Tarefa ${String(i + 1).padStart(2, '0')}</p>
-    <p class="q">${esc(t.q)}</p>
-    <div class="meta"><span class="tag f">${esc(t.p)}</span>${t.o.map(o => `<span class="tag r">Objetivo ${o} · ${esc(OBJ[o])}</span>`).join('')}</div>
-    ${t.n ? `<p class="note">${esc(t.n)}</p>` : ''}
-  </div></section>`; }).join('');
-  tpl.insertAdjacentHTML('beforebegin', html);
+  const MOMENTS = [
+    {t:'Primeira impressão', q:'Um casal ouve falar da Casa de São Lourenço e chega ao site pela página do grupo.', p:['Landing do grupo','Homepage'], o:[4,5]},
+    {t:'Planear a visita', q:'Uma família pensa em três dias em fevereiro: como se chega, como é o inverno, o que há para fazer.', p:['Como chegar','O que fazer','À volta'], o:[3,5]},
+    {t:'Escolher e reservar', q:'O casal escolhe o quarto, encontra um programa de três noites e junta um jantar e uma massagem.', p:['Quartos','Programas','Juntar à estadia','Reserva'], o:[1,2], n:'O protótipo para na passagem para o motor de reservas: essa ligação ainda está em aberto.'},
+    {t:'Oferecer', q:'Alguém quer oferecer um jantar no Fatiga a um amigo.', p:['Gift Vouchers'], o:[2]}
+  ];
+  const tpl = document.getElementById('moments');
+  tpl.insertAdjacentHTML('beforebegin', MOMENTS.map((m, i) => `<section class="s task" aria-label="Momento ${i + 1}: ${esc(m.t)}"><div class="body">
+    <p class="cap num">Momento ${String(i + 1).padStart(2, '0')} · ${esc(m.t)}</p>
+    <p class="q">${esc(m.q)}</p>
+    <div class="meta">${m.p.map(x => `<span class="tag f">${esc(x)}</span>`).join('')}${m.o.map(o => `<span class="tag r">${esc(OBJ[o])}</span>`).join('')}</div>
+    ${m.n ? `<p class="note">${esc(m.n)}</p>` : ''}
+  </div></section>`).join(''));
   tpl.remove();
-  };
-  render('tasks1', TASKS1, 0);
 
   const side = dark => `<div class="side" aria-hidden="true"><div class="pills"><span class="pill">Protótipo CSL · parte 1</span><span class="pill">3 dezembro 2026</span></div><div class="foot"><span>Burel Mountain Hotels</span><span>For</span><img src="logo.svg" alt=""></div></div>`;
   const slides = [...document.querySelectorAll('.s')];
   slides.forEach(s => { if (!s.classList.contains('cover') && !s.classList.contains('final')) s.insertAdjacentHTML('afterbegin', side()); });
 
+  const NOTES = [
+    'Boa tarde a todos e obrigado por estarem aqui. Hoje mostramos a primeira parte do protótipo do novo site da Casa de São Lourenço. A ideia é percorrermos juntos o site como se fôssemos hóspedes.',
+    'Temos cerca de uma hora. Começamos por enquadrar o que vamos ver e relembrar os vossos objetivos. A maior parte do tempo é a navegar, em quatro momentos do hóspede. No fim, o que já está decidido e os próximos passos.',
+    'Primeiro, o que vamos ver hoje.',
+    'Hoje olhamos para a experiência: como o site está organizado e como o hóspede chega do primeiro contacto até à reserva. Cores, tipografia, fotografia e textos finais vêm depois. A parte 2, com restaurante, spa, atividades e a Casa, apresentamos a 18 de dezembro.',
+    'Vão ver um protótipo cinzento, de propósito. As caixas marcam lugares, não o desenho final. Assim a conversa fica no que interessa nesta fase: o hóspede encontra o que procura? O visual entra com a direção de arte, a 16 de dezembro.',
+    'Antes de navegar, os vossos objetivos.',
+    'Isto é o que nos disseram no questionário inicial: reservas diretas, valor por reserva, responder às dúvidas do hóspede, transmitir num instante o que torna a Casa especial, valorizar a Serra e uma gestão fácil para a equipa. É contra isto que vamos olhar para cada página.',
+    'E estas são as hesitações que nos descreveram: a distância, o isolamento, o que fazer, o preço e perceber a real qualidade. O site deve responder mostrando, mais do que explicando. Vão ver isso ao longo do percurso.',
+    'Agora, o protótipo. Vou navegar eu. Interrompam sempre que quiserem.',
+    'Organizámos a visita em quatro momentos: a primeira impressão, planear a visita, escolher e reservar, e oferecer. Em cada um conto a história de um hóspede e mostro o caminho.',
+    '[Abrir o protótipo na página do grupo.] Um casal ouve falar da Casa e chega pela página do grupo. Reparem como passa para a CSL e no que vê nos primeiros segundos: o panorama, a Serra. Pergunta para a sala: isto diz-vos o que torna a Casa diferente?',
+    '[A Serra › Como chegar.] Uma família pensa em três dias em fevereiro. Primeiro, como se chega e como é o inverno. Depois, o que fazer e o que há à volta. É aqui que respondemos à distância e ao isolamento. Pergunta: falta alguma coisa que os hóspedes vos perguntam sempre?',
+    '[Quartos, depois Programas.] O casal escolhe o quarto, encontra um programa de três noites e junta um jantar e uma massagem. O protótipo para no momento em que passa para o motor de reservas: essa ligação ainda está em aberto. Pergunta: o caminho até reservar é claro?',
+    '[Gift Vouchers.] Por fim, alguém quer oferecer um jantar no Fatiga. Os vouchers são a única coisa que se compra diretamente no site. Pergunta: há outras ofertas que gostariam de ter aqui?',
+    'Para fechar, duas coisas rápidas.',
+    'Isto ficou decidido nas reuniões anteriores, por isso hoje não voltamos a discutir: reservas pelo motor externo, vouchers como único produto, mesa por telefone ou email, a Serra como primeiro item do menu, os logos, as avaliações e os quatro idiomas.',
+    'Hoje recolhemos as primeiras impressões. Até quinta, dia 10, o feedback segue por escrito, no formulário que está no hub, e basta um formulário para a equipa. Fazemos uma ronda de ajustes e pedimos a confirmação para avançar até dia 14. Entretanto, direção de arte a 16 e parte 2 a 18.',
+    'Perguntas? [Abrir espaço e anotar tudo.] Obrigado a todos.'
+  ];
+  const GUIAO = new URLSearchParams(location.search).has('guiao');
+  let ch = null; try { ch = new BroadcastChannel('csl-p1'); } catch (e) {}
   const deck = document.getElementById('deck');
   const fit = () => { const k = Math.min(innerWidth / 1400, innerHeight / 800); deck.style.transform = `scale(${k})`; };
   addEventListener('resize', fit); fit();
@@ -345,8 +354,25 @@ h2.t{font-size:40px;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin
     slides.forEach((s, k) => s.classList.toggle('on', k === i));
     count.textContent = `${i + 1} / ${slides.length}`;
     prev.disabled = i === 0; next.disabled = i === slides.length - 1;
-    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+    try { history.replaceState(null, '', (GUIAO ? '?guiao' : '') + '#' + (i + 1)); } catch (e) {}
+    if (!quiet && ch) ch.postMessage({ i });
+    quiet = false;
+    if (GUIAO) {
+      document.getElementById('tpTitle').textContent = slides[i].getAttribute('aria-label');
+      document.getElementById('tpCount').textContent = `${i + 1} / ${slides.length}`;
+      document.getElementById('tpNow').textContent = NOTES[i] || '';
+      document.getElementById('tpNext2').textContent = slides[i + 1] ? `A seguir: ${slides[i + 1].getAttribute('aria-label')}` : 'Fim';
+    }
   };
+  let quiet = false;
+  if (ch) ch.onmessage = e => { if (typeof e.data.i === 'number' && e.data.i !== i) { quiet = true; go(e.data.i); } };
+  if (GUIAO) {
+    document.body.classList.add('guiao');
+    document.getElementById('tpPrev').addEventListener('click', () => go(i - 1));
+    document.getElementById('tpNext').addEventListener('click', () => go(i + 1));
+    const t0 = Date.now();
+    setInterval(() => { const sec = Math.floor((Date.now() - t0) / 1000); document.getElementById('tpClock').textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }, 1000);
+  }
   prev.addEventListener('click', () => go(i - 1));
   next.addEventListener('click', () => go(i + 1));
   addEventListener('keydown', e => {
@@ -354,6 +380,7 @@ h2.t{font-size:40px;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin
     else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); }
     else if (e.key === 'Home') go(0);
     else if (e.key === 'End') go(slides.length - 1);
+    else if ((e.key === 'g' || e.key === 'G') && !GUIAO) { try { window.open(location.pathname + '?guiao#' + (i + 1), 'guiao', 'width=1100,height=700'); } catch (err) {} }
     else if (e.key === 'f' || e.key === 'F') { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (err) {} }
   });
   const start = parseInt(location.hash.slice(1), 10);
@@ -361,6 +388,6 @@ h2.t{font-size:40px;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin
 }
 </script>
 <a class="hub-back" href="/" aria-label="Voltar ao hub">← Hub</a>
-<style>.hub-back{position:fixed;left:16px;bottom:16px;z-index:2147483000;background:#111;color:#fff;font:500 14px/1 Heebo,system-ui,-apple-system,sans-serif;padding:12px 16px;border-radius:100px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}.hub-back:hover{background:#F64040}.hub-back:focus-visible{outline:2px solid #F64040;outline-offset:2px}@media print{.hub-back{display:none}}</style>
+<style>.hub-back{position:fixed;left:auto;right:20px;top:16px;bottom:auto;z-index:2147483000;background:#111;color:#fff;font:500 14px/1 Heebo,system-ui,-apple-system,sans-serif;padding:12px 16px;border-radius:100px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}.hub-back:hover{background:#F64040}.hub-back:focus-visible{outline:2px solid #F64040;outline-offset:2px}@media print{.hub-back{display:none}}</style>
 </body>
 </html>
