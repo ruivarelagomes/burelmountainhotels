@@ -292,7 +292,7 @@ body.guiao .tp{display:flex;position:relative;z-index:5;flex-direction:column;mi
 </div></div>
 
 <div class="tp" aria-live="polite">
-  <div class="tpbar"><span><b id="tpTitle"></b> · <span id="tpCount"></span></span><span id="tpClock">00:00</span><span><a id="tpProto" target="prototipo" hidden>Abrir no protótipo ↗</a> <button id="tpPrev">← Anterior</button> <button id="tpNext">Seguinte →</button></span></div>
+  <div class="tpbar"><span><b id="tpTitle"></b> · <span id="tpCount"></span></span><span id="tpClock">00:00</span><span><a id="tpProto" href="#" hidden>Abrir no protótipo ↗</a> <button id="tpPrev">← Anterior</button> <button id="tpNext">Seguinte →</button></span></div>
   <p class="now" id="tpNow"></p>
   <p class="nx" id="tpNext2"></p>
 </div>
@@ -318,7 +318,7 @@ body.guiao .tp{display:flex;position:relative;z-index:5;flex-direction:column;mi
     <p class="q">${esc(m.q)}</p>
     <div class="meta">${m.p.map(x => `<span class="tag f">${esc(x)}</span>`).join('')}${m.o.map(o => `<span class="tag r">${esc(OBJ[o])}</span>`).join('')}</div>
     ${m.n ? `<p class="note">${esc(m.n)}</p>` : ''}
-    <a class="proto" href="${m.u}" target="prototipo">Abrir no protótipo ↗</a>
+    <a class="proto" href="${m.u}" data-u="${m.u}">Abrir no protótipo ↗</a>
   </div></section>`).join(''));
   tpl.remove();
 
@@ -367,15 +367,21 @@ body.guiao .tp{display:flex;position:relative;z-index:5;flex-direction:column;mi
       document.getElementById('tpCount').textContent = `${i + 1} / ${slides.length}`;
       document.getElementById('tpNow').textContent = NOTES[i] || '';
       const pr = slides[i].querySelector('a.proto'), tl = document.getElementById('tpProto');
-      tl.hidden = !pr; if (pr) tl.href = pr.getAttribute('href');
+      tl.hidden = !pr; if (pr) tl.dataset.u = pr.dataset.u;
       document.getElementById('tpNext2').textContent = slides[i + 1] ? `A seguir: ${slides[i + 1].getAttribute('aria-label')}` : 'Fim';
     }
   };
   let quiet = false;
-  if (ch) ch.onmessage = e => { if (typeof e.data.i === 'number' && e.data.i !== i) { quiet = true; go(e.data.i); } };
+  const protoUrl = u => { const [path, h] = u.split('#'); return `${path}?apresentacao=${i + 1}#${h || ''}`; };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a.proto'); if (!a) return;
+    e.preventDefault(); location.href = protoUrl(a.dataset.u);
+  });
+  if (ch) ch.onmessage = e => { if (e.data.open && !GUIAO) { location.href = e.data.open; return; } if (typeof e.data.i === 'number' && e.data.i !== i) { quiet = true; go(e.data.i); } };
   if (GUIAO) {
     document.body.classList.add('guiao');
     document.getElementById('tpPrev').addEventListener('click', () => go(i - 1));
+    document.getElementById('tpProto').addEventListener('click', e => { e.preventDefault(); if (ch) ch.postMessage({ open: protoUrl(e.currentTarget.dataset.u) }); });
     document.getElementById('tpNext').addEventListener('click', () => go(i + 1));
     const t0 = Date.now();
     setInterval(() => { const sec = Math.floor((Date.now() - t0) / 1000); document.getElementById('tpClock').textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }, 1000);
