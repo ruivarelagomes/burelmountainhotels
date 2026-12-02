@@ -10,7 +10,7 @@
         {
           "versao": "V1",
           "data": "2026-12-02",
-          "nota": "Datas revistas; CPD em aberto."
+          "nota": "Datas revistas."
         }
       ]
     },
@@ -41,8 +41,15 @@
       ]
     }
   ],
-  "versao": "V5",
+  "versao": "V6",
   "registo": [
+    {
+      "versao": "V6",
+      "data": "2026-12-02",
+      "notas": [
+        "Registo de alterações sai do hub; entra «A seguir» com as próximas entregas"
+      ]
+    },
     {
       "versao": "V5",
       "data": "2026-12-02",

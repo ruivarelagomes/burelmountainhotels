@@ -53,7 +53,11 @@
           "nome": "Protótipo CSL · parte 1",
           "feito": false
         }
-      ]
+      ],
+      "feedback": {
+        "data": "2026-12-10",
+        "feito": false
+      }
     },
     {
       "data": "2026-12-16",
@@ -81,7 +85,11 @@
           "nome": "Protótipo CSL · parte 2",
           "feito": false
         }
-      ]
+      ],
+      "feedback": {
+        "data": "2027-01-04",
+        "feito": false
+      }
     },
     {
       "data": "2027-01-06",
