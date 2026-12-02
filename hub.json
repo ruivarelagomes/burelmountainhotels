@@ -41,8 +41,15 @@
       ]
     }
   ],
-  "versao": "V6",
+  "versao": "V7",
   "registo": [
+    {
+      "versao": "V7",
+      "data": "2026-12-02",
+      "notas": [
+        "«A seguir» dinâmico: progresso da fase de design, faixa das próximas 6 semanas e contagem decrescente"
+      ]
+    },
     {
       "versao": "V6",
       "data": "2026-12-02",
