@@ -41,8 +41,15 @@
       ]
     }
   ],
-  "versao": "V8",
+  "versao": "V9",
   "registo": [
+    {
+      "versao": "V9",
+      "data": "2026-12-02",
+      "notas": [
+        "Botão «Dar feedback» ligado ao formulário da parte 1"
+      ]
+    },
     {
       "versao": "V8",
       "data": "2026-12-02",
@@ -100,6 +107,13 @@
       "notas": [
         "Hub criado com o calendário e a apresentação do protótipo CSL parte 1"
       ]
+    }
+  ],
+  "feedback": [
+    {
+      "nome": "Protótipo CSL · parte 1",
+      "prazo": "2026-12-10",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSc4XgYibxQWRVVnbk9y5pzIQX26MmBf8Nf2cOlBjDHat0KuDA/viewform"
     }
   ]
 }

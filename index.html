@@ -53,6 +53,12 @@ h1.cap{font-size:clamp(56px,8vw,120px)}
 .next li.first .rel{color:var(--red);font-weight:500}
 .next li.first .d{color:var(--red)}
 .next .all{display:inline-block;margin-top:18px;font-size:14px}
+.fb{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;margin-top:28px;padding:20px 24px;background:var(--pink)}
+.fb p{font-size:18px;font-weight:300}
+.fb p b{font-weight:500}
+.fb a{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;padding:12px 20px;border-radius:100px;white-space:nowrap}
+.fb a:hover,.fb a:focus-visible{background:var(--red)}
+.next .w a{color:inherit}
 @media (prefers-reduced-motion:reduce){.next .bar i{animation:none}}
 h2{font-size:14px;font-weight:500;color:var(--mute);margin:0 0 12px}
 .idx{list-style:none;margin:0 0 56px;padding:0;border-top:1px solid var(--rule)}
@@ -97,6 +103,7 @@ footer .in{display:flex;align-items:center;gap:12px;font-size:15px}
       <h1 class="cap" id="title">Burel<br>Mountain Hotels</h1>
       <p class="sub" id="sub"></p>
       <div class="next" id="next" aria-live="polite"></div>
+      <div id="fb"></div>
     </div>
   </section>
   <section class="band" style="padding-top:0">
@@ -130,7 +137,11 @@ footer .in{display:flex;align-items:center;gap:12px;font-size:15px}
       (old.length ? `<p class="old">Versões anteriores:${old.map(v => `<a href="${esc(v.url)}">${esc(v.versao)}</a>`).join('')}</p>` : '') + `</li>`;
   };
 
-  fetch('hub.json').then(r => r.json()).then(H => {
+  let FB = [];
+  const hubP = fetch('hub.json').then(r => r.json());
+  hubP.then(H => {
+    FB = (H.feedback || []).filter(f => f.prazo >= hoje);
+    document.getElementById('fb').innerHTML = FB.map(f => `<div class="fb"><p><b>O vosso feedback</b> · ${esc(f.nome)} · até ${dia(f.prazo)} ${curto(f.prazo)}</p><a href="${esc(f.url)}" target="_blank" rel="noopener">Dar feedback <span aria-hidden="true">↗</span></a></div>`).join('');
     document.getElementById('sub').textContent = H.subtitulo || '';
     if (H.versao) document.getElementById('pver').textContent = H.versao;
     document.getElementById('links').innerHTML = H.links.map((l, i) => item(i + 1, l.nome, l.nota, l.url, l.externo, l.historico)).join('');
@@ -141,12 +152,13 @@ footer .in{display:flex;align-items:center;gap:12px;font-size:15px}
   }).catch(() => {});
 
   /* o que vem a seguir, a partir do calendário (sem a CPD, escondida por agora) */
-  fetch('calendario/data.json').then(r => r.json()).then(D => {
+  Promise.all([fetch('calendario/data.json').then(r => r.json()), hubP.catch(() => ({}))]).then(([D, H]) => {
+    const fbs = (H.feedback || []);
     const ev = [];
     const hidden = h => h === 'CPD';
     D.reunioes.filter(r => !hidden(r.hotel)).forEach(r => {
       ev.push({ data: r.data, f: r.feito, k: 's', who: 'Reunião', txt: r.tema });
-      if (r.feedback) ev.push({ data: r.feedback.data, f: r.feedback.feito, k: 'c', who: 'Do vosso lado', txt: `Feedback · ${r.tema}` });
+      if (r.feedback) { const fl = fbs.find(f => f.nome === r.tema); ev.push({ data: r.feedback.data, f: r.feedback.feito, k: 'c', who: 'Do vosso lado', txt: `Feedback · ${r.tema}`, url: fl && fl.url }); }
       r.aprovacoes.forEach(a => ev.push({ data: a.data, f: a.feito, k: 'c', who: 'Do vosso lado', txt: `Aprovação · ${a.nome}` }));
     });
     D.sprints.filter(s => !hidden(s.hotel)).forEach(s => s.datas.forEach(x => {
@@ -172,7 +184,7 @@ footer .in{display:flex;align-items:center;gap:12px;font-size:15px}
       bar = `<div class="bar" role="img" aria-label="${Math.round(p * 100)}% da fase de design"><i style="--p:${(p * 100).toFixed(1)}%"></i></div>`;
     }
     const next = open.slice(0, 3);
-    const list = next.length ? `<ol>${next.map((e, i) => `<li class="${i === 0 ? 'first' : ''}"><span class="rel">${rel(e.data)}</span><span class="d">${dia(e.data)} ${curto(e.data)}</span><span class="w"><span class="k ${e.k}">${esc(e.who)}</span><br>${esc(e.txt)}</span></li>`).join('')}</ol>` : '<p style="padding:22px 0">Sem entregas por fazer.</p>';
+    const list = next.length ? `<ol>${next.map((e, i) => `<li class="${i === 0 ? 'first' : ''}"><span class="rel">${rel(e.data)}</span><span class="d">${dia(e.data)} ${curto(e.data)}</span><span class="w"><span class="k ${e.k}">${esc(e.who)}</span><br>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.txt)} ↗</a>` : esc(e.txt)}</span></li>`).join('')}</ol>` : '<p style="padding:22px 0">Sem entregas por fazer.</p>';
     el.innerHTML = `<div class="top"><h3>A seguir</h3>${ph}</div>${bar}${list}<a class="all" href="calendario/">Ver calendário completo</a>`;
   }).catch(() => {});
 }
