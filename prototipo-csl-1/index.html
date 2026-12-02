@@ -110,6 +110,12 @@ body.guiao .tp{display:flex;position:relative;z-index:5;flex-direction:column;mi
 .tp .tpbar button{background:none;border:1px solid #555;color:#fff;border-radius:100px;padding:8px 16px;font:500 15px Heebo,sans-serif;cursor:pointer}
 .tp .now{font-size:clamp(28px,3.4vw,46px);line-height:1.35;font-weight:300;max-width:34ch;flex:1}
 .tp .now em{font-style:normal;color:#F64040;font-size:.6em;display:block;margin-bottom:8px}
+.tp #tpClock{cursor:pointer;font-variant-numeric:tabular-nums;padding:6px 12px;border-radius:100px}
+.tp #tpClock.m1{background:#FFCCCF;color:#111}
+.tp #tpClock.m2{background:#F64040;color:#fff}
+.tp #tpClock.m3{background:#fff;color:#F64040}
+.tp #tpClock.flash{animation:tpf 1s ease-in-out 10}
+@keyframes tpf{50%{transform:scale(1.25)}}
 .tp .nx{font-size:18px;color:#888;border-top:1px solid #333;padding-top:16px}
 @media print{
   @page{size:1400px 800px;margin:0}
@@ -292,7 +298,7 @@ body.guiao .tp{display:flex;position:relative;z-index:5;flex-direction:column;mi
 </div></div>
 
 <div class="tp" aria-live="polite">
-  <div class="tpbar"><span><b id="tpTitle"></b> · <span id="tpCount"></span></span><span id="tpClock">00:00</span><span><a id="tpProto" href="#" hidden>Abrir no protótipo ↗</a> <button id="tpPrev">← Anterior</button> <button id="tpNext">Seguinte →</button></span></div>
+  <div class="tpbar"><span><b id="tpTitle"></b> · <span id="tpCount"></span></span><span id="tpClock" title="Clicar para recomeçar">00:00</span><span><a id="tpProto" href="#" hidden>Abrir no protótipo ↗</a> <button id="tpPrev">← Anterior</button> <button id="tpNext">Seguinte →</button></span></div>
   <p class="now" id="tpNow"></p>
   <p class="nx" id="tpNext2"></p>
 </div>
@@ -383,8 +389,17 @@ body.guiao .tp{display:flex;position:relative;z-index:5;flex-direction:column;mi
     document.getElementById('tpPrev').addEventListener('click', () => go(i - 1));
     document.getElementById('tpProto').addEventListener('click', e => { e.preventDefault(); if (ch) ch.postMessage({ open: protoUrl(e.currentTarget.dataset.u) }); });
     document.getElementById('tpNext').addEventListener('click', () => go(i + 1));
-    const t0 = Date.now();
-    setInterval(() => { const sec = Math.floor((Date.now() - t0) / 1000); document.getElementById('tpClock').textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }, 1000);
+    let t0 = Date.now(), hit = 0;
+    const clock = document.getElementById('tpClock');
+    const MARKS = [25, 30, 45];
+    clock.addEventListener('click', () => { t0 = Date.now(); hit = 0; clock.className = ''; });
+    setInterval(() => {
+      const sec = Math.floor((Date.now() - t0) / 1000);
+      let txt = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+      while (hit < MARKS.length && sec >= MARKS[hit] * 60) { hit++; clock.className = 'm' + hit + ' flash'; setTimeout(() => clock.classList.remove('flash'), 10000); }
+      if (hit) txt += ` · passaram ${MARKS[hit - 1]} min`;
+      clock.textContent = txt;
+    }, 1000);
   }
   prev.addEventListener('click', () => go(i - 1));
   next.addEventListener('click', () => go(i + 1));
