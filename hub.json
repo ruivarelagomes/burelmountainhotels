@@ -10,7 +10,7 @@
         {
           "versao": "V1",
           "data": "2026-12-02",
-          "nota": "Datas revistas: parte 1 a 3 dez, direção de arte a 16 dez, parte 2 a 18 dez, UI a 6 jan. CPD em aberto."
+          "nota": "Datas revistas; CPD em aberto."
         }
       ]
     },
@@ -48,7 +48,7 @@
         {
           "versao": "V1",
           "data": "2026-12-02",
-          "nota": "Preparada para a reunião de 3 dez."
+          "nota": "Para a reunião de 3 dez."
         }
       ]
     }
@@ -59,7 +59,7 @@
       "versao": "V4",
       "data": "2026-12-02",
       "notas": [
-        "Micro mapa de versões em cada peça",
+        "Versão de cada peça numa só linha",
         "«Projeto» passa a «Hub»"
       ]
     },

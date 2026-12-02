@@ -42,25 +42,22 @@ main{margin-left:80px}
 .next a{display:inline-block;margin-top:10px;font-size:14px}
 h2{font-size:14px;font-weight:500;color:var(--mute);margin:0 0 12px}
 .idx{list-style:none;margin:0 0 56px;padding:0;border-top:1px solid var(--rule)}
-.idx a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:16px;padding:26px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.idx li{border-bottom:1px solid var(--rule)}
+.idx a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:16px;padding:26px 0;text-decoration:none}
 .idx .n{font-size:32px;font-weight:500;letter-spacing:-.02em}
 .idx .t{font-size:clamp(26px,3.4vw,38px);font-weight:300;letter-spacing:-.02em;line-height:1.1}
 .idx .t small{display:block;font-size:16px;letter-spacing:0;color:var(--mute);margin-top:6px}
-.ver{display:inline-block;font-size:12px;font-weight:500;letter-spacing:0;border-radius:100px;padding:1px 8px;margin-left:8px;vertical-align:4px;background:var(--ink);color:#fff}
-.mm{margin:-12px 0 0 72px;padding-bottom:18px;border-bottom:1px solid var(--rule);font-size:14px}
-.mm .line{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin-bottom:6px}
-.mm .v{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--mute);text-decoration:none}
-.mm .v i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);display:inline-block}
-.mm .v.cur{color:var(--ink);font-weight:500}
-.mm .v.cur i{background:var(--red);border-color:var(--red)}
-.mm .sep{width:28px;height:1px;background:var(--rule);margin:0 8px}
-.mm p{color:var(--mute)}
+
 .log{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
 .log>li{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--rule)}
 .log b{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:32px;line-height:1}
 .log b span{display:block;font:400 14px Heebo,sans-serif;color:var(--mute);text-transform:none;margin-top:6px}
 .log ul{margin:0;padding-left:18px;font-size:17px;font-weight:300}
-@media(max-width:760px){.log>li{grid-template-columns:minmax(0,1fr)}.mm{margin-left:52px}}
+.idx .vl{display:block;font-size:14px;letter-spacing:0;color:var(--mute);margin-top:8px}
+.idx .vl b{color:var(--red);font-weight:500}
+.old{margin:-14px 0 0 72px;padding-bottom:18px;font-size:14px;color:var(--mute)}
+.old a{margin-left:8px}
+@media(max-width:760px){.log>li{grid-template-columns:minmax(0,1fr)}.old{margin-left:52px}}
 .idx .go{width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-size:20px;transition:background .2s,color .2s}
 .idx a:hover .go,.idx a:focus-visible .go{background:var(--red);border-color:var(--red);color:#fff}
 .idx a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
@@ -116,18 +113,13 @@ footer .in{display:flex;align-items:center;gap:12px;font-size:15px}
   const now = new Date();
   const hoje = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 
-  /* micro mapa: uma bolinha por versão, a atual a vermelho, com a nota do que mudou */
-  const mapa = h => {
-    if (!h || !h.length) return '';
-    const vs = [...h].sort((a, b) => a.data.localeCompare(b.data));
-    const cur = vs.at(-1);
-    const dots = vs.map(v => { const lab = `<i></i>${esc(v.versao)} · ${curto(v.data)}`; const c = v === cur ? ' cur' : '';
-      return v.url && v !== cur ? `<a class="v${c}" href="${esc(v.url)}" title="${esc(v.nota)}">${lab}</a>` : `<span class="v${c}" title="${esc(v.nota)}">${lab}</span>`; }).join('<span class="sep"></span>');
-    return `<div class="mm" aria-label="Versões"><div class="line">${dots}</div><p>${esc(cur.versao)}: ${esc(cur.nota)}</p></div>`;
-  };
+  /* versão atual numa linha; versões antigas só aparecem quando existem */
   const item = (n, nome, nota, url, ext, h) => {
-    const cur = h && h.length ? [...h].sort((a, b) => a.data.localeCompare(b.data)).at(-1) : null;
-    return `<li><a href="${esc(url)}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="n">${n}</span><span class="t">${esc(nome)}${cur ? `<span class="ver">${esc(cur.versao)}</span>` : ''}${nota ? `<small>${esc(nota)}</small>` : ''}</span><span class="go" aria-hidden="true">${ext ? '↗' : '→'}</span></a>${mapa(h)}</li>`;
+    const vs = [...(h || [])].sort((a, b) => a.data.localeCompare(b.data));
+    const cur = vs.at(-1), old = vs.slice(0, -1).filter(v => v.url);
+    const vl = cur ? `<span class="vl"><b>${esc(cur.versao)}</b> · ${curto(cur.data)} · ${esc(cur.nota)}</span>` : '';
+    return `<li><a href="${esc(url)}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="n">${n}</span><span class="t">${esc(nome)}${nota ? `<small>${esc(nota)}</small>` : ''}${vl}</span><span class="go" aria-hidden="true">${ext ? '↗' : '→'}</span></a>` +
+      (old.length ? `<p class="old">Versões anteriores:${old.map(v => `<a href="${esc(v.url)}">${esc(v.versao)}</a>`).join('')}</p>` : '') + `</li>`;
   };
 
   fetch('hub.json').then(r => r.json()).then(H => {

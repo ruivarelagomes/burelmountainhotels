@@ -4,7 +4,7 @@ Site estático (Vercel) com tudo o que o cliente vê:
 
 | Pasta | O quê |
 | --- | --- |
-| `/` | Hub: peças, micro mapa de versões e registo de alterações (`hub.json`) |
+| `/` | Hub: peças, versões e registo de alterações (`hub.json`) |
 | `/calendario/` | Calendário do projeto (`calendario/data.json`) |
 | `/prototipos/csl/`, `/prototipos/cpd/` | Protótipos navegáveis |
 | `/prototipo-csl-1/` | Apresentação do protótipo CSL parte 1 |
@@ -18,7 +18,7 @@ Site estático (Vercel) com tudo o que o cliente vê:
 3. **Atualizar `hub.json`** nesse item:
    - no `historico` da versão que sai, acrescentar `"url": "arquivo/prototipo-csl/v1/"`;
    - acrescentar a nova: `{"versao": "V2", "data": "AAAA-MM-DD", "nota": "O que mudou, numa frase."}`.
-   O micro mapa no hub mostra cada versão como um ponto; a atual fica a vermelho.
+   No hub, cada peça mostra a versão atual numa linha; as anteriores aparecem como links por baixo.
 4. **Registo:** acrescentar uma entrada no topo de `registo` em `hub.json` e subir o `versao` do hub.
 5. **Commit** com a versão na mensagem (ex.: `Protótipo CSL V2: …`).
 
