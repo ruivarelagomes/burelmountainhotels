@@ -1,0 +1,370 @@
+{
+  "versao": "V1",
+  "atualizado": "2026-11-16",
+  "inicio": "2026-11-16",
+  "fim": "2027-07-12",
+  "fechos": [
+    {
+      "inicio": "2026-12-21",
+      "fim": "2026-12-31",
+      "nome": "Estúdio fechado"
+    }
+  ],
+  "emAberto": [
+    {
+      "tema": "Workshop CPD",
+      "nota": "Data por definir. O protótipo, a direção de arte e a UI da CPD ficam para depois do workshop."
+    },
+    {
+      "tema": "Ligação ao motor de reservas",
+      "nota": "Motor e forma de integração por definir. Afeta o flow de reserva no protótipo CSL parte 1 e os sprints S2 (CSL) e S7 (CPD)."
+    }
+  ],
+  "marcos": [
+    {
+      "data": "2027-01-08",
+      "nome": "Design CSL fechado",
+      "hotel": "Ambos",
+      "feito": false
+    },
+    {
+      "data": "2027-04-13",
+      "nome": "Lançamento CSL",
+      "hotel": "CSL",
+      "feito": false
+    },
+    {
+      "data": "2027-07-06",
+      "nome": "Lançamento CPD",
+      "hotel": "CPD",
+      "feito": false
+    }
+  ],
+  "reunioes": [
+    {
+      "data": "2026-12-03",
+      "hotel": "CSL",
+      "tema": "Protótipo CSL · parte 1",
+      "detalhe": "Estrutura e navegação, Homepage, A Serra, Quartos, Programas e detalhes, flow de reserva, Gift Vouchers, landing do grupo. Feedback escrito até qui 10 dez.",
+      "feito": false,
+      "aprovacoes": [
+        {
+          "data": "2026-12-14",
+          "nome": "Protótipo CSL · parte 1",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "data": "2026-12-16",
+      "hotel": "CSL",
+      "tema": "Direção de arte CSL",
+      "detalhe": "Snapshots da direção de arte, antes de ser aplicada a qualquer página.",
+      "feito": false,
+      "aprovacoes": [
+        {
+          "data": "2026-12-18",
+          "nome": "Direção de arte CSL",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "data": "2026-12-18",
+      "hotel": "CSL",
+      "tema": "Protótipo CSL · parte 2",
+      "detalhe": "Restaurante Fatiga, Spa, Actividades, A Casa e subpáginas, Grupo Burel, Sustentabilidade, Revista, Contactos, FAQ, Políticas, pop-ups. Feedback escrito até seg 4 jan.",
+      "feito": false,
+      "aprovacoes": [
+        {
+          "data": "2027-01-07",
+          "nome": "Protótipo CSL · parte 2",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "data": "2027-01-06",
+      "hotel": "CSL",
+      "tema": "UI CSL · Homepage e UI kit",
+      "detalhe": "Direção de arte aprovada aplicada à Homepage da CSL, e UI kit.",
+      "feito": false,
+      "aprovacoes": [
+        {
+          "data": "2027-01-08",
+          "nome": "UI CSL",
+          "feito": false
+        }
+      ]
+    }
+  ],
+  "sprints": [
+    {
+      "id": "S1",
+      "hotel": "CSL",
+      "inicio": "2027-01-11",
+      "fim": "2027-01-22",
+      "nome": "Fundações",
+      "paginas": "Header e footer (logos, Relais & Châteaux no topo), componentes base, UI kit CSL aplicado a partir de 15 jan, guia de inserção de conteúdo.",
+      "tecnico": "Tema Shopify em staging, estrutura de conteúdos (quartos, programas, experiências, tratamentos, chefs), 4 idiomas.",
+      "cliente": "Acessos: domínio, Guestcentric, motor de reservas, Google. Inventário de textos e fotografia.",
+      "datas": [
+        {
+          "data": "2027-01-25",
+          "nome": "Demo",
+          "feito": false
+        },
+        {
+          "data": "2027-01-28",
+          "nome": "Feedback",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "hotel": "CSL",
+      "inicio": "2027-01-25",
+      "fim": "2027-02-05",
+      "nome": "Alojamento",
+      "paginas": "Quartos, Detalhe Quarto, Programas, Detalhe Programa com preview do quarto.",
+      "tecnico": "Ligação ao motor de reservas (em aberto: motor e forma de integração por definir). Medição da passagem para o motor.",
+      "cliente": "Textos, fotografias e preços de quartos e programas.",
+      "datas": [
+        {
+          "data": "2027-02-08",
+          "nome": "Demo",
+          "feito": false
+        },
+        {
+          "data": "2027-02-11",
+          "nome": "Feedback",
+          "feito": false
+        },
+        {
+          "data": "2027-02-26",
+          "nome": "Conteúdo",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "hotel": "CSL",
+      "inicio": "2027-02-08",
+      "fim": "2027-02-19",
+      "nome": "Experiências",
+      "paginas": "Restaurante Fatiga (menu e vinhos, chef, reserva de mesa por telefone ou email), Spa e menu, Actividades e detalhe.",
+      "tecnico": "Filtros de actividades por estação, tipo e duração. Pedido de experiência por formulário.",
+      "cliente": "Menus, biografia do chef, tratamentos e experiências.",
+      "datas": [
+        {
+          "data": "2027-02-22",
+          "nome": "Demo",
+          "feito": false
+        },
+        {
+          "data": "2027-02-25",
+          "nome": "Feedback",
+          "feito": false
+        },
+        {
+          "data": "2027-03-12",
+          "nome": "Conteúdo",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "hotel": "CSL",
+      "inicio": "2027-02-22",
+      "fim": "2027-03-05",
+      "nome": "Destino e casa",
+      "paginas": "A Serra (O que fazer, Como chegar, À volta), A Casa, Lã, burel e poesia bordada, O Hotel, Grupo Burel, Sustentabilidade.",
+      "tecnico": "Mapas e percursos. Ligações entre CSL, CPD e Burel Factory.",
+      "cliente": "Textos e fotografia, incluindo arquivo.",
+      "datas": [
+        {
+          "data": "2027-03-08",
+          "nome": "Demo",
+          "feito": false
+        },
+        {
+          "data": "2027-03-11",
+          "nome": "Feedback",
+          "feito": false
+        },
+        {
+          "data": "2027-03-19",
+          "nome": "Conteúdo",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "hotel": "CSL",
+      "inicio": "2027-03-08",
+      "fim": "2027-03-19",
+      "nome": "Homepage e transversais",
+      "paginas": "Homepage, Revista (artigos e imprensa), Gift Vouchers, Contactos, FAQ, Políticas, pop-ups, landing do grupo.",
+      "tecnico": "Checkout Shopify só para vouchers. Ferramenta de newsletter. Avaliações Booking e Tripadvisor.",
+      "cliente": "Todo o conteúdo em falta.",
+      "datas": [
+        {
+          "data": "2027-03-22",
+          "nome": "Demo",
+          "feito": false
+        },
+        {
+          "data": "2027-03-25",
+          "nome": "Feedback",
+          "feito": false
+        },
+        {
+          "data": "2027-03-25",
+          "nome": "Conteúdo completo",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "hotel": "CSL",
+      "inicio": "2027-03-22",
+      "fim": "2027-04-02",
+      "nome": "Afinação e testes",
+      "paginas": "Ajustes de layout sobre conteúdo real.",
+      "tecnico": "Testes em dispositivos e browsers nos 4 idiomas, performance, acessibilidade, redirects do Guestcentric, SEO, GA4 e consentimento, teste de reservas e vouchers.",
+      "cliente": "Revisão das traduções.",
+      "datas": [
+        {
+          "data": "2027-04-08",
+          "nome": "Validação final",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "hotel": "CPD",
+      "inicio": "2027-04-19",
+      "fim": "2027-04-30",
+      "nome": "Identidade e alojamento",
+      "paginas": "UI kit CPD sobre a base da CSL, header e footer CPD, Quartos, Detalhe Quarto, Programas, Detalhe Programa.",
+      "tecnico": "Mesma estrutura de conteúdos da CSL. Ligação ao motor de reservas da CPD (em aberto).",
+      "cliente": "Textos, fotografias e preços de quartos e programas.",
+      "datas": [
+        {
+          "data": "2027-05-03",
+          "nome": "Demo",
+          "feito": false
+        },
+        {
+          "data": "2027-05-06",
+          "nome": "Feedback",
+          "feito": false
+        },
+        {
+          "data": "2027-05-21",
+          "nome": "Conteúdo",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "hotel": "CPD",
+      "inicio": "2027-05-03",
+      "fim": "2027-05-14",
+      "nome": "Experiências e Serra",
+      "paginas": "Restaurante Nubbin (menu e vinhos, chef, reserva de mesa), Spa e menu, Actividades e detalhe, A Serra.",
+      "tecnico": "Mapa dos 8 percursos marcados com ligação ao detalhe. Filtros de actividades.",
+      "cliente": "Menus, biografia do chef, tratamentos, experiências e percursos.",
+      "datas": [
+        {
+          "data": "2027-05-17",
+          "nome": "Demo",
+          "feito": false
+        },
+        {
+          "data": "2027-05-20",
+          "nome": "Feedback",
+          "feito": false
+        },
+        {
+          "data": "2027-06-04",
+          "nome": "Conteúdo",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "id": "S9",
+      "hotel": "CPD",
+      "inicio": "2027-05-17",
+      "fim": "2027-05-28",
+      "nome": "Casa, história e Homepage",
+      "paginas": "A Casa, Expedição Científica de 1881, Museu de ski e bibliotecas, O Hotel, Sustentabilidade, Revista, Homepage, Gift Vouchers, Contactos, FAQ, Políticas, pop-ups.",
+      "tecnico": "Homepage com modo Trilhos e Neve. Bloco Hoje na Serra, com fonte de dados a definir.",
+      "cliente": "Todo o conteúdo em falta.",
+      "datas": [
+        {
+          "data": "2027-05-31",
+          "nome": "Demo",
+          "feito": false
+        },
+        {
+          "data": "2027-06-03",
+          "nome": "Feedback",
+          "feito": false
+        },
+        {
+          "data": "2027-06-11",
+          "nome": "Conteúdo completo",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "hotel": "CPD",
+      "inicio": "2027-05-31",
+      "fim": "2027-06-11",
+      "nome": "Afinação",
+      "paginas": "Ajustes de layout sobre conteúdo real.",
+      "tecnico": "Correções da demo S9.",
+      "cliente": "Revisão das páginas com conteúdo.",
+      "datas": [
+        {
+          "data": "2027-06-14",
+          "nome": "Demo",
+          "feito": false
+        },
+        {
+          "data": "2027-06-17",
+          "nome": "Feedback",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "hotel": "CPD",
+      "inicio": "2027-06-14",
+      "fim": "2027-06-25",
+      "nome": "Testes",
+      "paginas": "Sem páginas novas.",
+      "tecnico": "Testes em dispositivos e browsers nos 4 idiomas, performance, acessibilidade, redirects do Guestcentric, SEO, GA4 e consentimento, teste de reservas e vouchers.",
+      "cliente": "Revisão das traduções.",
+      "datas": [
+        {
+          "data": "2027-07-01",
+          "nome": "Validação final",
+          "feito": false
+        }
+      ]
+    }
+  ]
+}

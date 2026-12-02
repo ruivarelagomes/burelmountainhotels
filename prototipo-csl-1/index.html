@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo CSL · parte 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a Casulo client presentation
+   IDEA the Casulo slide template (Figma "Casulo - Documentos"), shown in the browser
+   PICTURE each slide is a 1400×800 Casulo slide, scaled to the window
+   COLOUR white, black #111, Casulo red #F64040, pink #FFCCCF, grey #DBDBDB
+   TYPE MFred (caps only) + Heebo
+   LAYOUT side bar with pills on every content slide; arrows and keys to navigate */
+@font-face{font-family:"MFred";src:url(fonts/MFred.woff2) format("woff2");font-display:block}
+:root{color-scheme:light;--ink:#111;--red:#F64040;--pink:#FFCCCF;--rule:#DBDBDB;--mute:#6f6f6f;--disp:"MFred",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#e9e9e9;color:var(--ink);font:400 18px/1.45 Heebo,system-ui,sans-serif;overflow:hidden}
+p,h1,h2,h3,ul,ol{margin:0}
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+.deck{position:relative;width:1400px;height:800px;transform-origin:center center}
+.s{position:absolute;inset:0;background:#fff;overflow:hidden;display:none}
+.s.on{display:block;animation:in .35s ease both}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.cap{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:0;line-height:.88}
+/* side bar */
+.side{position:absolute;left:0;top:0;bottom:0;width:81px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:32px 0}
+.pills{display:flex;flex-direction:column;gap:5px}
+.pill{writing-mode:vertical-rl;transform:rotate(180deg);border:.8px solid var(--pink);border-radius:100px;padding:20px 6px;font-size:14px;white-space:nowrap}
+.foot{display:flex;flex-direction:column;align-items:center;gap:14px;font-size:14px}
+.foot span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.foot img{width:32px;height:32px;display:block}
+.dark{background:var(--ink);color:#fff}
+.dark .pill{border-color:#555}
+.body{position:absolute;left:167px;right:100px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+h2.t{font-size:40px;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin-bottom:36px}
+.eyebrow{font-size:16px;font-weight:500;color:var(--red);margin-bottom:12px}
+/* cover */
+.cover{background:var(--red)}
+.rows{position:absolute;inset:-60px -200px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.rows div{font-size:300px;white-space:nowrap;color:var(--ink)}
+.rows div:nth-child(2){color:#fff;margin-left:-260px}
+.rows div:nth-child(1){margin-left:-520px}
+.cpill{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--pink);color:var(--red);font-size:30px;border-radius:100px;padding:10px 40px;white-space:nowrap}
+.sticker{position:absolute;right:70px;top:90px;width:170px;height:170px}
+.cdate{position:absolute;left:0;right:0;bottom:36px;text-align:center;color:#fff;font-size:16px}
+/* index */
+.idx{display:grid;grid-template-columns:330px minmax(0,1fr);align-items:start;gap:60px}
+.idx .cap{font-size:160px;margin-top:-6px}
+.list{list-style:none;padding:0;border-top:1px solid var(--rule)}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;border-bottom:1px solid var(--rule);font-size:30px;font-weight:300;letter-spacing:-.02em;line-height:1.1}
+.list li b{font-weight:500;margin-right:12px}
+.list li small{font-size:18px;font-weight:400;letter-spacing:0;white-space:nowrap}
+.list li .sub{display:block;font-size:17px;color:var(--mute);letter-spacing:0;margin-top:6px;line-height:1.4}
+.list.tight li{padding:15px 0;font-size:26px}
+/* separator */
+.body.sep{flex-direction:row;align-items:center;justify-content:flex-start;gap:40px}
+.sep .n{font-size:240px;color:#ddd}
+.sep h2{font-size:110px;font-weight:400;line-height:.95;letter-spacing:-.02em}
+/* two columns */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
+.cols h3{font-size:16px;font-weight:500;margin-bottom:14px}
+.cols h3.r{color:var(--red)}
+.note{margin-top:32px;font-size:17px;color:var(--mute)}
+/* task */
+.task .num{font-size:120px;color:var(--red);margin-bottom:28px}
+.task .q{font-size:52px;font-weight:300;letter-spacing:-.02em;line-height:1.12;max-width:1000px}
+.meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px}
+.tag{border-radius:100px;padding:8px 20px;font-size:17px;border:1px solid var(--ink);white-space:nowrap}
+.tag.f{background:var(--ink);color:#fff}
+.tag.r{background:var(--pink);border-color:var(--pink)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:44px}
+.step{border-top:2px solid var(--ink);padding-top:16px;font-size:22px;font-weight:300;line-height:1.25}
+.step .cap{display:block;font-size:56px;color:var(--red);margin-bottom:8px}
+/* timeline */
+.tl{border:1px solid var(--rule)}
+.tl .r{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:center;height:84px;border-top:1px solid var(--rule)}
+.tl .r:first-child{border-top:0}
+.tl .lab{padding-left:24px;font-size:20px}
+.tl .lab span{display:block;font-size:15px;color:var(--mute)}
+.tl .track{position:relative;height:100%;border-left:1px solid var(--rule)}
+.bar{position:absolute;top:24px;height:36px;border-radius:100px;background:var(--red);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 16px}
+.bar.k{background:var(--ink)}
+/* final */
+.final{background:var(--red);align-items:center;justify-content:center}
+.s.final.on{display:flex}
+.final .cap{font-size:230px;color:#fff}
+/* controls */
+.nav{position:fixed;right:20px;bottom:20px;display:flex;align-items:center;gap:8px;z-index:9}
+.nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:#fff;color:var(--ink);font:500 22px Heebo,sans-serif;cursor:pointer;display:grid;place-items:center}
+.nav button:hover{background:var(--ink);color:#fff}
+.nav button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.nav button:disabled{opacity:.3;cursor:default;background:#fff;color:var(--ink)}
+.nav .count{min-width:72px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;background:#fff;border-radius:100px;padding:6px 10px}
+@media (prefers-reduced-motion:reduce){.s.on{animation:none}}
+@media print{
+  @page{size:1400px 800px;margin:0}
+  body{background:#fff;overflow:visible}
+  .stage{position:static;display:block}
+  .deck{transform:none!important;width:1400px;height:auto}
+  .s{position:relative;display:block!important;width:1400px;height:800px;break-after:page;animation:none}
+  .nav{display:none}
+}
+</style>
+</head>
+<body>
+<div class="stage"><div class="deck" id="deck">
+
+<!-- 1 · capa -->
+<section class="s cover" aria-label="Capa">
+  <div class="rows" aria-hidden="true">
+    <div class="cap">Protótipo protótipo protótipo</div>
+    <div class="cap">Protótipo protótipo protótipo</div>
+    <div class="cap">Protótipo protótipo protótipo</div>
+  </div>
+  <p class="cpill">Protótipo CSL · parte 1</p>
+  <img class="sticker" src="logo.svg" alt="Casulo Studio">
+  <p class="cdate">Casa de São Lourenço · 3 dezembro 2026</p>
+</section>
+
+<!-- 2 · índice -->
+<section class="s" aria-label="Índice">
+  <div class="body"><div class="idx">
+    <h1 class="cap">Index</h1>
+    <ul class="list">
+      <li><span><b>1</b>O que decidimos hoje</span><small>5 min</small></li>
+      <li><span><b>2</b>Os vossos objetivos</span><small>5 min</small></li>
+      <li><span><b>3</b>Tarefas no protótipo</span><small>35 min</small></li>
+      <li><span><b>4</b>Decisões que já tomámos</span><small>10 min</small></li>
+      <li><span><b>5</b>Feedback e próximos passos</span><small>5 min</small></li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- 3 · separador 01 -->
+<section class="s dark" aria-label="01 O que decidimos hoje"><div class="body sep"><span class="cap n">01</span><h2>O que<br>decidimos hoje</h2></div></section>
+
+<!-- 4 · hoje / fora -->
+<section class="s" aria-label="Âmbito da reunião">
+  <div class="body">
+    <h2 class="t">Hoje olhamos para estrutura e fluxos, não para o visual</h2>
+    <div class="cols">
+      <div><h3>Hoje decidimos</h3>
+        <ul class="list tight">
+          <li><span>Estrutura e navegação do site</span></li>
+          <li><span>Fluxos: do primeiro contacto ao passo de reserva</span></li>
+          <li><span>Homepage, A Serra, Quartos, Programas</span></li>
+          <li><span>Gift Vouchers e landing do grupo</span></li>
+        </ul></div>
+      <div><h3 class="r">Fica de fora</h3>
+        <ul class="list tight">
+          <li><span>Cores e tipografia</span></li>
+          <li><span>Fotografia final</span></li>
+          <li><span>Textos finais</span></li>
+          <li><span>Parte 2: Restaurante, Spa, Actividades, A Casa<span class="sub">Apresentada a 18 de dezembro.</span></span></li>
+        </ul>
+        <p class="note">A direção de arte é apresentada a 16 de dezembro.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · separador 02 -->
+<section class="s dark" aria-label="02 Os vossos objetivos"><div class="body sep"><span class="cap n">02</span><h2>Os vossos<br>objetivos</h2></div></section>
+
+<!-- 6 · objetivos -->
+<section class="s" aria-label="Objetivos">
+  <div class="body">
+    <h2 class="t">Tudo o que vamos ver é avaliado contra isto</h2>
+    <ul class="list tight">
+      <li><span><b>1</b>Reservas diretas<span class="sub">Mais reservas no site, menos dependência das OTAs.</span></span></li>
+      <li><span><b>2</b>Valor da reserva<span class="sub">Estadias mais longas, experiências, restaurante, spa e programas, sem tom comercial.</span></span></li>
+      <li><span><b>3</b>Responder às hesitações<span class="sub">Distância, isolamento, o que fazer, preço, perceber a real qualidade.</span></span></li>
+      <li><span><b>4</b>Transmitir num instante o que torna a CSL especial<span class="sub">O panorama, a luz, o silêncio.</span></span></li>
+      <li><span><b>5</b>Valorizar a Serra<span class="sub">O destino, não só o hotel.</span></span></li>
+      <li><span><b>6</b>Gestão fácil<span class="sub">A equipa atualiza programas e ofertas sem depender de terceiros.</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7 · hesitações -->
+<section class="s" aria-label="Hesitações">
+  <div class="body">
+    <h2 class="t">O que faz o hóspede hesitar antes de reservar</h2>
+    <ul class="list">
+      <li><span><b>1</b>A distância e o tempo até à Serra</span></li>
+      <li><span><b>2</b>A ideia de que é demasiado isolado</span></li>
+      <li><span><b>3</b>O que fazer durante vários dias</span></li>
+      <li><span><b>4</b>O preço face a alternativas urbanas</span></li>
+      <li><span><b>5</b>Perceber, só pelo site, a real qualidade da experiência</span></li>
+    </ul>
+    <p class="note">O site responde mostrando como é estar lá, mais do que explicando.</p>
+  </div>
+</section>
+
+<!-- 8 · separador 03 -->
+<section class="s dark" aria-label="03 Tarefas no protótipo"><div class="body sep"><span class="cap n">03</span><h2>Tarefas no<br>protótipo</h2></div></section>
+
+<!-- 9 · como funciona -->
+<section class="s" aria-label="Como funcionam as tarefas">
+  <div class="body">
+    <h2 class="t">Cada tarefa está ligada a um objetivo</h2>
+    <div class="steps">
+      <p class="step"><span class="cap">01</span>Lemos a tarefa e o objetivo que ela testa</p>
+      <p class="step"><span class="cap">02</span>Fazemos a tarefa no protótipo, como um hóspede</p>
+      <p class="step"><span class="cap">03</span>Respondem às perguntas-guia</p>
+    </div>
+    <h3 style="font-size:16px;font-weight:500;margin-bottom:10px">Perguntas-guia</h3>
+    <ul class="list tight">
+      <li><span>O que esperavam encontrar aqui?</span></li>
+      <li><span>Conseguiram fazer o que queriam? Onde hesitaram?</span></li>
+      <li><span>O que vos preocupa nisto, pensando no hóspede?</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- tarefas parte 1 (geradas) -->
+<template id="tasks1"></template>
+
+<!-- 18 · separador 04 -->
+<section class="s dark" aria-label="04 Decisões que já tomámos"><div class="body sep"><span class="cap n">04</span><h2>Decisões que<br>já tomámos</h2></div></section>
+
+<!-- 19 · decisões -->
+<section class="s" aria-label="Decisões">
+  <div class="body">
+    <h2 class="t">O que não está em discussão hoje</h2>
+    <ul class="list tight">
+      <li><span>Quartos, programas e experiências seguem para o motor de reservas externo<span class="sub">A forma de ligação ainda está em aberto.</span></span></li>
+      <li><span>Os vouchers são o único item comprado no site</span></li>
+      <li><span>Mesa no restaurante só por telefone ou email</span></li>
+      <li><span>O primeiro item do menu é a Serra</span></li>
+      <li><span>Relais &amp; Châteaux no topo, à direita; logos no rodapé</span></li>
+      <li><span>Avaliações Booking e Tripadvisor visíveis, sem levar o hóspede para esses sites</span></li>
+      <li><span>Quatro idiomas: PT, EN, DE, FR</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 20 · separador 05 -->
+<section class="s dark" aria-label="05 Feedback e próximos passos"><div class="body sep"><span class="cap n">05</span><h2>Feedback e<br>próximos passos</h2></div></section>
+
+<!-- 21 · calendário -->
+<section class="s" aria-label="Próximos passos">
+  <div class="body">
+    <h2 class="t">Daqui até à aprovação da parte 1</h2>
+    <div class="tl">
+      <div class="r"><div class="lab">Hoje<span>qui 3 dez</span></div><div class="track"><span class="bar k" style="left:2%">Primeiras impressões na sala</span></div></div>
+      <div class="r"><div class="lab">Formulário<span>até qui 10 dez</span></div><div class="track"><span class="bar" style="left:14%">Feedback escrito, uma só voz</span></div></div>
+      <div class="r"><div class="lab">Versão ajustada<span>sex 11 dez</span></div><div class="track"><span class="bar" style="left:52%">Uma ronda de ajustes</span></div></div>
+      <div class="r"><div class="lab">Aprovação<span>até seg 14 dez</span></div><div class="track"><span class="bar k" style="left:72%">Aprovação por escrito</span></div></div>
+    </div>
+    <p class="note">A seguir: direção de arte da CSL, qua 16 dez · protótipo CSL parte 2, sex 18 dez.</p>
+  </div>
+</section>
+
+<!-- 22 · regras -->
+<section class="s" aria-label="Regras de feedback">
+  <div class="body">
+    <h2 class="t">Como nos dão feedback</h2>
+    <ul class="list tight">
+      <li><span><b>1</b>Digam-nos o problema, nós encontramos a solução<span class="sub">Em vez de “ponham aqui um botão vermelho”, digam “não percebi onde reservar”.</span></span></li>
+      <li><span><b>2</b>Avaliem contra os objetivos que definiram<span class="sub">Não “gosto?”, mas “isto ajuda o hóspede a reservar, a ficar mais tempo, a sentir a Serra?”.</span></span></li>
+      <li><span><b>3</b>Cada reunião tem um só tema<span class="sub">Comentários fora do tema ficam registados para a reunião certa.</span></span></li>
+      <li><span><b>4</b>Uma só voz<span class="sub">Uma pessoa consolida o feedback de toda a equipa no formulário.</span></span></li>
+      <li><span><b>5</b>Uma ronda de ajustes por parte<span class="sub">O que é aprovado não volta a ser reaberto.</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 23 · final -->
+<section class="s final" aria-label="Perguntas"><h2 class="cap">Perguntas?</h2></section>
+
+</div></div>
+
+<nav class="nav" aria-label="Navegação">
+  <button id="prev" aria-label="Slide anterior">←</button>
+  <span class="count" id="count">1 / 1</span>
+  <button id="next" aria-label="Slide seguinte">→</button>
+</nav>
+
+<script>
+{
+  const OBJ = {1:'Reservas diretas',2:'Valor da reserva',3:'Responder às hesitações',4:'O que torna a CSL especial',5:'Valorizar a Serra',6:'Gestão fácil'};
+  const TASKS1 = [
+    {q:'Em 10 segundos na Homepage, digam o que torna a CSL diferente de outro hotel de 5 estrelas.', p:'Homepage', o:[4]},
+    {q:'Descubram quanto tempo demora a chegar do Porto e como é o acesso no inverno.', p:'A Serra › Como chegar', o:[3]},
+    {q:'Planeiem três dias em fevereiro: o que fariam?', p:'A Serra › O que fazer, À volta', o:[3,5]},
+    {q:'Escolham um quarto para um casal e expliquem porquê esse.', p:'Quartos, Detalhe Quarto', o:[1]},
+    {q:'Encontrem um programa de 3 noites e cheguem ao passo de reserva.', p:'Programas, Detalhe Programa, flow de reserva', o:[1,2], n:'O protótipo para na passagem para o motor de reservas: essa ligação ainda está em aberto.'},
+    {q:'A partir do quarto escolhido, juntem um jantar e uma massagem à estadia.', p:'Detalhe Quarto › Juntar à estadia', o:[2]},
+    {q:'Ofereçam um jantar a alguém.', p:'Gift Vouchers', o:[2]},
+    {q:'A partir da página do grupo, cheguem à CSL e expliquem a ligação à CPD e à Burel Factory.', p:'Landing do grupo, navegação', o:[5]}
+  ];
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const render = (id, list, off) => {
+  const tpl = document.getElementById(id);
+  const html = list.map((t, k) => { const i = k + off; return `<section class="s task" aria-label="Tarefa ${i + 1}"><div class="body">
+    <p class="cap num">Tarefa ${String(i + 1).padStart(2, '0')}</p>
+    <p class="q">${esc(t.q)}</p>
+    <div class="meta"><span class="tag f">${esc(t.p)}</span>${t.o.map(o => `<span class="tag r">Objetivo ${o} · ${esc(OBJ[o])}</span>`).join('')}</div>
+    ${t.n ? `<p class="note">${esc(t.n)}</p>` : ''}
+  </div></section>`; }).join('');
+  tpl.insertAdjacentHTML('beforebegin', html);
+  tpl.remove();
+  };
+  render('tasks1', TASKS1, 0);
+
+  const side = dark => `<div class="side" aria-hidden="true"><div class="pills"><span class="pill">Protótipo CSL · parte 1</span><span class="pill">3 dezembro 2026</span></div><div class="foot"><span>Burel Mountain Hotels</span><span>For</span><img src="logo.svg" alt=""></div></div>`;
+  const slides = [...document.querySelectorAll('.s')];
+  slides.forEach(s => { if (!s.classList.contains('cover') && !s.classList.contains('final')) s.insertAdjacentHTML('afterbegin', side()); });
+
+  const deck = document.getElementById('deck');
+  const fit = () => { const k = Math.min(innerWidth / 1400, innerHeight / 800); deck.style.transform = `scale(${k})`; };
+  addEventListener('resize', fit); fit();
+
+  const prev = document.getElementById('prev'), next = document.getElementById('next'), count = document.getElementById('count');
+  let i = 0;
+  const go = n => {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    count.textContent = `${i + 1} / ${slides.length}`;
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  };
+  prev.addEventListener('click', () => go(i - 1));
+  next.addEventListener('click', () => go(i + 1));
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(i + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key === 'f' || e.key === 'F') { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (err) {} }
+  });
+  const start = parseInt(location.hash.slice(1), 10);
+  go(Number.isFinite(start) ? start - 1 : 0);
+}
+</script>
+</body>
+</html>

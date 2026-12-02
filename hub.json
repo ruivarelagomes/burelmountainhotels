@@ -1,0 +1,11 @@
+{
+  "projeto": "Burel Mountain Hotels",
+  "subtitulo": "Novos sites da Casa de São Lourenço e da Casa das Penhas Douradas",
+  "links": [
+    { "nome": "Calendário", "nota": "Reuniões, aprovações, sprints e lançamentos", "url": "calendario/" },
+    { "nome": "Wireframes", "nota": "Todas as páginas da CSL e da CPD, no Figma", "url": "https://www.figma.com/design/HjFcvaORwMQhBkkJkN7vo9/Burel-Mountain-Hotels---UX?node-id=10-1153", "externo": true }
+  ],
+  "apresentacoes": [
+    { "nome": "Protótipo CSL · parte 1", "data": "2026-12-03", "url": "prototipo-csl-1/" }
+  ]
+}
