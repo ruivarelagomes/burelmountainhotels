@@ -99,16 +99,11 @@ footer img{width:32px;height:32px}
       <div class="tree" id="tree"></div>
 
       <div class="foot">
-        <h2>Rodapé</h2>
+        <h2>Footer</h2>
         <div class="grid" id="foot"></div>
       </div>
 
-      <div class="legend">
-        <span><b></b>Menu principal</span>
-        <span><b class="l2"></b>Subpágina</span>
-        <span><b class="act"></b>Ação</span>
-        <span><b class="off"></b>Fora do protótipo</span>
-      </div>
+      <div class="legend"><span><b class="off"></b>Sem página no protótipo</span></div>
     </div>
   </section>
   <footer class="band"><div class="in"><img src="../logo.svg" alt=""><span>Casulo Studio</span></div></footer>
@@ -116,31 +111,32 @@ footer img{width:32px;height:32px}
 
 <script>
   // k = página no protótipo; sem k = fora do protótipo (com nota)
+  // Nomes e notas copiados do diagrama de estrutura (Figma). k = página no protótipo; sem k = sem página no protótipo.
   const HOME = { t: 'Homepage', k: 'home' };
   const ACTS = [
-    { t: 'Reservar', n: 'Motor de reservas externo' },
+    { t: 'Reservar' },
     { t: 'Gift Vouchers', k: 'vouchers' }
   ];
   const TREE = [
-    { t: 'A Serra', k: 'serra', c: [{ t: 'À volta', k: 'a-volta' }, { t: 'Como chegar', k: 'como-chegar' }] },
-    { t: 'Quartos', k: 'quartos', c: [{ t: 'Detalhe do quarto', k: 'quarto' }] },
-    { t: 'Restaurante', k: 'restaurante', c: [{ t: 'Menu e vinhos', k: 'm-menu' }, { t: 'Reservar mesa', k: 'm-mesa' }] },
-    { t: 'Spa', k: 'spa', c: [{ t: 'Menu de spa', k: 'm-spamenu' }, { t: 'Programas de spa', n: 'Ainda não está no protótipo' }] },
-    { t: 'Programas', k: 'programas', c: [{ t: 'Detalhe do programa', k: 'programa' }] },
-    { t: 'Atividades', k: 'actividades', c: [{ t: 'Detalhe da atividade', k: 'actividade' }] },
+    { t: 'A Serra', k: 'serra', c: [{ t: 'À volta', k: 'a-volta' }, { t: 'Como Chegar', k: 'como-chegar' }] },
+    { t: 'Quartos', k: 'quartos', c: [{ t: 'Página Detalhe Quarto', k: 'quarto' }] },
+    { t: 'Restaurante', k: 'restaurante', c: [{ t: 'Menu e vinhos (hoje link externo)', k: 'm-menu' }, { t: 'Reservar Mesa', k: 'm-mesa' }] },
+    { t: 'Spa', k: 'spa', c: [{ t: 'Menu de Spa (hoje pdf)', k: 'm-spamenu' }, { t: 'Programas de Spa' }] },
+    { t: 'Programas', k: 'programas', c: [{ t: 'Página de Detalhe Programa', k: 'programa' }] },
+    { t: 'Actividades', k: 'actividades', c: [{ t: 'Página de Detalhe Actividades (não existe no site atual)', k: 'actividade' }] },
     { t: 'A Casa', k: 'a-casa', c: [{ t: 'O Hotel: história e arquitetura', k: 'o-hotel' }, { t: 'Lã, burel e poesia bordada', k: 'burel' }, { t: 'Sustentabilidade', k: 'sustentabilidade' }, { t: 'Grupo Burel', k: 'grupo-burel' }] },
-    { t: 'Revista', n: 'Ainda não está no protótipo' }
+    { t: 'Revista' }
   ];
   const FOOT = [
-    [{ t: 'Contactos', k: 'contactos' }, { t: 'Perguntas frequentes', k: 'faq' }],
-    [{ t: 'Subscrever newsletter', k: 'p-newsletter' }],
-    [{ t: 'Políticas do hotel', k: 'politicas' }, { t: 'Privacidade (RGPD)', k: 'politicas' }, { t: 'Política de cookies', k: 'politicas' }, { t: 'Livro de Reclamações', n: 'Link externo' }, { t: 'RNET 8090' , n: 'Só texto' }]
+    [{ t: 'Contactos', k: 'contactos' }, { t: 'Perguntas Frequentes', k: 'faq' }],
+    [{ t: 'Subcrever Newsletter', k: 'p-newsletter' }],
+    [{ t: 'Politicas do Hotel', k: 'politicas' }, { t: 'Politicas do Hotel', k: 'politicas' }, { t: 'Privacidade (RGPD)', k: 'politicas' }, { t: 'Politica de Cookies', k: 'politicas' }, { t: 'Livro de Reclamações' }, { t: 'RNET 8090' }]
   ];
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const node = (x, cls = '') => x.k
     ? `<a class="node ${cls}" href="/prototipos/csl/?mapa=1#${x.k}"><span>${esc(x.t)}</span><i aria-hidden="true">↗</i></a>`
-    : `<span class="node off ${cls}"><span>${esc(x.t)}${x.n ? `<small>${esc(x.n)}</small>` : ''}</span></span>`;
+    : `<span class="node off ${cls}"><span>${esc(x.t)}</span></span>`;
 
   document.getElementById('top').innerHTML =
     `<div class="home">${node(HOME)}</div><div class="acts">${ACTS.map(a => node(a, 'act')).join('')}</div>`;
