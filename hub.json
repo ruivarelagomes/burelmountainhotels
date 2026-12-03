@@ -25,6 +25,18 @@
           "nota": "Primeira versão publicada."
         }
       ]
+    },
+    {
+      "nome": "Mapa do site · Casa de São Lourenço",
+      "nota": "Estrutura do site; cada página abre no protótipo",
+      "url": "mapa/",
+      "historico": [
+        {
+          "versao": "V1",
+          "data": "2026-12-03",
+          "nota": "Primeira versão."
+        }
+      ]
     }
   ],
   "apresentacoes": [

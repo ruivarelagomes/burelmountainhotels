@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burel Mountain Hotels · Mapa do site · Casa de São Lourenço</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"MFred";src:url(../fonts/MFred.woff2) format("woff2");font-display:block}
+:root{color-scheme:light;--bg:#fff;--ink:#111;--red:#F64040;--pink:#FFCCCF;--rule:#DBDBDB;--mute:#6f6f6f;--disp:"MFred",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,system-ui,sans-serif;overflow-x:clip}
+p{margin:0}
+.side{position:fixed;inset:0 auto 0 0;width:80px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:32px 0;background:var(--bg);z-index:5}
+.pills{display:flex;flex-direction:column;gap:6px}
+.pill{display:inline-block;border:1px solid var(--pink);border-radius:100px;font-size:14px;white-space:nowrap;writing-mode:vertical-rl;transform:rotate(180deg);padding:18px 6px}
+.for{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:14px}
+.for span{writing-mode:vertical-rl;transform:rotate(180deg)}
+.logo{display:block;width:32px;height:32px}
+main{margin-left:80px}
+.band{padding:clamp(32px,5vw,72px) max(4vw,20px)}
+.in{max-width:1500px;margin:0 auto}
+.cap{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.88;margin:0}
+h1.cap{font-size:clamp(56px,8vw,120px)}
+.sub{font-size:20px;font-weight:300;margin-top:16px;max-width:52ch}
+
+/* nós */
+.node{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:10px 14px;border:1px solid var(--ink);border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.25;background:#fff;transition:background .15s,color .15s,border-color .15s}
+.node i{font-style:normal;font-size:14px;opacity:.5;flex:none}
+a.node:hover,a.node:focus-visible{background:var(--red);border-color:var(--red);color:#fff;outline:none}
+a.node:hover i,a.node:focus-visible i{opacity:1}
+.node.l1{font-weight:500}
+.node.l2{border-color:var(--rule)}
+.node.act{background:var(--pink);border-color:var(--pink)}
+.node.off{border:1px dashed var(--rule);color:var(--mute);cursor:default}
+.node small{display:block;font-size:12px;color:var(--mute)}
+a.node:hover small,a.node:focus-visible small{color:#fff}
+
+.top{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-top:56px}
+.top .home{grid-column:4 / span 2}
+.top .acts{grid-column:6 / span 3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;position:relative}
+.top .acts::before{content:"";position:absolute;right:100%;top:50%;width:12px;border-top:1px dashed var(--red)}
+.home .node{background:var(--ink);color:#fff;font-weight:500}
+.home a.node:hover{background:var(--red)}
+
+.tree{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-top:40px;padding-top:24px}
+.tree::before{content:"";position:absolute;top:0;left:calc((100% - 70px)/16);right:calc((100% - 70px)/16);border-top:1px solid var(--ink)}
+.tree::after{content:"";position:absolute;top:-40px;left:50%;height:40px;border-left:1px solid var(--ink)}
+.col{position:relative;display:flex;flex-direction:column;gap:10px}
+.col::before{content:"";position:absolute;top:-24px;left:50%;height:24px;border-left:1px solid var(--ink)}
+.col .kids{display:flex;flex-direction:column;gap:8px;padding-left:8px;border-left:1px solid var(--rule);margin-left:8px}
+.node.l2{font-size:14px;padding:8px 10px;min-height:44px}
+.node span{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+
+.foot{margin-top:56px;border-top:1px solid var(--ink);padding-top:16px}
+.foot h2,.legend h2{font-size:14px;font-weight:500;color:var(--mute);margin:0 0 12px}
+.foot .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.foot .grid > div{display:flex;flex-direction:column;gap:10px}
+
+.legend{margin-top:56px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend b{display:inline-block;width:28px;height:16px;border-radius:4px;border:1px solid var(--ink)}
+.legend b.l2{border-color:var(--rule)}
+.legend b.act{background:var(--pink);border-color:var(--pink)}
+.legend b.off{border:1px dashed var(--rule)}
+
+footer.band{background:var(--ink);color:#fff;padding-block:24px}
+footer .in{display:flex;align-items:center;gap:16px}
+footer img{width:32px;height:32px}
+
+@media(max-width:1100px){
+  .top,.tree{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .top .home{grid-column:1 / span 2}.top .acts{grid-column:3 / span 2}.top .acts::before{display:none}
+  .tree::before,.tree::after,.col::before{display:none}
+  .tree{row-gap:32px;border-top:1px solid var(--ink)}
+}
+@media(max-width:640px){
+  .side{display:none}main{margin-left:0}
+  .top,.tree,.foot .grid{grid-template-columns:minmax(0,1fr)}
+  .top .home,.top .acts{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<aside class="side" aria-label="Projeto">
+  <div class="pills"><span class="pill">Mapa do site</span><span class="pill">Casa de São Lourenço</span></div>
+  <div class="for"><span>For</span><span>Burel Mountain Hotels</span><img class="logo" src="../logo.svg" alt="Casulo Studio"></div>
+</aside>
+<main>
+  <section class="band">
+    <div class="in">
+      <h1 class="cap">Mapa do site</h1>
+      <p class="sub">Casa de São Lourenço. Cada caixa abre a página no protótipo.</p>
+
+      <div class="top" id="top"></div>
+      <div class="tree" id="tree"></div>
+
+      <div class="foot">
+        <h2>Rodapé</h2>
+        <div class="grid" id="foot"></div>
+      </div>
+
+      <div class="legend">
+        <span><b></b>Menu principal</span>
+        <span><b class="l2"></b>Subpágina</span>
+        <span><b class="act"></b>Ação</span>
+        <span><b class="off"></b>Fora do protótipo</span>
+      </div>
+    </div>
+  </section>
+  <footer class="band"><div class="in"><img src="../logo.svg" alt=""><span>Casulo Studio</span></div></footer>
+</main>
+
+<script>
+  // k = página no protótipo; sem k = fora do protótipo (com nota)
+  const HOME = { t: 'Homepage', k: 'home' };
+  const ACTS = [
+    { t: 'Reservar', n: 'Motor de reservas externo' },
+    { t: 'Gift Vouchers', k: 'vouchers' }
+  ];
+  const TREE = [
+    { t: 'A Serra', k: 'serra', c: [{ t: 'À volta', k: 'a-volta' }, { t: 'Como chegar', k: 'como-chegar' }] },
+    { t: 'Quartos', k: 'quartos', c: [{ t: 'Detalhe do quarto', k: 'quarto' }] },
+    { t: 'Restaurante', k: 'restaurante', c: [{ t: 'Menu e vinhos', k: 'm-menu' }, { t: 'Reservar mesa', k: 'm-mesa' }] },
+    { t: 'Spa', k: 'spa', c: [{ t: 'Menu de spa', k: 'm-spamenu' }, { t: 'Programas de spa', n: 'Parte 2' }] },
+    { t: 'Programas', k: 'programas', c: [{ t: 'Detalhe do programa', k: 'programa' }] },
+    { t: 'Atividades', k: 'actividades', c: [{ t: 'Detalhe da atividade', k: 'actividade' }] },
+    { t: 'A Casa', k: 'a-casa', c: [{ t: 'O Hotel: história e arquitetura', k: 'o-hotel' }, { t: 'Lã, burel e poesia bordada', k: 'burel' }, { t: 'Sustentabilidade', k: 'sustentabilidade' }, { t: 'Grupo Burel', k: 'grupo-burel' }] },
+    { t: 'Revista', n: 'Parte 2' }
+  ];
+  const FOOT = [
+    [{ t: 'Contactos', k: 'contactos' }, { t: 'Perguntas frequentes', k: 'faq' }],
+    [{ t: 'Subscrever newsletter', k: 'p-newsletter' }],
+    [{ t: 'Políticas do hotel', k: 'politicas' }, { t: 'Privacidade (RGPD)', k: 'politicas' }, { t: 'Política de cookies', k: 'politicas' }, { t: 'Livro de Reclamações', n: 'Link externo' }, { t: 'RNET 8090' , n: 'Só texto' }]
+  ];
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const node = (x, cls = '') => x.k
+    ? `<a class="node ${cls}" href="/prototipos/csl/?mapa=1#${x.k}"><span>${esc(x.t)}</span><i aria-hidden="true">↗</i></a>`
+    : `<span class="node off ${cls}"><span>${esc(x.t)}${x.n ? `<small>${esc(x.n)}</small>` : ''}</span></span>`;
+
+  document.getElementById('top').innerHTML =
+    `<div class="home">${node(HOME)}</div><div class="acts">${ACTS.map(a => node(a, 'act')).join('')}</div>`;
+  document.getElementById('tree').innerHTML = TREE.map(s =>
+    `<div class="col">${node(s, 'l1')}${s.c ? `<div class="kids">${s.c.map(c => node(c, 'l2')).join('')}</div>` : ''}</div>`).join('');
+  document.getElementById('foot').innerHTML = FOOT.map(g => `<div>${g.map(x => node(x, 'l2')).join('')}</div>`).join('');
+</script>
+<a class="hub-back" href="/" aria-label="Voltar ao hub">← Hub</a>
+<style>.hub-back{position:fixed;right:20px;top:16px;z-index:2147483000;background:#111;color:#fff;font:500 14px/1 Heebo,system-ui,-apple-system,sans-serif;padding:12px 16px;border-radius:100px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}.hub-back:hover{background:#F64040}@media print{.hub-back{display:none}}</style>
+</body>
+</html>
