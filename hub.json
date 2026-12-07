@@ -8,6 +8,11 @@
       "url": "calendario/",
       "historico": [
         {
+          "versao": "V2",
+          "data": "2026-12-03",
+          "nota": "Direção de arte da CSL a 17 dez, aprovação até 23 dez."
+        },
+        {
           "versao": "V1",
           "data": "2026-12-02",
           "nota": "Datas revistas."
@@ -34,7 +39,7 @@
         {
           "versao": "V1",
           "data": "2026-12-03",
-          "nota": "Primeira versão."
+          "nota": "Primeira versão, com as páginas do diagrama de estrutura."
         }
       ]
     }
@@ -46,6 +51,11 @@
       "url": "prototipo-csl-1/",
       "historico": [
         {
+          "versao": "V2",
+          "data": "2026-12-03",
+          "nota": "Quatro momentos do hóspede, com ligação ao protótipo."
+        },
+        {
           "versao": "V1",
           "data": "2026-12-02",
           "nota": "Para a reunião de 3 dez."
@@ -53,8 +63,19 @@
       ]
     }
   ],
-  "versao": "V10",
+  "versao": "V11",
   "registo": [
+    {
+      "versao": "V11",
+      "data": "2026-12-07",
+      "notas": [
+        "Mapa do site da CSL, com ligação a cada página do protótipo",
+        "Formulário de feedback organizado por área do site",
+        "Apresentação da parte 1 em quatro momentos do hóspede",
+        "Calendário: direção de arte a 17 dez, aprovação até 23 dez",
+        "Site escondido dos motores de busca"
+      ]
+    },
     {
       "versao": "V10",
       "data": "2026-12-02",
@@ -117,7 +138,7 @@
       "data": "2026-12-02",
       "notas": [
         "Protótipos navegáveis da CSL e da CPD juntos ao hub",
-        "Calendário: parte 1 a 3 dez, direção de arte a 17 dez, parte 2 a 18 dez, UI a 6 jan, design CSL fechado a 8 jan, CPD em aberto"
+        "Calendário: parte 1 a 3 dez, direção de arte a 16 dez, parte 2 a 18 dez, UI a 6 jan, design CSL fechado a 8 jan, CPD em aberto"
       ]
     },
     {
