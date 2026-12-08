@@ -10,7 +10,7 @@
         {
           "versao": "V3",
           "data": "2026-12-08",
-          "nota": "Aprovação da parte 1 até qua 16 dez. Sai a parte 2 do protótipo."
+          "nota": "Aprovação do protótipo até qua 16 dez. Sai a parte 2 do protótipo."
         },
         {
           "versao": "V2",
@@ -51,7 +51,7 @@
   ],
   "apresentacoes": [
     {
-      "nome": "Protótipo CSL · parte 1",
+      "nome": "Protótipo CSL",
       "data": "2026-12-03",
       "url": "prototipo-csl-1/",
       "historico": [
@@ -74,13 +74,21 @@
     }
   ],
   "versao": "V12",
+  "feedback": [
+    {
+      "nome": "Protótipo CSL",
+      "prazo": "2026-12-10",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSeJYZHq2c87uSnthgyaEJmMGMLzzzgcY-s3KbspGe0KhwRN-w/viewform"
+    }
+  ],
   "registo": [
     {
       "versao": "V12",
       "data": "2026-12-08",
       "notas": [
         "Calendário: aprovação da parte 1 passa para qua 16 dez",
-        "Protótipo CSL parte 2 sai do calendário e da apresentação"
+        "Protótipo CSL parte 2 sai do calendário e da apresentação",
+        "«Protótipo CSL · parte 1» passa a «Protótipo CSL»"
       ]
     },
     {
@@ -165,13 +173,6 @@
       "notas": [
         "Hub criado com o calendário e a apresentação do protótipo CSL parte 1"
       ]
-    }
-  ],
-  "feedback": [
-    {
-      "nome": "Protótipo CSL · parte 1",
-      "prazo": "2026-12-10",
-      "url": "https://docs.google.com/forms/d/e/1FAIpQLSeJYZHq2c87uSnthgyaEJmMGMLzzzgcY-s3KbspGe0KhwRN-w/viewform"
     }
   ]
 }

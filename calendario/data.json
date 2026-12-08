@@ -17,7 +17,7 @@
     },
     {
       "tema": "Ligação ao motor de reservas",
-      "nota": "Motor e forma de integração por definir. Afeta o flow de reserva no protótipo CSL parte 1 e os sprints S2 (CSL) e S7 (CPD)."
+      "nota": "Motor e forma de integração por definir. Afeta o flow de reserva no protótipo CSL e os sprints S2 (CSL) e S7 (CPD)."
     }
   ],
   "marcos": [
@@ -44,13 +44,13 @@
     {
       "data": "2026-12-03",
       "hotel": "CSL",
-      "tema": "Protótipo CSL · parte 1",
+      "tema": "Protótipo CSL",
       "detalhe": "Estrutura e navegação, Homepage, A Serra, Quartos, Programas e detalhes, flow de reserva, Gift Vouchers, landing do grupo. Feedback escrito até qui 10 dez.",
       "feito": true,
       "aprovacoes": [
         {
           "data": "2026-12-16",
-          "nome": "Protótipo CSL · parte 1",
+          "nome": "Protótipo CSL",
           "feito": false
         }
       ],

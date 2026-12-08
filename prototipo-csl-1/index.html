@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Protótipo CSL · parte 1</title>
+<title>Protótipo CSL</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -138,7 +138,7 @@ body.guiao .tp{display:flex;position:relative;z-index:5;flex-direction:column;mi
     <div class="cap">Protótipo protótipo protótipo</div>
     <div class="cap">Protótipo protótipo protótipo</div>
   </div>
-  <p class="cpill">Protótipo CSL · parte 1</p>
+  <p class="cpill">Protótipo CSL</p>
   <img class="sticker" src="logo.svg" alt="Casulo Studio">
   <p class="cdate">Casa de São Lourenço · 3 dezembro 2026</p>
 </section>
@@ -278,7 +278,7 @@ body.guiao .tp{display:flex;position:relative;z-index:5;flex-direction:column;mi
 <!-- 21 · calendário -->
 <section class="s" aria-label="Próximos passos">
   <div class="body">
-    <h2 class="t">Daqui até à aprovação da parte 1</h2>
+    <h2 class="t">Daqui até à aprovação do protótipo</h2>
     <div class="tl">
       <div class="r"><div class="lab">Hoje<span>qui 3 dez</span></div><div class="track"><span class="bar k" style="left:2%">Primeiras impressões na sala</span></div></div>
       <div class="r"><div class="lab">Formulário<span>até qui 10 dez</span></div><div class="track"><span class="bar" style="left:14%">O vosso feedback, no formulário</span></div></div>
@@ -328,12 +328,12 @@ body.guiao .tp{display:flex;position:relative;z-index:5;flex-direction:column;mi
   </div></section>`).join(''));
   tpl.remove();
 
-  const side = dark => `<div class="side" aria-hidden="true"><div class="pills"><span class="pill">Protótipo CSL · parte 1</span><span class="pill">3 dezembro 2026</span></div><div class="foot"><span>Burel Mountain Hotels</span><span>For</span><img src="logo.svg" alt=""></div></div>`;
+  const side = dark => `<div class="side" aria-hidden="true"><div class="pills"><span class="pill">Protótipo CSL</span><span class="pill">3 dezembro 2026</span></div><div class="foot"><span>Burel Mountain Hotels</span><span>For</span><img src="logo.svg" alt=""></div></div>`;
   const slides = [...document.querySelectorAll('.s')];
   slides.forEach(s => { if (!s.classList.contains('cover') && !s.classList.contains('final')) s.insertAdjacentHTML('afterbegin', side()); });
 
   const NOTES = [
-    'Boa tarde a todos e obrigado por estarem aqui. Hoje mostramos a primeira parte do protótipo do novo site da Casa de São Lourenço. A ideia é percorrermos juntos o site como se fôssemos hóspedes.',
+    'Boa tarde a todos e obrigado por estarem aqui. Hoje mostramos o protótipo do novo site da Casa de São Lourenço. A ideia é percorrermos juntos o site como se fôssemos hóspedes.',
     'Temos cerca de uma hora. Começamos por enquadrar o que vamos ver e relembrar os vossos objetivos. A maior parte do tempo é a navegar, em quatro momentos do hóspede. No fim, o que já está decidido e os próximos passos.',
     'Primeiro, o que vamos ver hoje.',
     'Hoje olhamos para a experiência: como o site está organizado e como o hóspede chega do primeiro contacto até à reserva. Cores, tipografia, fotografia e textos finais vêm depois.',
