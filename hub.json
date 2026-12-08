@@ -8,6 +8,11 @@
       "url": "calendario/",
       "historico": [
         {
+          "versao": "V3",
+          "data": "2026-12-08",
+          "nota": "Aprovação do protótipo CSL parte 1 até qua 16 dez."
+        },
+        {
           "versao": "V2",
           "data": "2026-12-03",
           "nota": "Direção de arte da CSL a 17 dez, aprovação até 23 dez."
@@ -63,8 +68,15 @@
       ]
     }
   ],
-  "versao": "V11",
+  "versao": "V12",
   "registo": [
+    {
+      "versao": "V12",
+      "data": "2026-12-08",
+      "notas": [
+        "Calendário: aprovação da parte 1 passa para qua 16 dez"
+      ]
+    },
     {
       "versao": "V11",
       "data": "2026-12-07",
