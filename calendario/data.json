@@ -74,24 +74,6 @@
       ]
     },
     {
-      "data": "2026-12-18",
-      "hotel": "CSL",
-      "tema": "Protótipo CSL · parte 2",
-      "detalhe": "Restaurante Fatiga, Spa, Actividades, A Casa e subpáginas, Grupo Burel, Sustentabilidade, Revista, Contactos, FAQ, Políticas, pop-ups. Feedback escrito até seg 4 jan.",
-      "feito": false,
-      "aprovacoes": [
-        {
-          "data": "2027-01-07",
-          "nome": "Protótipo CSL · parte 2",
-          "feito": false
-        }
-      ],
-      "feedback": {
-        "data": "2027-01-04",
-        "feito": false
-      }
-    },
-    {
       "data": "2027-01-06",
       "hotel": "CSL",
       "tema": "UI CSL · Homepage e UI kit",

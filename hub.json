@@ -10,7 +10,7 @@
         {
           "versao": "V3",
           "data": "2026-12-08",
-          "nota": "Aprovação do protótipo CSL parte 1 até qua 16 dez."
+          "nota": "Aprovação da parte 1 até qua 16 dez. Sai a parte 2 do protótipo."
         },
         {
           "versao": "V2",
@@ -56,6 +56,11 @@
       "url": "prototipo-csl-1/",
       "historico": [
         {
+          "versao": "V3",
+          "data": "2026-12-08",
+          "nota": "Aprovação a 16 dez; sem parte 2."
+        },
+        {
           "versao": "V2",
           "data": "2026-12-03",
           "nota": "Quatro momentos do hóspede, com ligação ao protótipo."
@@ -74,7 +79,8 @@
       "versao": "V12",
       "data": "2026-12-08",
       "notas": [
-        "Calendário: aprovação da parte 1 passa para qua 16 dez"
+        "Calendário: aprovação da parte 1 passa para qua 16 dez",
+        "Protótipo CSL parte 2 sai do calendário e da apresentação"
       ]
     },
     {
