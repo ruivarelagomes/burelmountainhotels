@@ -5,13 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Burel Mountain Hotels · Look &amp; Feel</title>
 <style>
-/* TYPE Timeless (installed locally) first; Newsreader and Inter (OFL, in fonts/) only as fallbacks */
+/* TYPE Timeless Serif (local install, or fonts/ when present) first; Newsreader and Inter (OFL, in fonts/) only as fallbacks */
+@font-face{font-family:"BMH Serif";src:local("Timeless Serif Light"),local("TimelessSerif-Light"),url(fonts/TimelessSerif-Light.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"BMH Serif";src:local("Timeless Serif Light Italic"),local("TimelessSerif-LightItalic"),url(fonts/TimelessSerif-LightItalic.woff2) format("woff2");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"BMH Text";src:local("Timeless Serif Text"),local("TimelessSerif-TextRegular"),url(fonts/TimelessSerif-TextRegular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"BMH Text";src:local("Timeless Serif Text Medium"),local("TimelessSerif-TextMedium"),url(fonts/TimelessSerif-TextMedium.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"BMH Text";src:local("Timeless Serif Italic"),local("TimelessSerif-RegularItalic"),url(fonts/TimelessSerif-RegularItalic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Newsreader";src:url(fonts/Newsreader.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 @font-face{font-family:"Newsreader";src:url(fonts/Newsreader-Italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
 @font-face{font-family:"Inter";src:url(fonts/Inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
   --paper:#FFFFFF;--ink:#141413;--soft:#55524D;--hair:#D9D5CD;--night:#121211;--bone:#F5F3EE;--red:#F64040;
-  --serif:"Timeless Serif","Timeless","TimelessSerif","Newsreader",Georgia,serif;
+  --serif:"BMH Serif","Newsreader",Georgia,serif;
+  --text:"BMH Text","Newsreader",Georgia,serif;
   --sans:"Timeless Sans","TimelessSans","Inter",Arial,sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
@@ -27,7 +33,7 @@ p,h1,h2,h3{margin:0}
 .eb{position:absolute;left:40px;top:36px;display:flex;align-items:center;gap:12px}
 .eb-dot{width:12px;height:12px;border-radius:50%;border:1.5px solid currentColor;display:inline-block}
 .eb-k{font-size:24px;font-family:var(--sans)}
-.eb-s{font-size:26px;font-family:var(--serif)}
+.eb-s{font-size:26px;font-family:var(--text)}
 .dark .eb,.photo .eb{color:var(--bone)}
 
 /* dividers */
@@ -41,14 +47,14 @@ p,h1,h2,h3{margin:0}
 .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:64px;margin-top:auto}
 .col{border-left:1px solid var(--ink);padding-left:32px;min-height:300px}
 .k{font-size:24px;font-weight:500;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px}
-.v{font-family:var(--serif);font-size:30px;line-height:1.4}
+.v{font-family:var(--text);font-size:30px;line-height:1.4}
 .statement{font-family:var(--serif);font-style:italic;font-weight:300;font-size:44px;margin-top:40px}
 .rows{display:flex;flex-direction:column;margin-top:56px}
 .row{display:grid;grid-template-columns:260px 1fr 1fr;gap:48px;padding:20px 0;border-top:1px solid var(--hair)}
 .row.head{border-top:none;padding-top:0}
 .rk{font-size:24px;font-weight:500;letter-spacing:1px;text-transform:uppercase;line-height:1.6}
-.rv{font-family:var(--serif);font-size:29px;line-height:1.35}
-.rh{font-family:var(--serif);font-size:36px;font-weight:400}
+.rv{font-family:var(--text);font-size:29px;line-height:1.35}
+.rh{font-family:var(--text);font-size:36px;font-weight:400}
 .rh i{color:var(--soft)}
 .li{display:grid;gap:32px;padding:20px 0;border-top:1px solid var(--hair)}
 .li .k{margin-bottom:0}
@@ -61,7 +67,7 @@ p,h1,h2,h3{margin:0}
 .pal-title{position:absolute;left:160px;top:76px;width:1600px;text-align:center;font-family:var(--serif);font-weight:300;font-size:80px;color:#fff}
 .swatches{position:absolute;left:174px;top:220px;width:1572px;display:flex;gap:24px;justify-content:center}
 .sw{width:296px;height:680px;display:flex;flex-direction:column;justify-content:flex-end;padding:32px}
-.sw .n{font-family:var(--serif);font-size:32px;line-height:1.2}
+.sw .n{font-family:var(--text);font-size:32px;line-height:1.2}
 .sw .h{font-size:24px;letter-spacing:1px;margin-top:6px}
 .pal-note{position:absolute;left:160px;top:944px;width:1600px;text-align:center;font-family:var(--serif);font-style:italic;font-weight:300;font-size:32px;color:#EDEBE6}
 
