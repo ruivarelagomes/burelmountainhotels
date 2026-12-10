@@ -8,6 +8,7 @@ Site estático (Vercel) com tudo o que o cliente vê:
 | `/calendario/` | Calendário do projeto (`calendario/data.json`) |
 | `/prototipos/csl/`, `/prototipos/cpd/` | Protótipos navegáveis |
 | `/prototipo-csl-1/` | Apresentação do protótipo CSL parte 1 |
+| `/look-and-feel/` | Apresentação Look & Feel (CSL e CPD), com `look-and-feel.pdf` |
 | `/arquivo/` | Versões anteriores (cópias congeladas) |
 
 ## Como publicar uma nova versão
