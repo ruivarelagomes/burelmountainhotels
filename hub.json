@@ -71,21 +71,9 @@
           "nota": "Para a reunião de 3 dez."
         }
       ]
-    },
-    {
-      "nome": "Look & Feel",
-      "data": "2026-12-10",
-      "url": "look-and-feel/",
-      "historico": [
-        {
-          "versao": "V1",
-          "data": "2026-12-10",
-          "nota": "Sensory design, estratégia visual, tipografia, cores e texturas, com PDF para descarregar."
-        }
-      ]
     }
   ],
-  "versao": "V13",
+  "versao": "V12",
   "feedback": [
     {
       "nome": "Protótipo CSL",
@@ -94,13 +82,6 @@
     }
   ],
   "registo": [
-    {
-      "versao": "V13",
-      "data": "2026-12-10",
-      "notas": [
-        "Apresentação Look & Feel das duas casas, com controlos, notas de orador e PDF"
-      ]
-    },
     {
       "versao": "V12",
       "data": "2026-12-08",
