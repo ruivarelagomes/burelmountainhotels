@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burel Mountain Hotels · Look &amp; Feel</title>
+<style>
+/* TYPE Timeless (installed locally) first; Newsreader and Inter (OFL, in fonts/) only as fallbacks */
+@font-face{font-family:"Newsreader";src:url(fonts/Newsreader.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/Newsreader-Italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/Inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --paper:#FFFFFF;--ink:#141413;--soft:#55524D;--hair:#D9D5CD;--night:#121211;--bone:#F5F3EE;--red:#F64040;
+  --serif:"Timeless Serif","Timeless","TimelessSerif","Newsreader",Georgia,serif;
+  --sans:"Timeless Sans","TimelessSans","Inter",Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#1c1c1c;overflow:hidden;font:16px/1.5 var(--sans);color:var(--ink)}
+p,h1,h2,h3{margin:0}
+.viewport{position:fixed;inset:0 0 56px 0;display:grid;place-items:center}
+.stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center center}
+.slide{position:absolute;inset:0;padding:128px;background:var(--paper);color:var(--ink);display:none;flex-direction:column;overflow:hidden;font-family:var(--sans)}
+.slide.on{display:flex}
+.slide .sn{display:none}
+
+/* eyebrow */
+.eb{position:absolute;left:40px;top:36px;display:flex;align-items:center;gap:12px}
+.eb-dot{width:12px;height:12px;border-radius:50%;border:1.5px solid currentColor;display:inline-block}
+.eb-k{font-size:24px;font-family:var(--sans)}
+.eb-s{font-size:26px;font-family:var(--serif)}
+.dark .eb,.photo .eb{color:var(--bone)}
+
+/* dividers */
+.slide.dark{background:var(--night);color:var(--bone)}
+.div-title{position:absolute;left:120px;bottom:96px;width:1680px;font-family:var(--serif);font-weight:300;font-size:210px;line-height:1;letter-spacing:-3px;color:var(--bone)}
+.div-sub{position:absolute;left:128px;top:560px;width:1100px;font-family:var(--serif);font-style:italic;font-weight:300;font-size:40px;line-height:1.3;color:#B9B4AA}
+
+/* content */
+.title{font-family:var(--serif);font-weight:300;font-size:96px;line-height:1.05;letter-spacing:-1px;margin-top:40px}
+.lede{font-family:var(--serif);font-weight:300;font-size:36px;line-height:1.35;color:var(--soft);margin-top:32px;max-width:1180px}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:64px;margin-top:auto}
+.col{border-left:1px solid var(--ink);padding-left:32px;min-height:300px}
+.k{font-size:24px;font-weight:500;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px}
+.v{font-family:var(--serif);font-size:30px;line-height:1.4}
+.statement{font-family:var(--serif);font-style:italic;font-weight:300;font-size:44px;margin-top:40px}
+.rows{display:flex;flex-direction:column;margin-top:56px}
+.row{display:grid;grid-template-columns:260px 1fr 1fr;gap:48px;padding:20px 0;border-top:1px solid var(--hair)}
+.row.head{border-top:none;padding-top:0}
+.rk{font-size:24px;font-weight:500;letter-spacing:1px;text-transform:uppercase;line-height:1.6}
+.rv{font-family:var(--serif);font-size:29px;line-height:1.35}
+.rh{font-family:var(--serif);font-size:36px;font-weight:400}
+.rh i{color:var(--soft)}
+.li{display:grid;gap:32px;padding:20px 0;border-top:1px solid var(--hair)}
+.li .k{margin-bottom:0}
+.spec{mix-blend-mode:multiply}
+.pill{display:inline-block;font-size:24px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 18px;border:1px solid var(--ink);border-radius:40px}
+
+/* palettes */
+.slide.photo{padding:0;background:#3A3B36}
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.pal-title{position:absolute;left:160px;top:76px;width:1600px;text-align:center;font-family:var(--serif);font-weight:300;font-size:80px;color:#fff}
+.swatches{position:absolute;left:174px;top:220px;width:1572px;display:flex;gap:24px;justify-content:center}
+.sw{width:296px;height:680px;display:flex;flex-direction:column;justify-content:flex-end;padding:32px}
+.sw .n{font-family:var(--serif);font-size:32px;line-height:1.2}
+.sw .h{font-size:24px;letter-spacing:1px;margin-top:6px}
+.pal-note{position:absolute;left:160px;top:944px;width:1600px;text-align:center;font-family:var(--serif);font-style:italic;font-weight:300;font-size:32px;color:#EDEBE6}
+
+/* download */
+.dl{display:inline-flex;align-items:center;gap:16px;margin-top:56px;align-self:flex-start;background:var(--bone);color:var(--night);font:500 28px/1 var(--sans);padding:26px 40px;border-radius:100px;text-decoration:none}
+.dl:hover{background:#fff}
+.dl:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.dl-meta{font-size:24px;color:#B9B4AA;margin-top:24px}
+
+/* controls (as in the Burel Factory slides) */
+.ctl{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;background:#111;color:#fff;font-size:15px;z-index:10;font-family:Heebo,system-ui,sans-serif}
+.ctl .g{display:flex;align-items:center;gap:8px}
+.ctl button,.ctl a{font:500 15px Heebo,system-ui,sans-serif;color:#fff;background:transparent;border:1px solid #444;border-radius:100px;min-height:40px;min-width:40px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.ctl button:hover,.ctl a:hover{border-color:#fff}
+.ctl button:disabled{opacity:.35;cursor:default}
+.ctl button:focus-visible,.ctl a:focus-visible,.ctl select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ctl button.main{background:var(--red);border-color:var(--red)}
+.ctl select{font:15px Heebo,system-ui,sans-serif;background:#111;color:#fff;border:1px solid #444;border-radius:100px;min-height:40px;padding:0 12px;max-width:340px}
+.ctl .cnt{font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
+.prog{position:fixed;left:0;bottom:56px;height:3px;background:var(--red);transition:width .2s;z-index:10}
+@media(prefers-reduced-motion:reduce){.prog{transition:none}}
+@media(max-width:700px){.ctl .hide-s{display:none}.ctl select{max-width:150px}}
+.notes{position:fixed;left:0;right:0;bottom:56px;height:210px;overflow:auto;background:#1b1b1b;color:#fff;border-top:1px solid #333;padding:20px 24px 24px;z-index:9;display:none;font-family:Heebo,system-ui,sans-serif}
+.notes.on{display:block}.notes .nt{font-size:22px;line-height:1.45;font-weight:300;max-width:70ch;margin:0}.notes .meta{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:#aaa;margin:0 0 10px}.notes .meta b{color:#fff;font-weight:500;font-variant-numeric:tabular-nums}
+.orador .notes .nt{font-size:28px}
+body.notes-on .viewport{bottom:266px}
+.hub-back{position:fixed;right:20px;top:16px;z-index:2147483000;background:#111;color:#fff;font:500 14px/1 Heebo,system-ui,sans-serif;padding:12px 16px;border-radius:100px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.hub-back:hover{background:var(--red)}.hub-back:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{height:auto;overflow:visible;background:#fff}
+  .viewport{position:static;display:block}.stage{position:static;transform:none!important;width:auto;height:auto}
+  .slide{position:relative;display:flex!important;width:1920px;height:1080px;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .slide.no-print{display:none!important}
+  .ctl,.prog,.notes,.hub-back{display:none!important}
+}
+</style>
+</head>
+<body>
+<div class="viewport" id="vp"><div class="stage" id="stage" role="region" aria-roledescription="apresentação" aria-label="Burel Mountain Hotels · Look &amp; Feel">
+
+<section class="slide dark" data-t="Look &amp; Feel">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">Burel Mountain Hotels</p><p class="eb-s">Casa de São Lourenço · Casa das Penhas Douradas</p></div>
+<h1 class="div-title">Look &amp; Feel</h1>
+<p class="sn">Esta apresentação define a atmosfera das duas casas antes de entrarmos nas páginas: sensory design, estratégia visual, tipografia, cor e textura.</p>
+</section>
+
+<section class="slide" data-t="Antes das páginas, a atmosfera">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">O que é Look &amp; Feel</p></div>
+<h2 class="title">Antes das páginas, a atmosfera.</h2>
+<div class="cols">
+<div class="col"><p class="k">O que é</p><p class="v">A linguagem visual de cada casa: cor, tipografia, fotografia, textura, grelha, ritmo e movimento, mostrada em momentos-chave como a abertura, um quarto, o restaurante e uma experiência.</p></div>
+<div class="col"><p class="k">O que não é</p><p class="v">O design final das páginas nem a estrutura do site, que vêm dos wireframes e do protótipo.</p></div>
+<div class="col"><p class="k">Porque importa</p><p class="v">Foca a conversa no visual, sem a misturar com a UX. Evita rever cada página por questões de gosto, e as páginas seguintes avançam mais depressa.</p></div>
+</div>
+</section>
+
+<section class="slide" data-t="Duas casas, uma família">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">Duas casas, uma família</p></div>
+<h2 class="title">Uma família não se desenha um membro de cada vez.</h2>
+<div class="cols">
+<div class="col"><p class="k">O que é comum</p><p class="v">Tipografia, grelha, ritmo e matéria definem a família. Só se vê o que é partilhado com as duas casas lado a lado.</p></div>
+<div class="col"><p class="k">O que é diferente</p><p class="v">A diferença é relativa: São Lourenço parece serena ao lado das Penhas Douradas, e as Penhas Douradas parecem calorosas ao lado de São Lourenço.</p></div>
+<div class="col"><p class="k">O risco</p><p class="v">Desenhada uma de cada vez, a primeira casa fica com tudo. A segunda copia-a ou afasta-se de propósito, e a família perde-se.</p></div>
+</div>
+<p class="statement">Exploramos juntas. Aprovamos em separado.</p>
+<p class="sn">A aprovação mantém-se separada: primeiro a Casa de São Lourenço, depois a Casa das Penhas Douradas, cada uma na sua reunião.</p>
+</section>
+
+<section class="slide dark" data-t="Sensory design">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">01</p></div>
+<p class="div-sub">Um site não tem cheiro, nem frio, nem silêncio. Mas pode lembrá-los.</p>
+<h1 class="div-title">Sensory design</h1>
+</section>
+
+<section class="slide" data-t="Desenhar para os sentidos">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">Sensory design</p></div>
+<h2 class="title">Desenhar para os sentidos, não só para os olhos.</h2>
+<p class="lede">No hotel, a experiência é a lã na pele, o frio no ar, o silêncio do vale. No ecrã não se toca nem se cheira, mas pode-se evocar: imagem, textura, ritmo e tempo fazem a memória completar o resto.</p>
+<div class="cols">
+<div class="col"><p class="k">Porque funciona</p><p class="v">Lemos imagens com o corpo. Ver granito molhado ou lã crua desperta a memória do toque, do frio e do cheiro.</p></div>
+<div class="col"><p class="k">O que muda</p><p class="v">O site deixa de ser um catálogo de quartos e passa a ser uma antecipação da estadia.</p></div>
+<div class="col"><p class="k">Porque vende</p><p class="v">Quem já sentiu o lugar tem menos dúvidas sobre a distância, o preço e o que há para fazer.</p></div>
+</div>
+<p class="sn">Sensory design é uma abordagem que parte da experiência física e emocional, não da informação. Para um hotel de montanha isto é central: o que se vende é uma sensação de lugar, e o site é o primeiro contacto com ela. Responde também às hesitações do briefing, mostrando em vez de explicar.</p>
+</section>
+
+<section class="slide" data-t="Cinco sentidos, um ecrã">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">Sensory design</p></div>
+<h2 class="title">Cinco sentidos, um ecrã.</h2>
+<div class="rows">
+<div class="row head"><p class="rk">Sentido</p><p class="rk">Na casa</p><p class="rk">No site</p></div>
+<div class="row"><p class="rk">Visão</p><p class="rv">O panorama, o nevoeiro no vale, a luz que muda.</p><p class="rv">Fotografia ampla, paleta tonal, o horizonte como linha da grelha.</p></div>
+<div class="row"><p class="rk">Tato</p><p class="rv">A lã, o burel, o granito, a madeira.</p><p class="rv">Textura e grão nos fundos, fotografia de matéria muito de perto.</p></div>
+<div class="row"><p class="rk">Audição</p><p class="rv">O silêncio da montanha, o vento, a lenha.</p><p class="rv">Espaço em branco, poucos elementos, pausas entre secções.</p></div>
+<div class="row"><p class="rk">Paladar</p><p class="rv">A lareira, a cozinha da Serra, o pão, o queijo.</p><p class="rv">Mesa, mãos e produto no restaurante, em fotografia quente e próxima.</p></div>
+<div class="row"><p class="rk">Tempo</p><p class="rv">As estações e o ritmo de quem fica mais dias.</p><p class="rv">Movimento lento, transições suaves, conteúdo que muda com a estação.</p></div>
+</div>
+</section>
+
+<section class="slide dark" data-t="Estratégia visual">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">02</p></div>
+<p class="div-sub">A imagem que queremos deixar a quem ainda não chegou.</p>
+<h1 class="div-title">Estratégia visual</h1>
+</section>
+
+<section class="slide" data-t="Sugerir, não descrever" style="flex-direction:row;gap:96px">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">Estratégia visual</p><p class="eb-s">Referência</p></div>
+<div style="flex:1;display:flex;flex-direction:column">
+<h2 class="title">Sugerir, não descrever.</h2>
+<p class="lede">O tonalismo, no fim do século XIX, pintava a paisagem através da atmosfera: paleta curta, luz difusa e transições suaves.</p>
+<div style="display:flex;flex-direction:column;margin-top:auto">
+<div class="li" style="grid-template-columns:240px 1fr"><p class="k">Paleta curta</p><p class="v">Poucas cores, próximas entre si. É assim que as nossas paletas funcionam.</p></div>
+<div class="li" style="grid-template-columns:240px 1fr"><p class="k">Luz difusa</p><p class="v">Nevoeiro, contraluz, fim de tarde. Nunca o meio-dia duro.</p></div>
+<div class="li" style="grid-template-columns:240px 1fr"><p class="k">Sugestão</p><p class="v">Deixar coisas por dizer, para quem vê completar a imagem.</p></div>
+</div>
+</div>
+<img src="img/tonalismo.webp" alt="Painel de referência sobre o tonalismo, com nove pinturas de paisagem em tons suaves e enevoados" style="width:573px;height:824px;object-fit:cover">
+<p class="sn">O tonalismo é a referência de fundo da estratégia visual. Não vamos imitar pintura: vamos usar o mesmo princípio. A paisagem da Serra vende-se melhor pela atmosfera do que pelo detalhe, e é isso que distingue as duas casas de «hotéis bonitos na Serra».</p>
+</section>
+
+<section class="slide" data-t="Cinco decisões visuais">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">Estratégia visual</p></div>
+<h2 class="title">Cinco decisões visuais.</h2>
+<div class="rows" style="margin-top:auto">
+<div class="li" style="grid-template-columns:80px 400px 1fr;padding:22px 0"><p class="k">01</p><p class="rh">Uma luz só</p><p class="v">Fotografia editada com a mesma luz, suave e tonal. As duas casas partilham-na.</p></div>
+<div class="li" style="grid-template-columns:80px 400px 1fr;padding:22px 0"><p class="k">02</p><p class="rh">A paisagem conduz</p><p class="v">Imagens de margem a margem. A interface recua e o texto encosta-se ao horizonte.</p></div>
+<div class="li" style="grid-template-columns:80px 400px 1fr;padding:22px 0"><p class="k">03</p><p class="rh">Matéria de perto</p><p class="v">Entre panoramas, planos próximos de lã, pedra, madeira e mesa. É o tato da página.</p></div>
+<div class="li" style="grid-template-columns:80px 400px 1fr;padding:22px 0"><p class="k">04</p><p class="rh">Ritmo editorial</p><p class="v">Imagem plena, texto curto, pausa. O site lê-se como se folheia uma revista.</p></div>
+<div class="li" style="grid-template-columns:80px 400px 1fr;padding:22px 0"><p class="k">05</p><p class="rh">Movimento lento</p><p class="v">Transições suaves e imagens que respiram. Nada salta nem pisca.</p></div>
+</div>
+</section>
+
+<section class="slide" data-t="A mesma Serra, duas distâncias">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">Estratégia visual</p></div>
+<h2 class="title">A mesma Serra, duas distâncias.</h2>
+<div class="rows" style="margin-top:auto">
+<div class="row head"><p class="rk"></p><p class="rh">São Lourenço<br><i>a Serra vista de cima</i></p><p class="rh">Penhas Douradas<br><i>a Serra vista de perto</i></p></div>
+<div class="row"><p class="rk">Fotografia</p><p class="rv">Panorama, distância, nevoeiro, horizonte.</p><p class="rv">Trilhos, penedos, objetos, pessoas em movimento.</p></div>
+<div class="row"><p class="rk">Cor</p><p class="rv">Pastéis frios: Neve, Musgo, Glaciar.</p><p class="rv">Lã crua com acentos fundos: Musgo e A Casa.</p></div>
+<div class="row"><p class="rk">Tipografia</p><p class="rv">Serif como voz principal.</p><p class="rv">Sans como voz principal.</p></div>
+<div class="row"><p class="rk">Ritmo</p><p class="rv">Lento, contemplativo, muito espaço.</p><p class="rv">Mais solto, como um caderno de campo.</p></div>
+<div class="row"><p class="rk">Textura</p><p class="rv">Névoa e luz difusa.</p><p class="rv">Lã, pedra e grão de película.</p></div>
+</div>
+</section>
+
+<section class="slide dark" data-t="Tipografia">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">03</p></div>
+<p class="div-sub">Uma família tipográfica, duas vozes.</p>
+<h1 class="div-title">Tipografia</h1>
+</section>
+
+<section class="slide" data-t="Timeless" style="padding:0;flex-direction:row">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">Tipografia</p></div>
+<div style="width:960px;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px">
+<img src="img/aa-serif.png" class="spec" alt="Letras Aa em Timeless Serif" style="width:760px;height:465px;object-fit:contain">
+<p class="pill">Timeless Serif</p>
+</div>
+<div style="width:960px;height:1080px;border-left:1px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px">
+<img src="img/aa-sans.png" class="spec" alt="Letras Aa em Timeless Sans" style="width:700px;height:465px;object-fit:contain">
+<p class="pill">Timeless Sans</p>
+</div>
+<p class="sn">A Timeless tem uma versão serif e uma sans, desenhadas para viver juntas. É isso que nos permite dar uma voz a cada casa sem sair da mesma família.</p>
+</section>
+
+<section class="slide" data-t="Hierarquia invertida">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">Tipografia</p></div>
+<h2 class="title">A mesma família, hierarquia invertida.</h2>
+<div style="display:flex;flex-direction:column;margin-top:auto">
+<div class="li" style="grid-template-columns:520px 1fr;gap:64px;align-items:center;padding:36px 0">
+<div><p class="rh" style="font-size:40px">Casa de São Lourenço</p><p class="v" style="color:var(--soft);margin-top:12px">Serif principal, sans acessória em legendas, menus e dados. Elevada e contemplativa.</p></div>
+<img src="img/nenhum-serif.png" class="spec" alt="Título Nenhum é igual em Timeless Serif" style="width:1000px;height:196px;object-fit:contain">
+</div>
+<div class="li" style="grid-template-columns:520px 1fr;gap:64px;align-items:center;padding:36px 0">
+<div><p class="rh" style="font-size:40px">Casa das Penhas Douradas</p><p class="v" style="color:var(--soft);margin-top:12px">Sans principal, serif acessória em citações, datas e notas de campo. Próxima e de terreno.</p></div>
+<img src="img/nenhum-sans.png" class="spec" alt="Título Nenhum é igual em Timeless Sans" style="width:1000px;height:196px;object-fit:contain">
+</div>
+</div>
+<p class="sn">A mesma fonte nas duas casas cria a família; a hierarquia invertida cria a diferença. Na Penhas Douradas, a serif como acessório serve o caderno de campo de Sousa Martins.</p>
+</section>
+
+<section class="slide dark" data-t="Cores">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">04</p></div>
+<p class="div-sub">As cores de sempre, filtradas pela luz da montanha.</p>
+<h1 class="div-title">Cores</h1>
+</section>
+
+<section class="slide photo" data-t="A Serra ao longe">
+<img class="bg" src="img/serra-longe.webp" alt="Encosta da Serra da Estrela com mato e trilho, vista ao longe sob céu enevoado">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">Cores</p><p class="eb-s">Casa de São Lourenço</p></div>
+<h2 class="pal-title">A Serra ao longe</h2>
+<div class="swatches">
+<div class="sw" style="background:#FFFFFF;color:#141413"><p class="n">Neve</p><p class="h">#FFFFFF</p></div>
+<div class="sw" style="background:#F5F3EE;color:#141413"><p class="n">Lã Crua</p><p class="h">#F5F3EE</p></div>
+<div class="sw" style="background:#B4BCAE;color:#141413"><p class="n">Musgo</p><p class="h">#B4BCAE</p></div>
+<div class="sw" style="background:#AEB5BC;color:#141413"><p class="n">Glaciar</p><p class="h">#AEB5BC</p></div>
+<div class="sw" style="background:#2E2C2A;color:#F5F3EE"><p class="n">Granito</p><p class="h">#2E2C2A</p></div>
+</div>
+<p class="pal-note">Pastéis frios, como a montanha vista do miradouro.</p>
+<p class="sn">Vista de longe, a montanha perde saturação e ganha azul: é a perspetiva atmosférica. A paleta da CSL usa essa distância. Os tons claros servem fundos e blocos; o Granito fica para texto e botões, por causa do contraste.</p>
+</section>
+
+<section class="slide photo" data-t="A Serra de perto">
+<img class="bg" src="img/serra-perto.webp" alt="Penedo de granito com pinheiros e mato em primeiro plano, na Serra da Estrela">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">Cores</p><p class="eb-s">Casa das Penhas Douradas</p></div>
+<h2 class="pal-title">A Serra de perto</h2>
+<div class="swatches">
+<div class="sw" style="background:#F5F3EE;color:#141413"><p class="n">Lã Crua</p><p class="h">#F5F3EE</p></div>
+<div class="sw" style="background:#484532;color:#F5F3EE"><p class="n">Musgo</p><p class="h">#484532</p></div>
+<div class="sw" style="background:#832A2C;color:#F5F3EE"><p class="n">A Casa</p><p class="h">#832A2C</p></div>
+<div class="sw" style="background:#2E2C2A;color:#F5F3EE"><p class="n">Granito</p><p class="h">#2E2C2A</p></div>
+</div>
+<p class="pal-note">Cores fundas e quentes, da pedra, do mato e das fachadas da casa.</p>
+<p class="sn">De perto, a Serra tem mais contraste: o verde-oliva do mato, o granito, o vermelho das fachadas do hotel. A Casa é a cor de assinatura da CPD e usa-se com parcimónia, em botões de reserva e momentos-chave.</p>
+</section>
+
+<section class="slide dark" data-t="Texturas">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">05</p></div>
+<p class="div-sub">A luz e a matéria da Serra, sem a mostrar toda.</p>
+<h1 class="div-title">Texturas</h1>
+</section>
+
+<section class="slide" data-t="Texturas dão camada à marca" style="flex-direction:row;gap:96px">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">Texturas</p></div>
+<div style="flex:1;display:flex;flex-direction:column">
+<h2 class="title">Texturas dão camada à marca.</h2>
+<p class="lede">Evitam que o site pareça frio ou técnico, e trazem tato, profundidade e o cuidado de uma marca feita nos detalhes.</p>
+<div style="display:flex;flex-direction:column;margin-top:auto">
+<div class="li" style="grid-template-columns:280px 1fr"><p class="k">Contra o asséptico</p><p class="v">O grão quebra a perfeição do ecrã e aproxima-o da lã, da pedra e da película.</p></div>
+<div class="li" style="grid-template-columns:280px 1fr"><p class="k">Mood imediato</p><p class="v">Antes de ler, já se sente o frio do vale ou o calor do fim de tarde.</p></div>
+<div class="li" style="grid-template-columns:280px 1fr"><p class="k">Transporte</p><p class="v">Guardamos só a luz e a cor da Serra. É memória do lugar, estilizada.</p></div>
+<div class="li" style="grid-template-columns:280px 1fr"><p class="k">Exclusividade</p><p class="v">Feitas das fotografias dos próprios hotéis, são únicas da Burel.</p></div>
+</div>
+</div>
+<img src="img/textura-luz.webp" alt="Textura abstrata em faixas horizontais de laranja, verde escuro e cinza nevoeiro, com grão" style="width:550px;height:824px;object-fit:cover">
+<p class="sn">As texturas funcionam como a lã para o corpo: não se olham, sentem-se. No site servem de fundo a secções, citações e transições, e ligam a fotografia à paleta. Na CSL partem do nevoeiro e do vale glaciar; na CPD, da lã, dos penedos e da turfa. São imagens leves e não pesam no carregamento.</p>
+</section>
+
+<section class="slide" data-t="Da paisagem à textura" style="align-items:center;justify-content:center;gap:40px">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">Texturas</p></div>
+<div style="display:flex;gap:24px">
+<img src="img/paisagem-nevoeiro.webp" alt="Encosta ao pôr do sol com nevoeiro no vale e duas árvores isoladas" style="width:467px;height:700px;object-fit:cover">
+<img src="img/textura-luz.webp" alt="Textura abstrata criada a partir da mesma paisagem, em faixas de luz e cor com grão" style="width:467px;height:700px;object-fit:cover">
+</div>
+<p class="statement" style="margin-top:0;font-size:36px">Da paisagem à textura: a mesma luz, abstraída.</p>
+<p class="sn">Processo: partimos de uma fotografia do hotel, desfocamos e esticamos até ficar só a luz e a cor, e juntamos grão de película. O resultado é coerente com a paleta e reconhecível sem ser literal.</p>
+</section>
+
+<section class="slide dark" data-t="Sentir a Serra antes de lá chegar">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">Burel Mountain Hotels</p></div>
+<p class="div-sub">Próximo passo: snapshots da Casa de São Lourenço.</p>
+<h1 class="div-title" style="font-size:160px;letter-spacing:-2px">Sentir a Serra antes de lá chegar.</h1>
+</section>
+
+<section class="slide dark no-print" data-t="Descarregar em PDF">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k">Burel Mountain Hotels</p><p class="eb-s">Look &amp; Feel</p></div>
+<div style="margin-top:auto;margin-bottom:auto">
+<h2 class="title" style="color:var(--bone)">Levar a apresentação consigo.</h2>
+<p class="lede" style="color:#B9B4AA">A versão em PDF tem todos os slides, para ler offline, imprimir ou partilhar.</p>
+<a class="dl" href="look-and-feel.pdf" download>Descarregar PDF <span aria-hidden="true">↓</span></a>
+<p class="dl-meta">PDF · 20 páginas · 6 MB</p>
+</div>
+</section>
+
+</div></div>
+<div class="prog" id="prog"></div>
+<aside class="notes" id="notes" aria-live="polite"><p class="meta"><span id="nnext"></span><span>Tempo <b id="ntime">00:00</b></span></p><p class="nt" id="ntext"></p></aside>
+<nav class="ctl" aria-label="Controlos da apresentação">
+  <div class="g">
+    <button id="first" class="hide-s" aria-label="Primeiro slide">⇤</button>
+    <button id="prev" aria-label="Slide anterior">←</button>
+    <span class="cnt" id="cnt" aria-live="polite">1 / 1</span>
+    <button id="next" class="main" aria-label="Slide seguinte">→</button>
+    <button id="last" class="hide-s" aria-label="Último slide">⇥</button>
+  </div>
+  <div class="g">
+    <select id="jump" aria-label="Ir para o slide"></select>
+    <button id="nb" aria-pressed="false" title="Notas (N)">Notas</button><button id="ob" class="hide-s" title="Abrir janela do orador (P)">Orador</button><button id="fs" class="hide-s">Ecrã inteiro</button>
+    <a href="look-and-feel.pdf" class="hide-s" download>PDF</a>
+  </div>
+</nav>
+<a class="hub-back" href="/" aria-label="Voltar ao hub">← Hub</a>
+
+<script>
+{
+  const stage = document.getElementById('stage');
+  const slides = [...stage.querySelectorAll('.slide')];
+  let cur = 0;
+  const titleOf = i => slides[i] ? slides[i].dataset.t : '';
+  slides.forEach((s, i) => s.setAttribute('aria-label', `${i + 1}. ${titleOf(i)}`));
+  document.getElementById('jump').innerHTML = slides.map((s, i) => `<option value="${i}">${i + 1}. ${titleOf(i).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</option>`).join('');
+
+  const fit = () => {
+    const vp = document.getElementById('vp');
+    const s = Math.min(vp.clientWidth / 1920, vp.clientHeight / 1080);
+    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+  };
+
+  let t0 = null, remote = false;
+  const notesEl = document.getElementById('notes');
+  const showNotes = () => {
+    const n = slides[cur] && slides[cur].querySelector('.sn');
+    document.getElementById('ntext').textContent = n ? n.textContent : 'Sem notas para este slide.';
+    const nx = titleOf(cur + 1); document.getElementById('nnext').textContent = nx ? 'A seguir: ' + nx : 'Último slide';
+  };
+  const toggleNotes = on => {
+    on = on === undefined ? !notesEl.classList.contains('on') : on;
+    notesEl.classList.toggle('on', on); document.getElementById('nb').setAttribute('aria-pressed', String(on));
+    document.body.classList.toggle('notes-on', on); fit();
+    if (on && !t0) t0 = Date.now(); showNotes();
+  };
+  setInterval(() => { if (!t0) return; const s = Math.floor((Date.now() - t0) / 1000); document.getElementById('ntime').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 1000);
+  let bc = null; try { bc = new BroadcastChannel('bmh-look-and-feel'); bc.onmessage = e => { if (typeof e.data === 'number') { remote = true; go(e.data); remote = false; } }; } catch (e) {}
+  const go = i => {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, j) => { s.classList.toggle('on', j === cur); s.setAttribute('aria-hidden', j === cur ? 'false' : 'true'); });
+    document.getElementById('cnt').textContent = `${cur + 1} / ${slides.length}`;
+    document.getElementById('jump').value = String(cur);
+    document.getElementById('prog').style.width = `${(cur + 1) / slides.length * 100}%`;
+    document.getElementById('prev').disabled = cur === 0;
+    document.getElementById('next').disabled = cur === slides.length - 1;
+    const h = `#s${cur + 1}`;
+    if (location.hash !== h) { try { history.replaceState(null, '', h); } catch (e) {} }
+    showNotes(); if (bc && !remote) { try { bc.postMessage(cur); } catch (e) {} }
+  };
+  const fromHash = () => { const m = /^#s(\d+)$/.exec(location.hash); return m ? +m[1] - 1 : 0; };
+
+  document.getElementById('prev').addEventListener('click', () => go(cur - 1));
+  document.getElementById('next').addEventListener('click', () => go(cur + 1));
+  document.getElementById('first').addEventListener('click', () => go(0));
+  document.getElementById('last').addEventListener('click', () => go(slides.length - 1));
+  document.getElementById('jump').addEventListener('change', e => go(+e.target.value));
+  const fsBtn = document.getElementById('fs');
+  const toggleFs = async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch (e) { fsBtn.textContent = 'Indisponível'; } };
+  fsBtn.addEventListener('click', toggleFs);
+  const openOrador = () => { let w = null; try { w = window.open(location.pathname + '?orador#s' + (cur + 1), 'bmh-orador', 'width=1100,height=760'); } catch (e) {} if (!w) toggleNotes(true); };
+  document.getElementById('nb').addEventListener('click', () => toggleNotes());
+  document.getElementById('ob').addEventListener('click', openOrador);
+  if (/[?&]orador\b/.test(location.search)) { document.body.classList.add('orador'); setTimeout(() => toggleNotes(true), 0); }
+  document.addEventListener('fullscreenchange', () => { fsBtn.textContent = document.fullscreenElement ? 'Sair do ecrã inteiro' : 'Ecrã inteiro'; fit(); });
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'SELECT') return;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { if (e.key === 'Enter' && e.target.tagName === 'A') return; e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'p' || e.key === 'P') openOrador();
+  });
+  let sx = null;
+  document.getElementById('vp').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  document.getElementById('vp').addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); sx = null; });
+  window.addEventListener('hashchange', () => go(fromHash()));
+  new ResizeObserver(fit).observe(document.getElementById('vp'));
+  fit(); go(fromHash());
+}
+</script>
+</body>
+</html>
