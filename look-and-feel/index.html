@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Burel Mountain Hotels · Look &amp; Feel</title>
 <style>
-/* TYPE Timeless Serif (local install, or fonts/ when present) first; Newsreader and Inter (OFL, in fonts/) only as fallbacks */
+/* TYPE Timeless Serif and Sans (local install, or fonts/ when present) first; Newsreader and Inter (OFL, in fonts/) only as fallbacks */
 @font-face{font-family:"BMH Serif";src:local("Timeless Serif Light"),local("TimelessSerif-Light"),url(fonts/TimelessSerif-Light.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
 @font-face{font-family:"BMH Serif";src:local("Timeless Serif Light Italic"),local("TimelessSerif-LightItalic"),url(fonts/TimelessSerif-LightItalic.woff2) format("woff2");font-weight:300;font-style:italic;font-display:swap}
 @font-face{font-family:"BMH Text";src:local("Timeless Serif Text"),local("TimelessSerif-TextRegular"),url(fonts/TimelessSerif-TextRegular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"BMH Text";src:local("Timeless Serif Text Medium"),local("TimelessSerif-TextMedium"),url(fonts/TimelessSerif-TextMedium.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"BMH Text";src:local("Timeless Serif Italic"),local("TimelessSerif-RegularItalic"),url(fonts/TimelessSerif-RegularItalic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"BMH Sans";src:local("Timeless Sans Grotesk"),local("TimelessSans-GroteskRegular"),url(fonts/TimelessSans-GroteskRegular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"BMH Sans";src:local("Timeless Sans Grotesk Medium"),local("TimelessSans-GroteskMedium"),url(fonts/TimelessSans-GroteskMedium.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Newsreader";src:url(fonts/Newsreader.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 @font-face{font-family:"Newsreader";src:url(fonts/Newsreader-Italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
 @font-face{font-family:"Inter";src:url(fonts/Inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -18,7 +20,7 @@
   --paper:#FFFFFF;--ink:#141413;--soft:#55524D;--hair:#D9D5CD;--night:#121211;--bone:#F5F3EE;--red:#F64040;
   --serif:"BMH Serif","Newsreader",Georgia,serif;
   --text:"BMH Text","Newsreader",Georgia,serif;
-  --sans:"Timeless Sans","TimelessSans","Inter",Arial,sans-serif;
+  --sans:"BMH Sans","Inter",Arial,sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#1c1c1c;overflow:hidden;font:16px/1.5 var(--sans);color:var(--ink)}
