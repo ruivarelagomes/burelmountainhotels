@@ -66,6 +66,10 @@ p,h1,h2,h3{margin:0}
 /* palettes */
 .slide.photo{padding:0;background:#3A3B36}
 .bg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.drift{transform:scale(1.06);animation:drift 36s ease-in-out infinite alternate;will-change:transform}
+@keyframes drift{from{transform:translate(-24px,10px) scale(1.06)}to{transform:translate(28px,-16px) scale(1.16)}}
+@media(prefers-reduced-motion:reduce){.drift{animation:none}}
+@media print{.drift{animation:none}}
 .pal-title{position:absolute;left:160px;top:76px;width:1600px;text-align:center;font-family:var(--serif);font-weight:300;font-size:80px;color:#fff}
 .swatches{position:absolute;left:174px;top:220px;width:1572px;display:flex;gap:24px;justify-content:center}
 .sw{width:296px;height:680px;display:flex;flex-direction:column;justify-content:flex-end;padding:32px}
@@ -259,7 +263,7 @@ body.notes-on .viewport{bottom:266px}
 </section>
 
 <section class="slide photo" data-t="A Serra ao longe">
-<img class="bg" src="img/serra-longe.webp" alt="Encosta da Serra da Estrela com mato e trilho, vista ao longe sob céu enevoado">
+<img class="bg drift" src="img/serra-longe.webp" alt="Encosta da Serra da Estrela com mato e trilho, vista ao longe sob céu enevoado">
 <div class="eb"><span class="eb-dot"></span><p class="eb-k">Cores</p><p class="eb-s">Casa de São Lourenço</p></div>
 <h2 class="pal-title">A Serra ao longe</h2>
 <div class="swatches">
