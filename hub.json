@@ -15,17 +15,20 @@
         {
           "versao": "V3",
           "data": "2026-12-08",
-          "nota": "Aprovação do protótipo até qua 16 dez. Sai a parte 2 do protótipo."
+          "nota": "Aprovação do protótipo até qua 16 dez. Sai a parte 2 do protótipo.",
+          "url": "calendario-v3/"
         },
         {
           "versao": "V2",
           "data": "2026-12-03",
-          "nota": "Direção de arte da CSL a 17 dez, aprovação até 23 dez."
+          "nota": "Direção de arte da CSL a 17 dez, aprovação até 23 dez.",
+          "url": "calendario-v2/"
         },
         {
           "versao": "V1",
           "data": "2026-12-02",
-          "nota": "Datas revistas."
+          "nota": "Datas revistas.",
+          "url": "calendario-v1/"
         }
       ]
     },
@@ -80,12 +83,14 @@
         {
           "versao": "V2",
           "data": "2026-12-03",
-          "nota": "Quatro momentos do hóspede, com ligação ao protótipo."
+          "nota": "Quatro momentos do hóspede, com ligação ao protótipo.",
+          "url": "prototipo-csl-1-v2/"
         },
         {
           "versao": "V1",
           "data": "2026-12-02",
-          "nota": "Para a reunião de 3 dez."
+          "nota": "Para a reunião de 3 dez.",
+          "url": "prototipo-csl-1-v1/"
         }
       ]
     }
@@ -115,7 +120,8 @@
         "Feedback e aprovação do protótipo CSL até sex 18 dez",
         "Botão «Dar feedback» ligado ao formulário da v4",
         "Protótipo CSL v4 e mapa do site v2; versões anteriores agrupadas em cada peça",
-        "Cada peça com tabela de versões (Versão · Data · O que mudou · Abrir), da mais recente para a mais antiga"
+        "Cada peça com tabela de versões (Versão · Data · O que mudou · Abrir), da mais recente para a mais antiga",
+        "Versões antigas do calendário e da apresentação disponíveis no hub"
       ]
     },
     {
