@@ -31,49 +31,37 @@
     },
     {
       "nome": "Protótipo · Casa de São Lourenço",
-      "nota": "Wireframes navegáveis do site da CSL",
-      "url": "prototipos/csl/",
-      "historico": [
-        {
-          "versao": "V1",
-          "data": "2026-12-02",
-          "nota": "Primeira versão publicada."
-        }
-      ]
-    },
-    {
-      "nome": "Protótipo · Casa de São Lourenço · v4",
-      "nota": "Com o vosso feedback de 9 dez. Cada página tem um painel com o que mudou e os pontos para discutir.",
+      "nota": "Cada página tem um painel com o que mudou e os pontos para discutir.",
       "url": "prototipos/csl-v4/",
       "historico": [
         {
           "versao": "V4",
           "data": "2026-12-15",
-          "nota": "Wireframes revistos com o vosso feedback."
+          "nota": "Com o vosso feedback de 9 dez."
+        },
+        {
+          "versao": "V1",
+          "data": "2026-12-02",
+          "nota": "Primeira versão publicada.",
+          "url": "prototipos/csl/"
         }
       ]
     },
     {
       "nome": "Mapa do site · Casa de São Lourenço",
-      "nota": "Estrutura do site; cada página abre no protótipo",
-      "url": "mapa/",
-      "historico": [
-        {
-          "versao": "V1",
-          "data": "2026-12-03",
-          "nota": "Primeira versão, com as páginas do diagrama de estrutura."
-        }
-      ]
-    },
-    {
-      "nome": "Mapa do site · Casa de São Lourenço · v2",
-      "nota": "Estrutura revista: A Serra, A Casa e Quartos, com as subpáginas novas.",
+      "nota": "Cada caixa abre a página no protótipo.",
       "url": "mapa-v2/",
       "historico": [
         {
           "versao": "V2",
           "data": "2026-12-15",
-          "nota": "Estrutura do protótipo v4."
+          "nota": "Estrutura revista: A Serra, A Casa e Quartos, com as subpáginas novas."
+        },
+        {
+          "versao": "V1",
+          "data": "2026-12-03",
+          "nota": "Primeira versão, com as páginas do diagrama de estrutura.",
+          "url": "mapa/"
         }
       ]
     }
@@ -126,7 +114,8 @@
         "Direção de arte CSL passa para ter 22 dez",
         "Feedback e aprovação do protótipo CSL até sex 18 dez",
         "Botão «Dar feedback» ligado ao formulário da v4",
-        "Protótipo CSL v4 e mapa do site v2 publicados ao lado das versões anteriores"
+        "Protótipo CSL v4 e mapa do site v2; versões anteriores agrupadas em cada peça",
+        "Peças ordenadas pela atualização mais recente"
       ]
     },
     {
