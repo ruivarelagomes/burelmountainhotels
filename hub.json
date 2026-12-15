@@ -8,6 +8,11 @@
       "url": "calendario/",
       "historico": [
         {
+          "versao": "V4",
+          "data": "2026-12-15",
+          "nota": "Wireframes revistos entregues a 15 dez. Direção de arte da CSL passa para ter 22 dez."
+        },
+        {
           "versao": "V3",
           "data": "2026-12-08",
           "nota": "Aprovação do protótipo até qua 16 dez. Sai a parte 2 do protótipo."
@@ -73,7 +78,7 @@
       ]
     }
   ],
-  "versao": "V12",
+  "versao": "V13",
   "feedback": [
     {
       "nome": "Protótipo CSL",
@@ -82,6 +87,15 @@
     }
   ],
   "registo": [
+    {
+      "versao": "V13",
+      "data": "2026-12-15",
+      "notas": [
+        "Feedback do protótipo CSL recebido",
+        "Entrega dos wireframes revistos a 15 dez",
+        "Direção de arte CSL passa para ter 22 dez"
+      ]
+    },
     {
       "versao": "V12",
       "data": "2026-12-08",

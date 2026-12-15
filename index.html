@@ -160,6 +160,7 @@ footer .in{display:flex;align-items:center;gap:12px;font-size:15px}
     D.reunioes.filter(r => !hidden(r.hotel)).forEach(r => {
       ev.push({ data: r.data, f: r.feito, k: 's', who: 'Reunião', txt: r.tema });
       if (r.feedback) { const fl = fbs.find(f => f.nome === r.tema); ev.push({ data: r.feedback.data, f: r.feedback.feito, k: 'c', who: 'Do vosso lado', txt: `Feedback · ${r.tema}`, url: fl && fl.url }); }
+      (r.entregas || []).forEach(x => ev.push({ data: x.data, f: x.feito, k: 's', who: 'Entrega Casulo', txt: x.nome }));
       r.aprovacoes.forEach(a => ev.push({ data: a.data, f: a.feito, k: 'c', who: 'Do vosso lado', txt: `Aprovação · ${a.nome}` }));
     });
     D.sprints.filter(s => !hidden(s.hotel)).forEach(s => s.datas.forEach(x => {
