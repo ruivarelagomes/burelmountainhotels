@@ -81,6 +81,12 @@
   "versao": "V13",
   "feedback": [
     {
+      "nome": "Protótipo CSL v4 · pontos a validar e aprovação",
+      "prazo": "2026-12-18",
+      "aprovacao": "Protótipo CSL",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSeDyl6MtXWUwam9jcR4bbIARfK4Y4nlyIThdWFIdOJU21GBZw/viewform"
+    },
+    {
       "nome": "Protótipo CSL",
       "prazo": "2026-12-10",
       "url": "https://docs.google.com/forms/d/e/1FAIpQLSeJYZHq2c87uSnthgyaEJmMGMLzzzgcY-s3KbspGe0KhwRN-w/viewform"
@@ -94,7 +100,8 @@
         "Feedback do protótipo CSL recebido",
         "Entrega dos wireframes revistos a 15 dez",
         "Direção de arte CSL passa para ter 22 dez",
-        "Feedback e aprovação do protótipo CSL até sex 18 dez"
+        "Feedback e aprovação do protótipo CSL até sex 18 dez",
+        "Botão «Dar feedback» ligado ao formulário da v4"
       ]
     },
     {
