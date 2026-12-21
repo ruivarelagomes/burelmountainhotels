@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look &amp; Feel · Burel Mountain Hotels</title>
+<style>
+@font-face{font-family:"Timeless Serif Light";src:url(fonts/TimelessSerif-Light.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Timeless Serif Light Italic";src:url(fonts/TimelessSerif-LightItalic.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Timeless Serif Text";src:url(fonts/TimelessSerif-TextRegular.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Timeless Serif Semibold";src:url(fonts/TimelessSerif-Semibold.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Timeless Serif Thin";src:url(fonts/TimelessSerif-Thin.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Timeless Serif Book";src:url(fonts/TimelessSerif-Book.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Timeless Serif Regular";src:url(fonts/TimelessSerif-Regular.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Timeless Sans Grotesk Light";src:url(fonts/TimelessSans-GroteskLight.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Timeless Serif Italic";src:url(fonts/TimelessSerif-RegularItalic.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Timeless Serif Text Book";src:url(fonts/TimelessSerif-TextBook.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Timeless Sans Light";src:url(fonts/TimelessSans-SansLight.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Timeless Sans Grotesk";src:url(fonts/TimelessSans-GroteskRegular.woff2) format("woff2");font-weight:100 900;font-display:block}
+:root{--red:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#1c1c1c;overflow:hidden}
+p,h1,h2,h3{margin:0}h1{font-size:96px;font-weight:600}h2{font-size:64px;font-weight:600}h3{font-size:44px;font-weight:600}p{font-size:32px}
+img{display:block}
+[hidden]{display:none!important}
+:where(.slide div){position:relative}
+.viewport{position:fixed;inset:0 0 56px 0}
+.stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center center}
+.slide{position:absolute;inset:0;display:none!important;overflow:hidden}
+.slide.on{display:flex!important}
+.slide[data-flat]{display:none}
+.slide .sn{display:none}
+.eb-dot{display:inline-block;border-radius:50%;border:1.5px solid currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+:root {
+  --paper: #FCFBF8;
+  --ink: #141413;
+  --soft: #55524D;
+  --rule: #141413;
+  --hair: #D9D5CD;
+  --night: #121211;
+  --bone: #F5F3EE;
+  --serif: 'Timeless Serif Light', Georgia, serif;
+  --serif-it: 'Timeless Serif Light Italic', Georgia, serif;
+  --text: 'Timeless Serif Text', Georgia, serif;
+  --sans: 'Timeless Sans Grotesk', Arial, sans-serif;
+}
+
+body { font-family: var(--sans); color: var(--ink); }
+
+.slide {
+  padding: 128px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Eyebrow, pinned top-left as in the Figma */
+.eb { position: absolute; left: 40px; top: 36px; display: flex; flex-direction: row; align-items: center; gap: 12px; }
+.eb-dot { width: 12px; height: 12px; background: transparent; border: 1.5px solid var(--ink); }
+.eb-k { font-size: 24px; font-family: var(--sans); color: var(--ink); }
+.eb-s { font-size: 26px; font-family: var(--text); color: var(--ink); }
+.dark .eb-dot, .photo .eb-dot { border: 1.5px solid var(--bone); }
+.dark .eb-k, .dark .eb-s, .photo .eb-k, .photo .eb-s { color: var(--bone); }
+
+/* Dividers */
+.slide.dark { background: var(--night); color: var(--bone); }
+.div-title { position: absolute; left: 120px; bottom: 96px; width: 1680px; font-family: var(--serif); font-weight: 400; font-size: 210px; line-height: 1; letter-spacing: -3px; color: var(--bone); }
+.div-sub { position: absolute; left: 128px; top: 560px; width: 1100px; font-family: var(--serif-it); font-style: normal; font-weight: 400; font-size: 40px; line-height: 1.3; color: #B9B4AA; }
+
+/* Content */
+.title { font-family: var(--serif); font-weight: 400; font-size: 96px; line-height: 1.05; letter-spacing: -1px; margin-top: 40px; }
+.lede { font-family: var(--serif); font-weight: 400; font-size: 36px; line-height: 1.35; color: var(--soft); margin-top: 32px; width: 1180px; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 64px; margin-top: auto; }
+.cols.four { grid-template-columns: 1fr 1fr 1fr 1fr; gap: 48px; }
+.col { border-left: 1px solid var(--rule); padding-left: 32px; min-height: 300px; }
+.k { font-size: 24px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; }
+.v { font-family: var(--text); font-size: 30px; line-height: 1.4; color: var(--ink); }
+
+.statement { font-family: var(--serif-it); font-style: normal; font-weight: 400; font-size: 44px; margin-top: 40px; }
+
+/* Tables of rows */
+.rows { display: flex; flex-direction: column; margin-top: 56px; }
+.row { display: grid; grid-template-columns: 260px 1fr 1fr; gap: 48px; padding: 20px 0; border-top: 1px solid var(--hair); }
+.row.head { border-top: none; padding-top: 0; }
+.row .rk { font-size: 24px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; line-height: 1.6; }
+.row .rv { font-family: var(--text); font-size: 29px; line-height: 1.35; }
+.row .rh { font-family: var(--text); font-size: 36px; font-weight: 400; }
+
+/* Pill tags */
+.pill { display: inline-block; font-size: 24px; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 18px; border: 1px solid var(--ink); border-radius: 40px; }
+
+/* Palettes */
+.slide.photo { padding: 0; background: #3A3B36; }
+.bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+/* Slow aerial-style drift on a still photo: plain rule is the resting frame */
+.drift { transform: scale(1.06); animation: drift 36s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translate(-24px, 10px) scale(1.06); } to { transform: translate(28px, -16px) scale(1.16); } }
+.pal-title { position: absolute; left: 160px; top: 76px; width: 1600px; text-align: center; font-family: var(--serif); font-weight: 400; font-size: 80px; color: #FFFFFF; }
+.swatches { position: absolute; left: 174px; top: 220px; width: 1572px; display: flex; flex-direction: row; gap: 24px; justify-content: center; }
+.swatches .sw { flex: 1; width: auto; padding: 24px; }
+.sw { width: 296px; height: 680px; display: flex; flex-direction: column; justify-content: flex-end; padding: 32px; box-sizing: border-box; }
+.sw .n { font-family: var(--text); font-size: 32px; line-height: 1.2; }
+.sw .h { font-size: 24px; letter-spacing: 1px; margin-top: 6px; opacity: 1; }
+.pal-note { position: absolute; left: 160px; top: 944px; width: 1600px; text-align: center; font-family: var(--serif-it); font-style: normal; font-weight: 400; font-size: 32px; color: #EDEBE6; }
+
+</style>
+<style>
+/* controls (as in the Burel Factory slides) */
+.ctl{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;background:#111;color:#fff;font-size:15px;z-index:10;font-family:Heebo,system-ui,sans-serif}
+.ctl .g{display:flex;align-items:center;gap:8px}
+.ctl button,.ctl a{font:500 15px Heebo,system-ui,sans-serif;color:#fff;background:transparent;border:1px solid #444;border-radius:100px;min-height:40px;min-width:40px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.ctl button:hover,.ctl a:hover{border-color:#fff}
+.ctl button:disabled{opacity:.35;cursor:default}
+.ctl button:focus-visible,.ctl a:focus-visible,.ctl select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ctl button.main{background:#fff;border-color:#fff;color:#111}
+.ctl button.main:hover{background:#ddd;border-color:#ddd}
+.ctl select{font:15px Heebo,system-ui,sans-serif;background:#111;color:#fff;border:1px solid #444;border-radius:100px;min-height:40px;padding:0 12px;max-width:340px}
+.ctl .cnt{font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
+.prog{position:fixed;left:0;bottom:56px;height:3px;background:var(--red);transition:width .2s;z-index:10}
+@media(prefers-reduced-motion:reduce){.prog{transition:none}}
+@media(max-width:700px){.ctl .hide-s{display:none}.ctl select{max-width:150px}}
+.notes{position:fixed;left:0;right:0;bottom:56px;height:210px;overflow:auto;background:#1b1b1b;color:#fff;border-top:1px solid #333;padding:20px 24px 24px;z-index:9;display:none;font-family:Heebo,system-ui,sans-serif}
+.notes.on{display:block}.notes .nt{font-size:22px;line-height:1.45;font-weight:300;max-width:70ch;margin:0}.notes .meta{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:#aaa;margin:0 0 10px}.notes .meta b{color:#fff;font-weight:500;font-variant-numeric:tabular-nums}
+.orador .notes .nt{font-size:28px}
+body.notes-on .viewport{bottom:266px}
+
+.dl{display:inline-flex;align-items:center;gap:16px;margin-top:56px;background:#F5F3EE;color:#121211;font:28px/1 'Timeless Sans Grotesk',Arial,sans-serif;padding:26px 40px;border-radius:100px;border:0;cursor:pointer}
+.dl:hover{background:#fff}.dl:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.dl-meta{font:24px 'Timeless Sans Grotesk',Arial,sans-serif;color:#B9B4AA;margin-top:24px}
+
+/* Home hero (CSL) */
+.hero-menu{position:absolute;left:53px;top:44px;display:flex;align-items:center;gap:11px;font:19px 'Timeless Serif Text',Georgia,serif;color:#fff;cursor:pointer}
+.hero-nav{position:absolute;top:50px;left:0;width:1920px;display:flex;justify-content:center;gap:16px;padding-left:102px}
+.hero-nav a,.hero-nav span{font:19px 'Timeless Serif Text',Georgia,serif;color:#fff;text-decoration:none;cursor:pointer;background:linear-gradient(currentColor,currentColor) left 100% / 0% 1px no-repeat;padding-bottom:3px;transition:background-size .3s ease-out}
+.hero-nav span:hover{background-size:100% 1px}
+.hero-btn{display:inline-block;padding:10px 21px;border:1px solid #fff;color:#fff;font:21px 'Timeless Serif Light Italic',Georgia,serif;cursor:pointer;transition:background .25s ease-out,color .25s ease-out}
+
+.book{position:absolute;right:0;bottom:0;width:1116px;background:#FFFFFF;display:flex;align-items:center;gap:53px;padding:43px}
+.blind{display:block}
+.blind>span{display:block}
+.slide.on .blind>span{animation:mistIn 2.2s cubic-bezier(.25,.6,.25,1) both}
+.slide.on .blind:nth-child(1)>span{animation-delay:.2s}
+.slide.on .blind:nth-child(2)>span{animation-delay:.6s}
+.slide.on .rise{animation:mistIn 1.6s cubic-bezier(.25,.6,.25,1) 1.1s both}
+@keyframes mistIn{from{opacity:0;filter:blur(14px)}to{opacity:1;filter:blur(0)}}
+@media (prefers-reduced-motion:reduce){.slide.on .blind>span,.slide.on .rise{animation:none}}
+@media print{.blind>span,.rise{animation:none!important}}
+.grow-hint{position:absolute;left:740px;top:796px;width:440px;text-align:center;font:15px 'Timeless Serif Light Italic',Georgia,serif;color:rgba(255,255,255,.85);transition:opacity .3s}
+@media print{.grow-hint{display:none}}
+.slide.on .in-land{animation:landIn 1.8s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .in-title{animation:mistIn 1.8s cubic-bezier(.25,.6,.25,1) .3s both}
+.slide.on .in-frame{animation:fadeUp 1.3s cubic-bezier(.2,.7,.2,1) .7s both}
+.slide.on .in-text{animation:fadeUp 1.2s cubic-bezier(.2,.7,.2,1) 1s both}
+.slide.on .in-btn{animation:fadeUp 1.1s cubic-bezier(.2,.7,.2,1) 1.2s both}
+@keyframes landIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on .in-land,.slide.on .in-title,.slide.on .in-frame,.slide.on .in-text,.slide.on .in-btn{animation:none}}
+@media print{.in-land,.in-title,.in-frame,.in-text,.in-btn{animation:none!important}}
+.pg{position:absolute;left:0;top:0;width:1920px;height:2197px;will-change:transform}
+.pg-head{position:absolute;left:0;top:21px;width:1920px;height:73px}
+.pg-menu{position:absolute;left:53px;top:25px;height:23px;display:flex;align-items:center;gap:11px;font:19px/1 'Timeless Serif Text',Georgia,serif;color:#000}
+.pg-logo{position:absolute;left:879px;top:4px;width:173px;height:65px}
+.pg-rc{position:absolute;left:1796px;top:0;width:71px;height:73px;object-fit:contain}
+.pg-eyebrow{position:absolute;left:345px;top:229px;width:1231px;height:20px;text-align:center;font:16px/20px 'Timeless Serif Light Italic',Georgia,serif;color:#1c1c1a}
+.pg-title{position:absolute;left:345px;top:268px;width:1231px;text-align:center;font:400 85px/1.1 'Timeless Serif Light',Georgia,serif;letter-spacing:-0.85px;font-feature-settings:"dlig" 1;color:#000}
+.pg-line{position:absolute;left:0;top:690px;width:1920px;height:1px;background:rgba(0,0,0,.15)}
+.pg-text{position:absolute;left:580px;top:833px;width:760px;font:21px/1.5 'Timeless Serif Light',Georgia,serif;color:#000}
+.pg-tag{font:16px/1.5 'Timeless Sans Grotesk Light',Arial,sans-serif;text-transform:uppercase;letter-spacing:1.2px}
+.pg-land{position:absolute;left:0;top:1489px;width:1920px;height:708px;overflow:hidden}
+.pg-land img{position:absolute;left:-6.26%;top:-30.89%;width:112.53%;height:203.39%;object-fit:cover}
+.grow{position:absolute;left:712px;top:1193px;width:496px;height:633px;box-sizing:border-box;border:13px solid #fff;background:#fff;z-index:5;overflow:hidden}
+.grow img{width:100%;height:100%;object-fit:cover;display:block}
+.grow::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.2);z-index:1;pointer-events:none}
+.slide.on .in-label{animation:fadeUp 1.1s cubic-bezier(.2,.7,.2,1) .1s both}
+.grow-dim{position:absolute;inset:0;background:rgba(0,0,0,.2);opacity:0;transition:opacity .8s ease-out}
+.grow-quote{position:absolute;left:135px;top:437px;width:1383px;z-index:6;font:400 85px/1.2 'Timeless Serif Light',Georgia,serif;text-indent:-0.45em;font-feature-settings:"dlig" 1;color:#fff;opacity:0;filter:blur(12px);pointer-events:none;transition:opacity 1s ease-out,filter 1.4s ease-out}
+.grow-author{position:absolute;left:135px;top:677px;width:585px;z-index:6;font:16px/1.3 'Timeless Serif Light Italic',Georgia,serif;color:#fff;opacity:0;pointer-events:none;transition:opacity .8s ease-out}
+.slide.full .grow-author{opacity:1;transition:opacity 1.2s ease-out .6s}
+.slide.full .grow-dim{opacity:1}
+.slide.full .grow-quote{opacity:1;filter:blur(0);transition:opacity 1.4s ease-out .15s,filter 1.8s cubic-bezier(.25,.6,.25,1) .15s}
+@media print{.grow-quote,.grow-author{display:none}}
+.hm{position:absolute;inset:0;z-index:20;pointer-events:none}
+.hm-dim{position:absolute;inset:0;background:rgba(0,0,0,.8);opacity:0;transition:opacity .6s ease-out}
+.hm-panel{position:absolute;left:0;top:0;width:1920px;height:587px;background:#EEECDF;transform:translateY(-100%);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.hm-label{position:absolute;left:0;right:0;top:97px;text-align:center;font:16px 'Timeless Serif Light Italic',Georgia,serif;color:#000}
+.hm-links{position:absolute;left:0;right:0;top:150px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:36px 53px;padding:0 40px}
+.hm-links a{display:flex;align-items:center;gap:53px;color:#000;text-decoration:none;opacity:0;transform:translateY(12px);transition:opacity .5s ease-out,transform .5s ease-out}
+.hm-links .w{font:64px/1.25 'Timeless Serif Thin',Georgia,serif}
+
+.hm-links img{object-fit:cover;display:block}
+.hm-line{position:absolute;left:0;top:488px;width:1920px;height:1px;background:rgba(0,0,0,.12)}
+.hm-foot{position:absolute;left:0;right:0;top:525px;display:flex;justify-content:center;gap:16px;font:16px 'Timeless Serif Regular',Georgia,serif;color:#000}
+.hm-foot span{display:flex;align-items:center;gap:4px;cursor:pointer}
+.hm-links .th{position:relative;display:block;overflow:hidden}
+@keyframes wipe{0%{transform:scaleY(0);transform-origin:bottom}45%{transform:scaleY(1);transform-origin:bottom}55%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:top}}
+.hm.open{pointer-events:auto}
+.hm.open .hm-dim{opacity:1}
+.hm.open .hm-panel{transform:none}
+.hm.open .hm-links a{opacity:1;transform:none}
+.hm.open .hm-links a:nth-child(1){transition-delay:0.30s}
+.hm.open .hm-links a:nth-child(2){transition-delay:0.35s}
+.hm.open .hm-links a:nth-child(3){transition-delay:0.40s}
+.hm.open .hm-links a:nth-child(4){transition-delay:0.45s}
+.hm.open .hm-links a:nth-child(5){transition-delay:0.50s}
+.hm.open .hm-links a:nth-child(6){transition-delay:0.55s}
+.hm.open .hm-links a:nth-child(7){transition-delay:0.60s}
+.hm.open .hm-links a:nth-child(8){transition-delay:0.65s}
+@media print{.hm{display:none}}
+.book{z-index:16;cursor:pointer;transition:width .6s cubic-bezier(.2,.7,.2,1),gap .6s cubic-bezier(.2,.7,.2,1)}
+.bk{position:absolute;inset:0;z-index:15;pointer-events:none}
+.bk-dim{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity .6s ease-out}
+.bk-img{position:absolute;right:0;top:0;width:1116px;height:951px;object-fit:cover;opacity:0;transform:translateY(30px);transition:opacity .7s ease-out,transform .9s cubic-bezier(.2,.7,.2,1)}
+.bk-cal{position:absolute;left:1178px;top:300px;width:368px;height:387px;background:#fff;padding:0 16px;opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .6s cubic-bezier(.2,.7,.2,1)}
+.bk-cal .mh{display:flex;justify-content:space-between;align-items:center;height:69px;font:21px 'Timeless Serif Light',Georgia,serif;color:#1f2429}
+.bk-cal .mh button{all:unset;cursor:pointer;font:21px 'Timeless Serif Light',Georgia,serif;color:#1f2429;padding:0 6px}
+.bk-cal .dw,.bk-cal .dd{display:grid;grid-template-columns:repeat(7,48px)}
+.bk-cal .dw{border-bottom:1px solid #e5e8ed;padding-bottom:6px}
+.bk-cal .dw span{text-align:center;font:15px 'Timeless Serif Light Italic',Georgia,serif;color:#9ea6b0}
+.bk-cal .dd span{height:48px;display:flex;align-items:center;justify-content:center;font:19px 'Timeless Serif Regular',Georgia,serif;color:#000;cursor:pointer;transition:background .2s,color .2s}
+.bk-cal .dd span.o{color:#9ea6b0;opacity:.55;cursor:default}
+.bk-cal .dd span:not(.o):hover{background:#EEECDF}
+.bk-cal .dd span.r{background:#EEECDF}
+.bk-cal .dd span.s,.bk-cal .dd span.s:hover{background:#000;color:#fff}
+.slide.bko .bk{pointer-events:auto}
+.slide.bko .bk-dim{opacity:1}
+.slide.bko .bk-img{opacity:1;transform:none;transition-delay:.1s}
+.slide.bko .bk-cal{opacity:1;transform:none;transition-delay:.35s}
+@media print{.bk{display:none}}
+/* CTAs: the fill rises from the bottom on hover and leaves through the top */
+.hero-btn,.dcard .b,.book .go{position:relative;overflow:hidden;isolation:isolate;transition:color .45s cubic-bezier(.65,0,.35,1)}
+.hero-btn::before,.dcard .b::before,.book .go::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleY(0);transform-origin:top;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.hero-btn:hover::before,.dcard .b:hover::before,.book .go:hover::before{transform:scaleY(1);transform-origin:bottom}
+.hero-btn::before{background:#fff}
+.hero-btn:hover{color:#121b15}
+.dcard .b::before{background:#000}
+.dcard .b:hover{color:#fff}
+.book .go::before{background:#EEECDF}
+.book .go:hover{color:#000}
+.dd-title{position:absolute;left:107px;top:150px;width:1760px;z-index:2;font:400 96px/1.05 'Timeless Serif Light',Georgia,serif;letter-spacing:-1.2px;color:#141413}
+.dd-txt{position:absolute;bottom:107px;width:746px;z-index:2;color:#141413}
+.dd-rule{position:absolute;left:960px;top:420px;bottom:107px;width:1px;background:#D9D5CD}
+.dd-k{font:24px 'Timeless Serif Text',Georgia,serif;margin-bottom:24px}
+.dd-k i{font-family:'Timeless Serif Light Italic',Georgia,serif;font-style:normal}
+.dd-p{font-size:40px;line-height:1.3}
+.cs-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px}
+.cs-logo{width:160px;height:160px;display:block}
+.cs-txt{font:400 44px/1.3 'Timeless Serif Light',Georgia,serif;color:#fff;text-align:center}
+.cs-txt i{font-family:'Timeless Serif Light Italic',Georgia,serif;font-style:normal}
+.mo-title{position:absolute;left:107px;top:150px;width:1700px;font:400 96px/1.05 'Timeless Serif Light',Georgia,serif;letter-spacing:-1.2px;color:#141413}
+.mo-lede{position:absolute;left:107px;top:280px;width:1100px;font:30px/1.4 'Timeless Serif Light',Georgia,serif;color:#141413}
+.mo-col{position:absolute;top:430px;width:806px}
+.mo-k{font:24px 'Timeless Serif Text',Georgia,serif;color:#141413;margin-bottom:28px}
+.mo-k i{font-family:'Timeless Serif Light Italic',Georgia,serif;font-style:normal}
+.mo-row{display:flex;gap:40px;align-items:stretch}
+.mo-gw{position:relative;width:300px;height:300px;flex:none}
+.mo-g{position:absolute;left:0;top:0;overflow:visible}
+.mo-dot{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#141413;offset-rotate:0deg;offset-anchor:center}
+.mo-demo{position:relative;flex:1;height:300px;background:#EEECDF;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.mo-word{font-size:64px;color:#141413;position:relative;z-index:1}
+.mo-word.csl{font-family:'Timeless Serif Light',Georgia,serif}
+.mo-word.cpd{font-family:'Timeless Sans Grotesk Light',Arial,sans-serif;letter-spacing:-0.5px}
+.mo-wipe{position:absolute;inset:0;background:#B4BCAE;transform:translateX(-100%)}
+.mo-v{margin-top:28px;font:30px/1.4 'Timeless Serif Light',Georgia,serif;color:#141413;width:640px}
+.mo-spec{margin-top:12px;font:16px 'Timeless Sans Grotesk',Arial,sans-serif;text-transform:uppercase;letter-spacing:1px;color:#6b6a66}
+/* loops: CSL 4.4s cycle (1.8s in), CPD 3.2s cycle (0.8s in) */
+.slide.on .mo-dot.csl{animation:moDot 4.4s linear infinite}
+.slide.on .mo-word.csl{animation:moMist 4.4s infinite}
+.slide.on .mo-dot.cpd{animation:moDotB 3.2s linear infinite}
+.slide.on .mo-wipe.cpd{animation:moWipe 3.2s infinite}
+.slide.on .mo-word.cpd{animation:moSlide 3.2s infinite}
+@keyframes moDot{0%{offset-distance:0%}41%{offset-distance:100%}100%{offset-distance:100%}}
+@keyframes moDotB{0%{offset-distance:0%}25%{offset-distance:100%}100%{offset-distance:100%}}
+@keyframes moMist{0%{opacity:0;filter:blur(16px);animation-timing-function:cubic-bezier(.25,.6,.25,1)}41%{opacity:1;filter:blur(0)}85%{opacity:1;filter:blur(0);animation-timing-function:ease-in}100%{opacity:0;filter:blur(16px)}}
+@keyframes moWipe{0%{transform:translateX(-100%);animation-timing-function:cubic-bezier(.65,0,.35,1)}25%{transform:translateX(0)}80%{transform:translateX(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}100%{transform:translateX(100%)}}
+@keyframes moSlide{0%{opacity:0;transform:translateX(-40px);animation-timing-function:cubic-bezier(.65,0,.35,1)}25%{opacity:1;transform:none}80%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.65,0,.35,1)}100%{opacity:0;transform:translateX(40px)}}
+@media print{.mo-dot{offset-distance:100%;animation:none!important}.mo-word{animation:none!important}.mo-wipe{display:none}}
+.rs{position:absolute;top:0;width:1440px;height:963px;transform:scale(1.1215);transform-origin:0 0}
+.rs-prato{position:absolute;left:879.79px;top:28px;width:661px;height:907px;object-fit:cover}
+.rs-flor{position:absolute;left:503.79px;top:470px;width:348px;height:465px;object-fit:cover}
+.rs-txt{position:absolute;left:-100px;top:28px;width:589px;font:400 32px/1.3 'Timeless Serif Light',Georgia,serif;color:#000}
+.rs-btn{all:unset;position:absolute;left:-100px;top:267px;height:46px;box-sizing:border-box;padding:8px 16px;border:1px solid #000;display:flex;align-items:center;font:14px 'Timeless Sans Grotesk',Arial,sans-serif;color:#1c1c1a;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .45s cubic-bezier(.65,0,.35,1)}
+.rs-btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#000;transform:scaleY(0);transform-origin:top;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.rs-btn:hover{color:#fff}.rs-btn:hover::before{transform:scaleY(1);transform-origin:bottom}
+.rs-modal{position:absolute;inset:0;z-index:10;pointer-events:none}
+.rs-dim{position:absolute;inset:0;background:rgba(0,0,0,.8);opacity:0;transition:opacity .5s ease-out}
+.rs-panel{position:absolute;left:201px;top:142px;width:1037px;height:675px;background:linear-gradient(90deg,transparent 518px,#FFFDF8 518px);overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .5s ease-out,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rs-ceu{position:absolute;left:-1px;top:-1px;width:521px;height:677px;object-fit:cover}
+.rs-chef{position:absolute;left:122px;top:118px;width:276px;height:413px;object-fit:cover}
+.rs-eb{position:absolute;left:564px;top:34px;font:12px/1.3 'Timeless Serif Light Italic',Georgia,serif;color:#000}
+.rs-h{position:absolute;left:558px;top:61px;width:243px;font:400 48px/1 'Timeless Serif Light',Georgia,serif;color:#000}
+.rs-x{all:unset;position:absolute;left:997px;top:16px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rs-list{position:absolute;left:557px;top:468px;width:440px}
+.rs-l{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D9D5CD;padding:18px 0 0;margin-bottom:18px}
+.rs-list .rs-l:last-child{border-bottom:1px solid #D9D5CD;padding-bottom:18px;margin-bottom:0}
+.rs-l span{font:12px/1.3 'Timeless Serif Light Italic',Georgia,serif;color:#000}
+.rs-l b{font:400 14px 'Timeless Serif Regular',Georgia,serif;color:#1c1c1a}
+.slide.rso .rs-modal{pointer-events:auto}
+.slide.rso .rs-panel{pointer-events:auto}
+.slide.rso .rs-dim{opacity:1}
+.slide.rso .rs-panel{opacity:1;transform:none;transition-delay:.1s}
+@media print{.rs-modal{display:none}}
+.ft{position:absolute;top:0;width:1440px;height:869px;transform:scale(1.2428);transform-origin:0 0}
+.ft-eb{position:absolute;left:30px;top:43px;font:16px/1.2 'Timeless Serif Light Italic',Georgia,serif;font-feature-settings:"dlig" 1;color:#000}
+.ft-h{position:absolute;left:30px;top:71px;width:524px;font:400 52px/1.3 'Timeless Serif Light',Georgia,serif;letter-spacing:-0.52px;color:#000}
+.ft-p{position:absolute;left:30px;top:305px;width:552px;font:16px/1.4 'Timeless Serif Light',Georgia,serif;font-feature-settings:"dlig" 1;color:#000}
+.ft-btn{position:absolute;left:30px;top:350px;height:33px;box-sizing:border-box;padding:8px 16px;border:1px solid #000;display:flex;align-items:center;font:14px 'Timeless Serif Light Italic',Georgia,serif;color:#252525;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .9s cubic-bezier(.25,.6,.25,1)}
+.ft-btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#000;transform:scaleY(0);transform-origin:top;transition:transform .9s cubic-bezier(.25,.6,.25,1)}
+.ft-btn:hover{color:#fff}.ft-btn:hover::before{transform:scaleY(1);transform-origin:bottom}
+.ft-row{position:absolute;left:30px;top:418px;height:393px;display:flex}
+.ft-t{position:relative;height:393px;overflow:hidden;flex:none}
+.ft-t img{width:100%;height:100%;object-fit:cover;display:block}
+
+@keyframes ftIn{0%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:top}}
+@media print{}
+.qt{position:absolute;top:0;width:1440px;height:970px;transform:scale(1.1134);transform-origin:0 0}
+.qt-eb{position:absolute;left:205.4px;top:24px;width:235px;text-align:center;font:16px/1.2 'Timeless Serif Light Italic',Georgia,serif;font-feature-settings:"dlig" 1;color:#000}
+.qt-col{position:absolute;left:240.9px;top:203px;width:164px;display:flex;flex-direction:column;gap:16px}
+.qt-t{all:unset;display:block;width:164px;height:164px;cursor:pointer;position:relative;overflow:hidden}
+.qt-t img{width:100%;height:100%;object-fit:cover;display:block}
+.qt-names{position:absolute;left:506px;top:0;width:198px;height:970px}
+.qt-n{position:absolute;left:0;width:198px;text-align:center;font:400 28px/1.2 'Timeless Serif Light Italic',Georgia,serif;letter-spacing:-0.28px;color:#000;opacity:0;filter:blur(8px);transition:opacity .5s ease-out,filter .7s ease-out}
+.qt-n.on{opacity:1;filter:blur(0)}
+.qt-big{position:absolute;left:788px;top:24px;width:628px;height:922px;overflow:hidden}
+.qt-big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease-out}
+.qt-big img.on{opacity:1}
+.qt-btn{position:absolute;left:322.9px;top:867px;transform:translateX(-50%);height:46px;box-sizing:border-box;padding:8px 16px;border:1px solid #000;display:flex;align-items:center;font:14px 'Timeless Sans Grotesk',Arial,sans-serif;color:#1c1c1a;white-space:nowrap;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .45s cubic-bezier(.65,0,.35,1)}
+.qt-btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#000;transform:scaleY(0);transform-origin:top;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.qt-btn:hover{color:#fff}.qt-btn:hover::before{transform:scaleY(1);transform-origin:bottom}
+.cq-pg{position:absolute;left:0;top:0;width:1920px;height:2492px;will-change:transform}
+.cq{position:absolute;left:0;top:0;width:1440px;height:1869px;transform:scale(1.3333);transform-origin:0 0}
+.cq-chip{position:absolute;left:38px;top:147px;font:12px 'Timeless Serif Light Italic',Georgia,serif;color:#1c1c1a;white-space:nowrap}
+.cq-h{position:absolute;left:38px;top:168px;width:469px;font:400 64px/1.3 'Timeless Sans Grotesk Light',Arial,sans-serif;color:#000}
+.cq-lede{position:absolute;left:765px;top:201px;width:498px;font:16px/1.4 'Timeless Serif Light',Georgia,serif;color:#000}
+.cq-i{position:absolute;object-fit:cover;display:block}
+.cq-cap{position:absolute;left:38px;width:900px;font:16px/1.4 'Timeless Serif Light',Georgia,serif;color:#000}
+.cq-cap b{font-family:'Timeless Sans Grotesk',Arial,sans-serif;font-weight:500;margin-right:8px}
+.hj{position:absolute;width:1440px;height:532px;transform:scale(1.3333);transform-origin:0 0}
+.hj-k{position:absolute;left:40px;top:111px;width:79px;font:14px/1.2 'Timeless Serif Light Italic',Georgia,serif;font-feature-settings:"dlig" 1;color:#000}
+.hj-w{position:absolute;left:40px;top:405px;display:flex;align-items:flex-end;gap:5px;font:12px 'Timeless Serif Book',Georgia,serif;color:#000;white-space:nowrap}
+.hj-line{position:absolute;left:195.5px;top:111px;width:1px;height:308px;background:#000;opacity:.25}
+.hj-t{position:absolute;left:272px;top:111px;width:276px;font:32px/1.2 'Timeless Serif Light Italic',Georgia,serif;font-feature-settings:"dlig" 1;color:#000}
+.hj-m{position:absolute;left:272px;top:406px;width:276px;font:12px 'Timeless Serif Book',Georgia,serif;color:#000}
+.hj-i1{position:absolute;left:600px;top:111px;width:310px;height:310px;object-fit:cover}
+.hj-i2{position:absolute;left:918px;top:111px;width:482px;height:310px;object-fit:cover}
+.hj-rays{transform-origin:8px 8px;transform-box:view-box}
+.slide.on .hj-rays{animation:sunTurn 24s linear infinite,sunBreathe 4s ease-in-out infinite}
+@keyframes sunTurn{to{rotate:360deg}}
+@keyframes sunBreathe{0%,100%{scale:1;opacity:1}50%{scale:.82;opacity:.6}}
+@media (prefers-reduced-motion:reduce){.slide.on .hj-rays{animation:none}}
+.bn{position:absolute;left:40px;right:40px;top:110px;bottom:40px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:16px}
+.bt{position:relative;overflow:hidden;background:#F5F3EE;border-radius:16px}
+.bt>img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bt-c{position:absolute;left:24px;bottom:20px;font:18px 'Timeless Serif Light Italic',Georgia,serif;color:#141413}
+.bt-c.w{color:#fff}
+.bt-ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,27,21,.62),rgba(18,27,21,.3))}
+.bt-logo{position:absolute;left:50%;top:28px;width:130px;transform:translateX(-50%)}
+.bt-big{position:absolute;left:40px;bottom:80px;font:400 80px/1 'Timeless Serif Light',Georgia,serif;color:#fff}
+.bt-big i{font-family:'Timeless Serif Light Italic',Georgia,serif;font-style:normal}
+.bt-aa{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font:400 190px/1 'Timeless Serif Light',Georgia,serif;color:#141413}
+.bt-sw{position:absolute;inset:0;display:flex}
+.bt-sw i{flex:1}
+.bt-mo{background:#B4BCAE}
+.bt-mist{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font:400 72px 'Timeless Serif Light',Georgia,serif;color:#141413}
+.slide.on .bt-mist{animation:moMist 4.4s infinite}
+.bt-day{background:#2E2C2A}
+.bt-day .bt-c{color:#fff}
+.bt-sq{position:absolute;inset:0 24px 40px;display:flex;align-items:center;justify-content:space-between}
+.bt-sq i{width:64px;height:64px}
+.slide.on .bt{animation:btIn 1.2s cubic-bezier(.25,.6,.25,1) both}
+.slide.on .bt:nth-child(1){animation-delay:0.10s}
+.slide.on .bt:nth-child(2){animation-delay:0.18s}
+.slide.on .bt:nth-child(3){animation-delay:0.26s}
+.slide.on .bt:nth-child(4){animation-delay:0.34s}
+.slide.on .bt:nth-child(5){animation-delay:0.42s}
+.slide.on .bt:nth-child(6){animation-delay:0.50s}
+.slide.on .bt:nth-child(7){animation-delay:0.58s}
+.slide.on .bt:nth-child(8){animation-delay:0.66s}
+@keyframes btIn{from{opacity:0;filter:blur(10px)}to{opacity:1;filter:blur(0)}}
+@media print{.bt,.bt-mist{animation:none!important}}
+.mn{position:absolute;top:0;width:1440px;height:960px;transform:scale(1.125);transform-origin:0 0}
+.mn-btn{position:absolute;left:287.5px;transform:translateX(-50%);top:781px;padding:12px 16px;border:1px solid #000;border-radius:4px;font:14px 'Timeless Sans Grotesk',Arial,sans-serif;color:#000;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .8s cubic-bezier(.65,0,.35,1)}
+.mn-btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#000;transform:scaleY(0);transform-origin:top;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.mn-btn:hover{color:#fff}.mn-btn:hover::before{transform:scaleY(1);transform-origin:bottom}
+.mn-tabs{position:absolute;left:1140.9px;transform:translateX(-50%);top:41px;width:626px;display:flex;justify-content:space-between}
+.mn-tabs button{all:unset;cursor:pointer;font:24px 'Timeless Sans Grotesk',Arial,sans-serif;color:#00000080;transition:color .4s ease-out}
+.mn-tabs button.on,.mn-tabs button:hover{color:#000}
+.mn-r{position:absolute;left:1140.9px;transform:translateX(-50%);top:625px;width:597px;display:flex;flex-direction:column;align-items:center;gap:35px;text-align:center}
+.mn-chip{padding:6px 12px;border:1px solid rgba(0,0,0,.4);border-radius:100px;font:12px 'Timeless Sans Grotesk',Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#000}
+.mn-list{font:32px/1.25 'Timeless Sans Grotesk Light',Arial,sans-serif;color:#000}
+.mn-price{font:12px 'Timeless Sans Grotesk Light',Arial,sans-serif;color:#000}
+.cc{position:absolute;left:0;top:0;width:1440px;height:810px;transform:scale(1.3333);transform-origin:0 0;overflow:hidden}
+.cc-vline{position:absolute;left:521px;top:0;width:1px;height:810px;background:#000}
+.cc-chip{position:absolute;left:50px;top:313px;padding:6px 12px;border:1px solid #000;border-radius:100px;font:12px 'Timeless Sans Grotesk',Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#000;line-height:1.25}
+.cc-h{position:absolute;left:43px;top:95px;width:439px;font:400 52px/1.2 'Timeless Sans Light',Arial,sans-serif;letter-spacing:-0.52px;color:#000}
+.cc-p{position:absolute;left:563px;top:105px;width:820px;font:24px/1.4 'Timeless Serif Book',Georgia,serif;letter-spacing:-0.24px;color:#000}
+.cc-hline{position:absolute;left:563px;top:280px;width:820px;height:1px;background:#000}
+.cc-rows{position:absolute;left:563px;top:458px;width:820px}
+.cc-row{display:flex;justify-content:space-between;align-items:center;color:#000;padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid #DAD9CF}
+.cc-row span:first-child{font:italic 300 14px 'Timeless Sans Light',Arial,sans-serif}
+.cc-row span:last-child{font:18px/1.4 'Timeless Serif Book',Georgia,serif;letter-spacing:-0.18px}
+.cc-row:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.cc-prato{position:absolute;left:27.3px;top:404px;width:474.3px;height:490.7px}
+.cc-scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none}
+.cc-panel{position:absolute;left:432px;top:0;width:1008px;height:810px;background:#ECE9DD;overflow:hidden;transform:translateX(100%)}
+.cc-in{position:absolute;left:0;top:0;width:1008px;height:1560px}
+.cc-chip2{position:absolute;padding:6px 12px;border:1px solid rgba(0,0,0,.4);border-radius:100px;font:12px 'Timeless Sans Grotesk',Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#000;line-height:1.25}
+.cc-name{position:absolute;left:19px;top:789px;width:405px;font:400 58px 'Timeless Sans Grotesk Light',Arial,sans-serif;letter-spacing:-0.58px;color:#000}
+.cc-txt{position:absolute;left:16px;font:17px/1.6 'Timeless Serif Book',Georgia,serif;letter-spacing:-0.17px;color:#000}
+.cc-q{position:absolute;left:16px;top:1215px;width:774px;font:400 40px/1.3 'Timeless Serif Light Italic',Georgia,serif;letter-spacing:-0.4px;color:#000}
+@media print{.cc-panel,.cc-scrim{display:none}}
+.gl{position:absolute;left:155px;top:0;width:1440px;height:966px;transform:scale(1.118);transform-origin:0 0}
+.gl-link{position:absolute;left:1019px;top:831px;font:12px 'Timeless Sans Grotesk',Arial,sans-serif;color:#1c1c1a;cursor:pointer;background:linear-gradient(currentColor,currentColor) left 100%/0% 1px no-repeat;padding-bottom:3px;transition:background-size .8s cubic-bezier(.65,0,.35,1)}
+.gl-link:hover{background-size:100% 1px}
+.ft2-row{position:absolute;left:107px;right:107px;top:430px;bottom:107px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.ft2{position:relative;margin:0;display:flex;flex-direction:column;gap:20px;min-height:0}
+.ft2 img{flex:1;min-height:0;width:100%;object-fit:cover;display:block}
+.ft2 figcaption{font:24px 'Timeless Serif Light Italic',Georgia,serif;color:#141413}
+.slide.on .ft2{animation:btIn 1.2s cubic-bezier(.25,.6,.25,1) both}
+.slide.on .ft2:nth-child(2){animation-delay:.12s}.slide.on .ft2:nth-child(3){animation-delay:.24s}.slide.on .ft2:nth-child(4){animation-delay:.36s}
+@media print{.ft2{animation:none!important}}
+.tl{position:absolute;left:107px;right:107px;top:430px;bottom:107px;display:grid;grid-template-columns:1fr 200px 1fr;align-items:stretch}
+.tl-up,.tl-out{display:flex;flex-direction:column;gap:20px;min-height:0}
+.tl-up img{flex:1;min-height:0;width:100%;object-fit:cover;outline:1px dashed #9a978f;outline-offset:12px}
+.tl-pair{position:relative;flex:1;min-height:0;overflow:hidden}
+.tl-pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tl-tex{clip-path:inset(0 100% 0 0)}
+.slide.on .tl-tex{animation:tlWipe 6s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes tlWipe{0%,8%{clip-path:inset(0 100% 0 0)}35%,88%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+.tl-mid{display:flex;align-items:center;justify-content:center}
+.tl-k{font:24px 'Timeless Serif Light Italic',Georgia,serif;color:#141413;margin-top:12px}
+@media print{.tl-tex{animation:none!important;clip-path:none}}
+.nt-p{position:absolute;left:107px;top:530px;width:1100px;font:36px/1.4 'Timeless Sans Grotesk Light',Arial,sans-serif;color:#141413}
+.cq-hd{position:absolute;left:0;top:12px;width:1440px;padding:0 40px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between}
+.cq-menu{display:flex;align-items:center;gap:8px;width:89px;font:14px 'Timeless Serif Text',Georgia,serif;color:#000}
+.cq-logo{width:147px;height:40px}
+.cq-res{position:relative;padding:8px 16px;border:1px solid #000;border-radius:4px;font:14px 'Timeless Sans Grotesk',Arial,sans-serif;color:#000;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .8s cubic-bezier(.65,0,.35,1)}
+.cq-res::before{content:"";position:absolute;inset:0;z-index:-1;background:#000;transform:scaleY(0);transform-origin:top;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.cq-res:hover{color:#fff}.cq-res:hover::before{transform:scaleY(1);transform-origin:bottom}
+.nt-pg{position:absolute;left:0;top:0;width:1920px;height:5431px;will-change:transform}
+.nt{position:absolute;left:0;top:0;width:1440px;height:4073px;transform:scale(1.3333);transform-origin:0 0}
+.nt-top{position:absolute;left:258.5px;top:124px;width:923px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.nt-eb{font:12px 'Timeless Serif Italic',Georgia,serif;color:#1c1c1a}
+.nt-h{font:300 64px/1.1 'Timeless Sans Light',Arial,sans-serif;letter-spacing:-0.64px;color:#000}
+.nt-txt{position:absolute;width:404px;font:17px/1.6 'Timeless Serif Book',Georgia,serif;letter-spacing:-0.17px;color:#000}
+.nt-band{position:absolute;left:0;top:739px;width:1440px;height:1122px;background:#677B63}
+.nt-i{position:absolute;object-fit:cover;display:block}
+.nt-chef{position:absolute;left:632px;top:1727px;width:176px;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;color:#fff}
+.nt-chef p:first-child{font:12px 'Timeless Serif Italic',Georgia,serif}
+.nt-chef p:last-child{font:24px 'Timeless Serif Text Book',Georgia,serif;white-space:nowrap}
+.nb{position:absolute;left:0;top:-92.7px;width:1440px;height:949px;transform:scale(1.3333);transform-origin:0 0}
+.nb-t{position:absolute;left:366px;transform:translateX(-50%);font:18px 'Timeless Sans Grotesk',Arial,sans-serif;letter-spacing:-0.18px;color:#EEECDF;white-space:nowrap}
+.ccx .cc-panel,.ccx .cc-scrim{display:block}
+@media print{.ccx .cc-panel{display:none!important}.cc-cta{display:none!important}.ccx .cc-scrim{opacity:1!important}}
+/* CPD motion: wipe/slide, ease-in-out .8s */
+.mx-t:not(.in),.mx-i:not(.in),.mx-f:not(.in),.mx-w:not(.in),.mx-r:not(.in),.mx-v:not(.in){opacity:0}
+.mx-r.in{animation:mxR .8s cubic-bezier(.65,0,.35,1) var(--d,0s) both}
+.mx-v.in{animation:mxV .8s cubic-bezier(.65,0,.35,1) var(--d,0s) both}
+@keyframes mxR{from{opacity:1;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes mxV{from{opacity:1;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.mn-tabs button{position:relative}
+.mn-tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:#000;transform:scaleX(0);transform-origin:right;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.mn-tabs button.on::after{transform:scaleX(1);transform-origin:left}
+.mx-f.in{animation:mxF .8s cubic-bezier(.65,0,.35,1) var(--d,0s) both}
+.mx-w.in{animation:mxW 1.6s cubic-bezier(.65,0,.35,1) var(--d,0s) both}
+@keyframes mxF{from{opacity:0}to{opacity:1}}
+@keyframes mxW{from{opacity:0;translate:24px 0}to{opacity:1;translate:0 0}}
+.mx-t.in{animation:mxT .8s cubic-bezier(.65,0,.35,1) var(--d,0s) both}
+.mx-i.in{animation:mxI 1.2s cubic-bezier(.65,0,.35,1) var(--d,0s) both}
+.mx-bar{position:absolute;z-index:3;pointer-events:none;scale:0 1;transform-origin:left}
+.mx-bar.in{animation:mxB 1.2s cubic-bezier(.65,0,.35,1) var(--d,0s) both}
+@keyframes mxT{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes mxI{0%,49.9%{opacity:0}50%,100%{opacity:1}}
+@keyframes mxB{0%{scale:0 1;transform-origin:left}49.9%{scale:1 1;transform-origin:left}50%{scale:1 1;transform-origin:right}100%{scale:0 1;transform-origin:right}}
+[data-id="cpd-bento"].slide.on .bt{animation-name:btWipe;animation-duration:.9s;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+@keyframes btWipe{from{clip-path:inset(0 100% 0 0 round 16px)}to{clip-path:inset(0 0 0 0 round 16px)}}
+@media print{.mx-t,.mx-i,.mx-f,.mx-w,.mx-r,.mx-v{opacity:1!important;animation:none!important;clip-path:none!important}.mx-bar{display:none!important}}
+.ccx .cc-name{top:549px}
+.ccx .cc-in{height:1315px}
+.slide.on .ft-t img{animation:btIn 1.8s cubic-bezier(.25,.6,.25,1) both}
+.slide.on .ft-t:nth-child(2) img{animation-delay:.15s}
+.slide.on .ft-t:nth-child(3) img{animation-delay:.3s}
+.slide.on .ft-t:nth-child(4) img{animation-delay:.45s}
+.slide.on .ft-t:nth-child(5) img{animation-delay:.6s}
+.slide.on .ft-eb,.slide.on .ft-h,.slide.on .ft-p,.slide.on .ft-btn{animation:btIn 1.8s cubic-bezier(.25,.6,.25,1) both}
+.slide.on .ft-h{animation-delay:.1s}.slide.on .ft-p{animation-delay:.25s}.slide.on .ft-btn{animation-delay:.35s}
+@media print{.ft-t img,.ft-eb,.ft-h,.ft-p,.ft-btn{animation:none!important}}
+[data-id="conceito-chef"].slide.on .cc-prato{animation:ccPlate 1.8s cubic-bezier(.65,0,.35,1) .3s both}
+@keyframes ccPlate{from{opacity:0}to{opacity:1}}
+@media print{.cc-prato{animation:none!important}}
+.cc-cta{position:absolute;left:563px;top:718px;padding:8px 16px;border:1px solid #000;border-radius:4px;font:14px 'Timeless Sans Grotesk',Arial,sans-serif;color:#000;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .8s cubic-bezier(.65,0,.35,1)}
+.cc-cta::before,.cc-x::before{content:"";position:absolute;inset:0;z-index:-1;background:#000;transform:scaleY(0);transform-origin:top;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.cc-cta:hover,.cc-x:hover{color:#fff}
+.cc-cta:hover::before,.cc-x:hover::before{transform:scaleY(1);transform-origin:bottom}
+.cc-x{position:absolute;right:24px;top:24px;z-index:2;padding:6px 12px;border:1px solid #000;border-radius:4px;background:#ECE9DD;font:13px 'Timeless Sans Grotesk',Arial,sans-serif;color:#000;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .8s cubic-bezier(.65,0,.35,1)}
+.ccx .cc-scrim.open{pointer-events:auto;cursor:pointer}
+.cc-x{display:none!important}
+.slide.on .book{animation:bookUp 1s cubic-bezier(.2,.7,.2,1) .5s both}
+@keyframes bookUp{from{transform:translateY(100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on .book{animation:none}}
+@media print{.slide .book{animation:none!important}}
+.book .f{flex:1;display:flex;align-items:center;gap:16px;white-space:nowrap;font-size:19px;color:#000}
+.book .l{font-family:'Timeless Serif Semibold',Georgia,serif}
+.book .v{font:19px/1.2 'Timeless Serif Light Italic',Georgia,serif;color:#000}
+.book .f>*,.book>*{flex:none}
+.book .f{flex:1 1 auto}
+.book .sep{width:1px;height:40px;background:rgba(0,0,0,.2)}
+.book .go{background:#000;color:#fff;padding:11px 21px;font:19px 'Timeless Serif Light Italic',Georgia,serif;cursor:pointer;white-space:nowrap;transition:background .25s ease-out}
+
+
+/* Um dia na casa: squares that open on hover/focus */
+.day{position:absolute;left:72px;top:0;width:1776px;height:1080px;display:flex;align-items:center;justify-content:space-between}
+.dcard{position:relative;flex:none;width:227px;height:227px;overflow:hidden;cursor:pointer;outline:none;transition:width .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1)}
+.day-bg{position:absolute;inset:0}
+.day-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease-out}
+.day-bg img.on{opacity:1}
+.day-bg::after{content:"";position:absolute;inset:0;background:rgba(18,27,21,.08)}
+.dcard .t{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:21px/1.2 'Timeless Serif Light Italic',Georgia,serif;color:#000;animation:tfadeA .9s cubic-bezier(.25,.6,.25,1)}
+.dcard.open .t{animation:tfadeB .9s cubic-bezier(.25,.6,.25,1)}
+@keyframes tfadeA{0%,30%{opacity:0;filter:blur(8px)}100%{opacity:1;filter:blur(0)}}
+@keyframes tfadeB{0%,30%{opacity:0;filter:blur(8px)}100%{opacity:1;filter:blur(0)}}
+.dcard .more{position:absolute;inset:120px 32px 53px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;opacity:0;filter:blur(10px);transition:opacity .2s ease-out,filter .2s ease-out}
+.dcard h3{font:43px/1.2 'Timeless Serif Light',Georgia,serif;font-weight:400;color:#000;margin:auto 0}
+.dcard .d{font:19px/1.3 'Timeless Serif Light',Georgia,serif;color:#000;margin-bottom:auto}
+.dcard .b{display:inline-block;padding:10px 21px;border:1px solid #000;font:19px 'Timeless Serif Light Italic',Georgia,serif;color:#252525;transition:background .25s ease-out,color .25s ease-out}
+
+.dcard.open{width:420px;height:675px}
+.dcard.open .t{top:53px;transform:none;animation:tfadeB .9s cubic-bezier(.25,.6,.25,1)}
+.dcard.open .more{opacity:1;filter:blur(0);transition:opacity .9s cubic-bezier(.25,.6,.25,1) .25s,filter .9s cubic-bezier(.25,.6,.25,1) .25s}
+/* Interactive menu */
+.ler-mais{display:inline-block;margin-top:24px;padding:10px 21px;border:1px solid #000;font:21px 'Timeless Serif Light Italic',Georgia,serif;color:#000;text-decoration:none;transition:background .25s ease-out,color .25s ease-out}
+.ler-mais:hover,.ler-mais:focus-visible{background:#000;color:#fff;outline:none}
+.menu-bg{transition:opacity .6s ease}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{height:auto;overflow:visible;background:#fff}
+  .viewport{position:static}.stage{position:static;transform:none!important}
+  .slide{position:relative;display:flex!important;width:1920px;height:1080px;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .slide.no-print{display:none!important}
+  .ctl,.prog,.notes{display:none!important}
+}
+/* quieter controls: overlay, auto-hide */
+html body .viewport{inset:0}
+html body .ctl{height:44px;background:rgba(10,10,10,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
+html body .ctl.show,html body .ctl:focus-within,html body .ctl:hover{opacity:1;transform:none}
+html body .ctl button,html body .ctl a{font:400 13px Heebo,system-ui,sans-serif;min-height:30px;min-width:30px;padding:0 12px;border-color:transparent;color:rgba(255,255,255,.85)}
+html body .ctl button:hover,html body .ctl a:hover{border-color:rgba(255,255,255,.35)}
+html body .ctl button.main{background:transparent!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important}
+html body .ctl button.main:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5)}
+html body .ctl select{font:13px Heebo,system-ui,sans-serif;background:transparent;border-color:transparent;min-height:30px;color:rgba(255,255,255,.85)}
+html body .ctl select option{background:#111}
+html body .prog{bottom:0;height:2px;background:rgba(255,255,255,.25);z-index:11}
+/* presenter mode (in page) */
+html body .notes{bottom:0}
+html body.notes-on .viewport{bottom:210px}
+.orador{display:none;position:fixed;top:0;right:0;bottom:0;width:38%;background:#141414;color:#fff;font-family:Heebo,system-ui,sans-serif;padding:28px 32px;z-index:12;overflow:auto;border-left:1px solid #2a2a2a}
+body.or-on .orador{display:flex;flex-direction:column;gap:18px}
+html body.or-on .viewport{right:38%;bottom:0}
+body.or-on .notes{display:none!important}
+.or-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#aaa}
+.or-time{display:flex;align-items:center;gap:10px}
+.or-time b{font-size:28px;font-weight:500;color:#fff;font-variant-numeric:tabular-nums}
+.or-time button{font:13px Heebo,system-ui,sans-serif;color:#ddd;background:transparent;border:1px solid #444;border-radius:100px;padding:5px 12px;cursor:pointer}
+.or-time button:hover{border-color:#fff;color:#fff}
+.or-now{font-size:15px;color:#aaa;margin:0}
+.or-sc{font-size:28px;line-height:1.45;font-weight:300;margin:0;flex:1}
+.or-next{font-size:16px;color:#aaa;margin:0;padding-top:16px;border-top:1px solid #2a2a2a}
+@media print{.orador{display:none!important}}
+</style>
+<link rel="preload" href="fonts/TimelessSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/TimelessSans-GroteskLight.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<div class="viewport" id="vp"><div class="stage" id="stage" role="region" aria-roledescription="apresentação" aria-label="Look &amp; Feel · Burel Mountain Hotels">
+<section data-id="casulo" data-t="Uma apresentação Casulo" class="slide dark" data-flat data-transition="fade" style="padding:0;background:#000">
+<div class="cs-wrap"><img class="cs-logo" src="img/casulo-logo.svg" alt="Casulo"><p class="cs-txt">Uma apresentação Casulo<br>para a <i>Burel Mountain Hotels</i></p></div>
+<p class="sn">Boa tarde. Obrigado por estarem aqui. Hoje mostramos o look &amp; feel dos novos sites da Casa de São Lourenço e da Casa das Penhas Douradas.</p>
+</section>
+
+<section data-id="cover" data-t="Look &amp; Feel" class="slide dark" data-transition="fade">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light', sans-serif">Burel Mountain Hotels</p><p class="eb-s" style="font-family:'Timeless Serif Light Italic', sans-serif">Casa de São Lourenço · Casa das Penhas Douradas</p></div>
+<h1 class="div-title">Look &amp; Feel</h1>
+<p class="sn">Antes de entrarmos nas páginas, vamos falar de atmosfera: como cada casa se deve sentir no ecrã. Primeiro a estratégia, depois os princípios visuais, e no fim alguns ecrãs de cada casa.</p>
+</section>
+
+<section data-id="atmosfera" data-t="Antes das páginas, a atmosfera." class="slide" data-transition="fade">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif">O que é Look &amp; Feel</p></div>
+<h2 class="title">Antes das páginas, a atmosfera.</h2>
+<div class="cols">
+<div class="col" style="border-left:1px solid #d9d5cd"><p class="k" style="font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;letter-spacing:0;text-transform:none">O que é</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif">A linguagem visual de cada casa: cor, tipografia, fotografia, textura, grelha, ritmo e movimento, mostrada em momentos-chave como a abertura, um quarto, o restaurante e uma experiência.</p></div>
+<div class="col" style="border-left:1px solid #d9d5cd"><p class="k" style="font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;letter-spacing:0;text-transform:none">O que não é</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif">O design final das páginas nem a estrutura do site, que vêm dos wireframes e do protótipo.</p></div>
+<div class="col" style="border-left:1px solid #d9d5cd"><p class="k" style="font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;letter-spacing:0;text-transform:none">Porque importa</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif">Foca a conversa no visual, sem a misturar com a UX. Evita rever cada página por questões de gosto, e as páginas seguintes avançam mais depressa.</p></div>
+</div>
+<p class="sn">Look &amp; feel é a linguagem visual: cor, tipografia, fotografia, textura, ritmo e movimento. Não é o design final das páginas nem a estrutura do site, que vêm dos wireframes e do protótipo. Hoje queremos alinhar o tom.</p>
+</section>
+
+<section data-id="juntas" data-t="Duas casas, uma família." class="slide" data-transition="fade">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif">Como trabalhamos</p></div>
+<h2 class="title">Duas casas, uma família.</h2>
+<div class="cols">
+<div class="col" style="min-height:0;border-left:1px solid #d9d5cd;transform:translate(0, -119px);box-sizing:border-box"><p class="k" style="font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;letter-spacing:0;text-transform:none">O que é comum</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif">Tipografia, grelha, ritmo e matéria definem a família. Só se vê o que é partilhado com as duas casas lado a lado.</p></div>
+<div class="col" style="min-height:0;border-left:1px solid #d9d5cd;transform:translate(0, -119px)"><p class="k" style="font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;letter-spacing:0;text-transform:none">O que é diferente</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif">A diferença é relativa: São Lourenço parece serena ao lado das Penhas Douradas, e as Penhas Douradas parecem calorosas ao lado de São Lourenço.</p></div>
+<div class="col" style="min-height:0;border-left:1px solid #d9d5cd;transform:translate(0, -119px)"><p class="k" style="font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;letter-spacing:0;text-transform:none">O risco</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif">Desenhada uma de cada vez, a primeira casa fica com tudo. A segunda copia-a ou afasta-se de propósito, e a família perde-se.</p></div>
+</div>
+<p class="statement">Exploramos juntas. Aprovamos em separado.</p>
+<p class="sn">Mostramos as duas casas lado a lado porque só assim se vê o que é família e o que é diferença. Mas a aprovação é separada: primeiro São Lourenço, que lança em abril, depois as Penhas Douradas.</p>
+</section>
+
+<section data-id="div-estrategia" data-t="Estratégia visual" class="slide dark" data-transition="fade">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif;color:#fcfbf8">01</p></div>
+<p class="div-sub" style="top:702px;width:1302px;font-size:32px;color:#fcfbf8">Um site não tem cheiro, nem frio, nem silêncio. Mas pode lembrá-los.</p>
+<h1 class="div-title">Estratégia visual</h1>
+<p class="sn">Um site não tem cheiro, nem frio, nem silêncio. Mas pode lembrá-los. É daqui que parte a estratégia.</p>
+</section>
+
+<section data-id="div-sensory" data-t="Sensory Design" class="slide" data-transition="fade" style="background:#B4BCAE">
+<div class="eb"><span class="eb-dot" style="border-color:#141413"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif;color:#141413">01 · Estratégia visual</p></div>
+<h1 class="div-title" style="color:#141413">Sensory Design</h1>
+<p class="sn">A primeira ideia chama-se sensory design.</p>
+</section>
+
+<section data-id="sensory" data-t="Desenhar para os sentidos, não só para os olhos." class="slide" data-transition="fade">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif">Sensory design</p></div>
+<h2 class="title" style="width:1230px;box-sizing:border-box">Desenhar para os sentidos, não só para os olhos.</h2>
+<p class="lede" data-fit="grow" style="margin-top:auto;width:1023px;letter-spacing:0;color:#141413;box-sizing:border-box;font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4">No hotel, a experiência é a lã na pele, o frio no ar, o silêncio do vale. No ecrã não se toca nem se cheira, mas pode-se evocar: imagem, textura, ritmo e tempo fazem a memória completar o resto.</p>
+<p class="sn">No hotel, a experiência é física: a lã na pele, o frio no ar, o silêncio do vale. No ecrã não se toca nem se cheira, mas pode-se evocar. Imagem, textura, ritmo e tempo fazem a memória completar o resto.</p>
+</section>
+
+<section data-id="sensory-2" data-t="Porque funciona, o que muda, porque vende." class="slide" data-transition="fade">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif">Sensory design</p></div>
+<div class="cols" style="margin:auto 0">
+<div class="col" style="min-height:228px;border-left:1px solid #d9d5cd;box-sizing:border-box"><p class="k" style="font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;letter-spacing:0;text-transform:none">Porque funciona</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif;font-size:38px;line-height:1.3">Lemos imagens com o corpo. Ver granito molhado ou lã crua desperta a memória do toque, do frio e do cheiro.</p></div>
+<div class="col" style="border-left:1px solid #d9d5cd"><p class="k" style="font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;letter-spacing:0;text-transform:none">O que muda</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif;font-size:38px;line-height:1.3">O site deixa de ser um catálogo de quartos e passa a ser uma antecipação da estadia.</p></div>
+<div class="col" style="border-left:1px solid #d9d5cd"><p class="k" style="font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;letter-spacing:0;text-transform:none">Porque vende</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif;font-size:38px;line-height:1.3">Quem já sentiu o lugar tem menos dúvidas sobre a distância, o preço e o que há para fazer.</p></div>
+</div>
+<p class="sn">Funciona porque lemos imagens com o corpo. O site deixa de ser um catálogo de quartos e passa a ser uma antecipação da estadia. E isso responde às hesitações que nos pediram para resolver: a distância, o preço, o que há para fazer. Quem já sentiu o lugar tem menos dúvidas.</p>
+</section>
+
+<section data-id="sentidos" data-t="Cinco sentidos, um ecrã." class="slide" data-transition="fade">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif">Sensory design</p></div>
+<h2 class="title" style="transform:translate(0, -20px)">Cinco sentidos, um ecrã.</h2>
+<div class="rows">
+<div class="row head"><p class="rk" style="font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none">Sentido</p><p class="rk" style="font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none">Na casa</p><p class="rk" style="font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none">No site</p></div>
+<div class="row"><p class="rk" style="font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none">Visão</p><p class="rv" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4">O panorama, o nevoeiro no vale, a luz que muda.</p><p class="rv" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4">Fotografia ampla, paleta tonal, o horizonte como linha da grelha.</p></div>
+<div class="row"><p class="rk" style="font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none">Tato</p><p class="rv" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4">A lã, o burel, o granito, a madeira.</p><p class="rv" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4">Textura e grão nos fundos, fotografia de matéria muito de perto.</p></div>
+<div class="row"><p class="rk" style="font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none">Audição</p><p class="rv" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4">O silêncio da montanha, o vento, a lenha.</p><p class="rv" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4">Espaço em branco, poucos elementos, pausas entre secções.</p></div>
+<div class="row"><p class="rk" style="font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none">Paladar</p><p class="rv" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4">A lareira, a cozinha da Serra, o pão, o queijo.</p><p class="rv" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4">Mesa, mãos e produto no restaurante, em fotografia quente e próxima.</p></div>
+<div class="row"><p class="rk" style="font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none">Tempo</p><p class="rv" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4">As estações e o ritmo de quem fica mais dias.</p><p class="rv" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4">Movimento lento, transições suaves, conteúdo que muda com a estação.</p></div>
+</div>
+<p class="sn">Para cada sentido, perguntámos o que existe na casa e como o levamos para o site. A visão é o panorama e a fotografia ampla. O tato é a textura. A audição é o silêncio, que no ecrã se traduz em espaço e calma.</p>
+</section>
+
+<section data-id="tonalismo" data-t="Sugerir, não descrever." class="slide" data-transition="fade" style="flex-direction:row; gap:96px;">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif">Estratégia visual</p><p class="eb-s" style="font-family:'Timeless Serif Light Italic', sans-serif;font-size:24px">Referência</p></div>
+<div style="flex:1; display:flex; flex-direction:column;">
+<h2 class="title" style="width:1034px;box-sizing:border-box">Sugerir, não descrever.</h2>
+<p class="lede" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4;color:#141413;width:905px;box-sizing:border-box">O tonalismo, no fim do século XIX, pintava a paisagem através da atmosfera: paleta curta, luz difusa e transições suaves.</p>
+<div style="display:flex; flex-direction:column; margin-top:auto;">
+<div style="display:grid;grid-template-columns:240px 1fr;gap:32px;padding:20px 0;border-top:1px solid #D9D5CD;width:931px;box-sizing:border-box"><p class="k" style="margin-bottom:0;font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;letter-spacing:0;text-transform:none">Paleta curta</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif">Poucas cores, próximas entre si. De perto, juntam-se cores mais fortes da casa e da Serra.</p></div>
+<div style="display:grid;grid-template-columns:240px 1fr;gap:32px;padding:20px 0;border-top:1px solid #D9D5CD;width:928px;box-sizing:border-box"><p class="k" style="margin-bottom:0;font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;letter-spacing:0;text-transform:none">Luz difusa</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif">Nevoeiro, contraluz, fim de tarde. Nunca o meio-dia duro.</p></div>
+<div style="display:grid;grid-template-columns:240px 1fr;gap:32px;padding:20px 0;border-top:1px solid #D9D5CD;width:926px;border-bottom:1px solid #d9d5cd;box-sizing:border-box"><p class="k" style="margin-bottom:0;font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;letter-spacing:0;text-transform:none">Sugestão</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif">Deixar coisas por dizer, para quem vê completar a imagem.</p></div>
+</div>
+</div>
+<img src="img/serra-desfocada.webp" id="53297c61" style="position:absolute; bottom:128px; left:1173.13px; width:640px; height:640px">
+<p class="sn">A referência de fundo é o tonalismo, a pintura de paisagem do fim do século XIX: sugerir, não descrever. Paleta curta, luz difusa, transições suaves. É assim que vão funcionar as nossas cores, a fotografia e o movimento.</p>
+</section>
+
+<section data-id="estrategia" data-t="Cinco decisões visuais." class="slide" data-transition="fade">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif">Estratégia visual</p></div>
+<h2 class="title">Cinco decisões visuais.</h2>
+<div class="rows" style="margin-top:auto;">
+<div style="display:grid; grid-template-columns:80px 400px 1fr; gap:32px; padding:22px 0; border-top:1px solid #D9D5CD;"><p class="k" style="margin-bottom:0;font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none;transform:translate(0, 7px)">01</p><p class="rh" style="font-family:'Timeless Serif Light Italic', sans-serif;font-size:24px;letter-spacing:0;text-transform:none;transform:translate(0, 7px)">Uma luz só</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4;transform:translate(-60px, 0)">Fotografia editada com a mesma luz, suave e tonal. As duas casas partilham-na.</p></div>
+<div style="display:grid; grid-template-columns:80px 400px 1fr; gap:32px; padding:22px 0; border-top:1px solid #D9D5CD;"><p class="k" style="margin-bottom:0;font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none;transform:translate(0, 7px)">02</p><p class="rh" style="font-family:'Timeless Serif Light Italic', sans-serif;font-size:24px;letter-spacing:0;text-transform:none;transform:translate(0, 7px)">A paisagem conduz</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4;min-width:0;width:1177px;transform:translate(-60px, 0);box-sizing:border-box">Imagens de margem a margem. A interface recua e o texto encosta-se ao horizonte.</p></div>
+<div style="display:grid; grid-template-columns:80px 400px 1fr; gap:32px; padding:22px 0; border-top:1px solid #D9D5CD;"><p class="k" style="margin-bottom:0;font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none;transform:translate(0, 8px)">03</p><p class="rh" style="font-family:'Timeless Serif Light Italic', sans-serif;font-size:24px;letter-spacing:0;text-transform:none;transform:translate(0, 8px)">Matéria de perto</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4;min-width:0;width:1162px;transform:translate(-60px, 0);box-sizing:border-box">Entre panoramas, planos próximos de lã, pedra, madeira e mesa. É o tato da página.</p></div>
+<div style="display:grid; grid-template-columns:80px 400px 1fr; gap:32px; padding:22px 0; border-top:1px solid #D9D5CD;"><p class="k" style="margin-bottom:0;font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none;transform:translate(0, 8px)">04</p><p class="rh" style="font-family:'Timeless Serif Light Italic', sans-serif;font-size:24px;letter-spacing:0;text-transform:none;transform:translate(0, 8px)">Ritmo editorial</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4;transform:translate(-60px, 0)">Imagem plena, texto curto, pausa. O site lê-se como se folheia uma revista.</p></div>
+<div style="display:grid;grid-template-columns:80px 400px 1fr;gap:32px;padding:22px 0;border-top:1px solid #D9D5CD;border-bottom:1px solid #d9d5cd"><p class="k" style="margin-bottom:0;font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none">05</p><p class="rh" style="font-family:'Timeless Serif Light Italic', sans-serif;font-size:24px;letter-spacing:0;text-transform:none">Movimento lento</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4;transform:translate(-60px, 0)">Transições suaves e imagens que respiram. Nada salta nem pisca.</p></div>
+</div>
+<p class="sn">Isto traduz-se em cinco decisões visuais: uma luz só, a paisagem a conduzir, matéria de perto, espaço para respirar e um ritmo lento. As duas casas partilham-nas; muda a intensidade.</p>
+</section>
+
+<section data-id="div-motion" data-t="Motion" class="slide dark" data-transition="fade">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif;color:#fcfbf8">02</p></div>
+<p class="div-sub" style="top:701px;font-size:32px;color:#fcfbf8">O ritmo a que a Serra se mostra.</p>
+<h1 class="div-title">Motion</h1>
+<p class="sn">Segundo princípio: o movimento. O ritmo a que a Serra se mostra.</p>
+</section>
+
+<section data-id="motion" data-t="O movimento como respiração." class="slide" data-flat data-transition="fade" style="padding:0">
+<div class="eb" style="position:absolute;left:53px;top:43px"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif">Motion</p></div>
+<h2 class="mo-title">O movimento como respiração.</h2>
+<p class="mo-lede">Nada salta, nada ressalta. As coisas aparecem como a Serra aparece: com tempo.</p>
+<div class="mo-col" style="left:107px">
+<p class="mo-k">São Lourenço · <i>nevoeiro</i></p>
+<div class="mo-row"><div class="mo-gw"><svg class="mo-g" viewBox="-2 -2 304 304" width="300" height="300" aria-hidden="true"><rect x="0" y="0" width="300" height="300" fill="none" stroke="#D9D5CD"/><line x1="0" y1="300" x2="300" y2="0" stroke="#D9D5CD" stroke-dasharray="4 6"/><path d="M0,300 C75,120 75,0 300,0" fill="none" stroke="#141413" stroke-width="2"/></svg><span class="mo-dot csl" style="offset-path:path('M0,300 C75,120 75,0 300,0')"></span></div>
+<div class="mo-demo"><p class="mo-word csl">A Serra</p></div></div>
+<p class="mo-v">Do desfocado para o nítido. Lento, sem pressa de chegar.</p>
+<p class="mo-spec">ease-out longo · 1,8 s</p>
+</div>
+<div class="mo-col" style="left:1007px">
+<p class="mo-k">Penhas Douradas · <i>caminho</i></p>
+<div class="mo-row"><div class="mo-gw"><svg class="mo-g" viewBox="-2 -2 304 304" width="300" height="300" aria-hidden="true"><rect x="0" y="0" width="300" height="300" fill="none" stroke="#D9D5CD"/><line x1="0" y1="300" x2="300" y2="0" stroke="#D9D5CD" stroke-dasharray="4 6"/><path d="M0,300 C195,300 105,0 300,0" fill="none" stroke="#141413" stroke-width="2"/></svg><span class="mo-dot cpd" style="offset-path:path('M0,300 C195,300 105,0 300,0')"></span></div>
+<div class="mo-demo"><div class="mo-wipe cpd"></div><p class="mo-word cpd">O trilho</p></div></div>
+<p class="mo-v">Desliza e revela, só nos detalhes: etiquetas, linhas e botões.</p>
+<p class="mo-spec">ease-in-out · 0,8 s</p>
+</div>
+<p class="sn">Nada salta, nada ressalta. Em São Lourenço, as coisas aparecem como o nevoeiro a levantar: do desfocado para o nítido, devagar. Nas Penhas Douradas, o movimento é o do caminho: desliza e revela, mas só nos detalhes, nas etiquetas, nas linhas e nos botões.</p>
+</section>
+
+<section data-id="div-foto" data-t="Fotografia" class="slide dark" data-transition="fade">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif;color:#fcfbf8">03</p></div>
+<p class="div-sub" style="top:701px;font-size:32px;color:#fcfbf8">A luz que já lá está.</p>
+<h1 class="div-title">Fotografia</h1>
+<p class="sn">Terceiro: a fotografia. A luz que já lá está.</p>
+</section>
+
+<section data-id="foto" data-t="Fotografar o que se sente." class="slide" data-flat data-transition="fade" style="padding:0">
+<div class="eb" style="position:absolute;left:53px;top:43px"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif">Fotografia</p></div>
+<h2 class="mo-title">Fotografar o que se sente.</h2>
+<p class="mo-lede">Luz do dia, sem flash nem filtros. Mais atmosfera do que inventário: a Serra entra sempre na imagem.</p>
+<div class="ft2-row"><figure class="ft2"><img src="img/gl-0.webp" alt="Quarto com a Serra pela janela"><figcaption>Luz natural</figcaption></figure><figure class="ft2"><img src="img/hoje-1.webp" alt="Duas pessoas num trilho de montanha"><figcaption>Pessoas pequenas na paisagem</figcaption></figure><figure class="ft2"><img src="img/rest-chef.webp" alt="Chef a empratar"><figcaption>Momentos, não poses</figcaption></figure><figure class="ft2"><img src="img/cq-1.webp" alt="Janela de quarto para o pinhal"><figcaption>A janela como moldura</figcaption></figure></div>
+<p class="sn">Fotografamos o que se sente, não o inventário. Luz do dia, sem flash nem filtros. Pessoas pequenas na paisagem, momentos e não poses, e a janela como moldura. A Serra entra sempre na imagem.</p>
+</section>
+
+<section data-id="div-tipografia" data-t="Tipografia" class="slide dark" data-transition="fade">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif;color:#fcfbf8">04</p></div>
+<p class="div-sub" style="top:701px;font-size:32px;color:#fcfbf8">Uma família tipográfica, duas vozes.</p>
+<h1 class="div-title">Tipografia</h1>
+<p class="sn">Quarto: a tipografia. Uma família, duas vozes.</p>
+</section>
+
+<section data-id="timeless" data-t="Timeless" class="slide" data-transition="fade" style="padding:0; flex-direction:row;">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif">Tipografia</p></div>
+<div style="width:960px; height:1080px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:56px;">
+<p class="spec" style="font-family:'Timeless Serif Regular', Georgia, serif;font-size:600px;line-height:465px;height:465px;color:#000;white-space:nowrap">Aa</p>
+<p class="pill">Timeless Serif</p>
+</div>
+<div style="width:960px; height:1080px; border-left:1px solid #141413; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:56px;">
+<p class="spec" style="font-family:'Timeless Sans Grotesk Light', Arial, sans-serif;font-size:600px;line-height:465px;height:465px;color:#000;white-space:nowrap">Aa</p>
+<p class="pill">Timeless Sans</p>
+</div>
+<p class="sn">Escolhemos a Timeless, que tem uma versão serif e uma sans desenhadas para viver juntas. É o que nos permite dar uma voz a cada casa sem perder a família.</p>
+</section>
+
+<section data-id="hierarquia" data-t="A mesma família, hierarquia invertida." class="slide" data-transition="fade">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif">Tipografia</p></div>
+<h2 class="title">A mesma família, hierarquia invertida.</h2>
+<div style="display:flex; flex-direction:column; margin-top:auto;">
+<div style="display:grid; grid-template-columns:520px 1fr; gap:64px; align-items:center; padding:36px 0; border-top:1px solid #D9D5CD;">
+<div><p class="rh" style="font-family:var(--serif); font-size:40px;">Casa de São Lourenço</p><p class="v" style="margin-top:12px;font-family:'Timeless Serif Light', sans-serif;font-size:24px;color:#121211" data-fit="grow">Serif principal, sans acessória em legendas, menus e dados. Elevada e contemplativa.</p></div>
+<p class="spec" style="font-family:'Timeless Serif Light', Georgia, serif;font-size:150px;line-height:196px;color:#000;white-space:nowrap">Nenhum é igual.</p>
+</div>
+<div style="display:grid; grid-template-columns:520px 1fr; gap:64px; align-items:center; padding:36px 0; border-top:1px solid #D9D5CD;">
+<div><p class="rh" style="font-family:var(--serif); font-size:40px;">Casa das Penhas Douradas</p><p class="v" style="margin-top:12px;font-family:'Timeless Serif Light', sans-serif;font-size:24px;color:#121211">Sans principal nos títulos e na navegação, serif nos textos de leitura, citações e notas de campo. Próxima e de terreno.</p></div>
+<p class="spec" style="font-family:'Timeless Sans Grotesk Light', Arial, sans-serif;font-size:150px;line-height:196px;letter-spacing:-2px;color:#000;white-space:nowrap">Nenhum é igual.</p>
+</div>
+</div>
+<p class="sn">A mesma família com a hierarquia invertida. Em São Lourenço, a serif fala primeiro: elevada e contemplativa. Nas Penhas Douradas, a sans vai à frente nos títulos e a serif fica para os textos de leitura: mais próxima, de terreno.</p>
+</section>
+
+<section data-id="div-cores" data-t="Cores" class="slide dark" data-transition="fade">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif;color:#fcfbf8">05</p></div>
+<p class="div-sub" style="top:711px;font-size:32px;color:#fcfbf8">As cores de sempre, filtradas pela luz da montanha.</p>
+<h1 class="div-title">Cores</h1>
+<p class="sn">Quinto: a cor. As cores de sempre, filtradas pela luz da montanha.</p>
+</section>
+
+<section data-id="cores-csl" data-t="A Serra ao longe" class="slide photo" data-transition="fade">
+<img class="bg drift" src="img/serra-longe.webp" alt="Encosta da Serra da Estrela com mato e trilho, vista ao longe sob céu enevoado">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif">Cores</p><p class="eb-s" style="font-family:'Timeless Serif Light Italic', sans-serif;font-size:24px">Casa de São Lourenço</p></div>
+<h2 class="pal-title">A Serra ao longe</h2>
+<div class="swatches">
+<div class="sw" style="background:#FFFFFF; color:#141413"><p class="n" style="font-size:24px;transform:translate(0, -20px)">Neve</p><p class="h" style="font-size:16px;line-height:0.5;letter-spacing:0">#FFFFFF</p></div>
+<div class="sw" style="background:#B4BCAE; color:#141413"><p class="n" style="font-size:24px;transform:translate(0, -20px)">Musgo</p><p class="h" style="font-size:16px;line-height:0.5;letter-spacing:0">#B4BCAE</p></div>
+<div class="sw" style="background:#AEB5BC; color:#141413"><p class="n" style="font-size:24px;transform:translate(0, -20px)">Glaciar</p><p class="h" style="font-size:16px;line-height:0.5;letter-spacing:0">#AEB5BC</p></div>
+<div class="sw" style="background:#AD9BA9; color:#141413"><p class="n" style="font-size:24px;transform:translate(0, -20px)">Urze</p><p class="h" style="font-size:16px;line-height:0.5;letter-spacing:0">#AD9BA9</p></div>
+<div class="sw" style="background:#121B15; color:#fcfbf8"><p class="n" style="font-size:24px;transform:translate(0, -20px)">Noite</p><p class="h" style="font-size:16px;line-height:0.5;letter-spacing:0">#121B15</p></div>
+</div>
+<p class="pal-note">Pastéis frios, como a montanha vista do miradouro.</p>
+<p class="sn">São Lourenço é a Serra vista ao longe, do miradouro. Ao longe, a montanha perde saturação e ganha azul. Daí os pastéis frios: neve, musgo, glaciar e urze, com a noite para os momentos mais fortes.</p>
+</section>
+
+<section data-id="cores-cpd" data-t="A Serra de perto" class="slide photo" data-transition="fade">
+<img class="bg" src="img/serra-perto.webp" alt="Penedo de granito com pinheiros e mato em primeiro plano, na Serra da Estrela">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif">Cores</p><p class="eb-s" style="font-family:'Timeless Serif Light Italic', sans-serif;font-size:24px">Casa das Penhas Douradas</p></div>
+<h2 class="pal-title">A Serra de perto</h2>
+<div class="swatches">
+<div class="sw" style="background:#EEECDF; color:#141413"><p class="n" style="font-size:24px;transform:translate(0, -20px)">Lã Crua</p><p class="h" style="font-size:16px;line-height:0.5;letter-spacing:0">#EEECDF</p></div>
+<div class="sw" style="background:#CCBEB0; color:#141413"><p class="n" style="font-size:24px;transform:translate(0, -20px)">Madeira</p><p class="h" style="font-size:16px;line-height:0.5;letter-spacing:0">#CCBEB0</p></div>
+<div class="sw" style="background:#677B63; color:#fcfbf8"><p class="n" style="font-size:24px;transform:translate(0, -20px)">Pinhal</p><p class="h" style="font-size:16px;line-height:0.5;letter-spacing:0">#677B63</p></div>
+<div class="sw" style="background:#832A2C; color:#fcfbf8"><p class="n" style="font-size:24px;transform:translate(0, -20px)">Fachada</p><p class="h" style="font-size:16px;line-height:0.5;letter-spacing:0">#832A2C</p></div>
+<div class="sw" style="background:#2E2C2A; color:#fcfbf8"><p class="n" style="font-size:24px;transform:translate(0, -20px)">Granito</p><p class="h" style="font-size:16px;line-height:0.5;letter-spacing:0">#2E2C2A</p></div>
+</div>
+<p class="pal-note">Pastéis quentes, e as cores de quem vê a Serra a caminhar: o pinhal, a fachada, o granito.</p>
+<p class="sn">As Penhas Douradas são a Serra de perto. De perto, a cor aquece e ganha matéria: a lã crua e a madeira. E juntam-se as cores de quem caminha: o verde do pinhal, o vermelho da fachada e o granito.</p>
+</section>
+
+<section data-id="div-texturas" data-t="Texturas" class="slide dark" data-transition="fade">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif;color:#fcfbf8">06</p></div>
+<p class="div-sub" style="top:708px;font-size:32px;color:#fcfbf8">A luz e a matéria da Serra, sem a mostrar toda.</p>
+<h1 class="div-title">Texturas</h1>
+<p class="sn">Sexto e último princípio: as texturas.</p>
+</section>
+
+<section data-id="texturas" data-t="Texturas dão camada à marca." class="slide" data-transition="fade" style="flex-direction:row; gap:96px;">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif">Texturas</p></div>
+<div style="flex:1; display:flex; flex-direction:column;">
+<h2 class="title" style="transform:translate(0, -42px)">Texturas dão camada à marca.</h2>
+<p class="lede" style="width:auto;font-size:24px;color:#121211;transform:translate(0, -42px)" data-fit="grow">Evitam que o site pareça frio ou técnico, e trazem tato, profundidade e o cuidado de uma marca feita nos detalhes.</p>
+<div style="display:flex; flex-direction:column; margin-top:auto;">
+<div style="display:grid; grid-template-columns:280px 1fr; gap:32px; padding:20px 0; border-top:1px solid #D9D5CD;"><p class="k" style="margin-bottom:0;font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none">Contra o asséptico</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4">O grão quebra a perfeição do ecrã e aproxima-o da lã, da pedra e da película.</p></div>
+<div style="display:grid; grid-template-columns:280px 1fr; gap:32px; padding:20px 0; border-top:1px solid #D9D5CD;"><p class="k" style="margin-bottom:0;font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none">Mood imediato</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4">Antes de ler, já se sente o frio do vale ou o calor do fim de tarde.</p></div>
+<div style="display:grid; grid-template-columns:280px 1fr; gap:32px; padding:20px 0; border-top:1px solid #D9D5CD;;border-bottom:1px solid #d9d5cd"><p class="k" style="margin-bottom:0;font-family:'Timeless Serif Light Italic', sans-serif;font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none">Transporte</p><p class="v" style="font-family:'Timeless Serif Light', sans-serif;font-size:30px;line-height:1.4">Guardamos só a luz e a cor da Serra. É memória do lugar, estilizada.</p></div>
+</div>
+</div>
+<img src="img/textura-luz.webp" alt="Textura abstrata em faixas horizontais de laranja, verde escuro e cinza nevoeiro, com grão" style="width:550px; height:824px; object-fit:cover;">
+<p class="sn">As texturas dão camada à marca. Evitam que o site pareça frio ou técnico, e trazem tato e profundidade. Antes de ler, já se sente o frio do vale ou o calor do fim de tarde.</p>
+</section>
+
+<section data-id="paisagem-textura" data-t="paisagem-textura" class="slide" data-transition="fade" style="align-items:center; justify-content:center; gap:40px;">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif">Texturas</p></div>
+<div style="display:flex; flex-direction:row; gap:24px;">
+<img src="img/paisagem-nevoeiro.webp" alt="Encosta ao pôr do sol com nevoeiro no vale e duas árvores isoladas" style="width:467px; height:700px; object-fit:cover;">
+<img src="img/textura-luz.webp" alt="Textura abstrata criada a partir da mesma paisagem, em faixas de luz e cor com grão" style="width:467px; height:700px; object-fit:cover;">
+</div>
+<p class="statement" style="margin-top:0; font-size:36px;">Da paisagem à textura: a mesma luz, abstraída.</p>
+<p class="sn">Partimos sempre de uma fotografia do hotel. Desfocamos e esticamos até ficar só a luz e a cor, e juntamos grão. É a mesma paisagem, abstraída.</p>
+</section>
+
+<section data-id="ferramenta" data-t="Uma ferramenta de texturas." class="slide" data-flat data-transition="fade" style="padding:0">
+<div class="eb" style="position:absolute;left:53px;top:43px"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif">Texturas</p></div>
+<h2 class="mo-title">Uma ferramenta de texturas.</h2>
+<p class="mo-lede">A Casulo propõe uma ferramenta simples: carrega-se uma fotografia e sai a textura, pronta a usar no site.</p>
+<div class="tl">
+<div class="tl-up"><img src="img/paisagem-nevoeiro.webp" alt="Fotografia original da Serra com nevoeiro"><p class="tl-k">1 · Carregar fotografia</p></div>
+<div class="tl-mid"><svg width="120" height="24" viewBox="0 0 120 24" aria-hidden="true"><path d="M0 12h116M106 3l10 9-10 9" fill="none" stroke="#141413" stroke-width="1"/></svg></div>
+<div class="tl-out"><div class="tl-pair"><img src="img/paisagem-nevoeiro.webp" alt=""><img class="tl-tex" src="img/textura-luz.webp" alt="Textura gerada a partir da fotografia"></div><p class="tl-k">2 · Textura pronta</p></div>
+</div>
+<p class="sn">Para a equipa não depender de um designer, propomos uma ferramenta simples: carrega-se uma fotografia da Serra e sai a textura pronta a usar no site.</p>
+</section>
+
+<section data-id="fecho" data-t="Casa de São Lourenço" class="slide dark" data-transition="fade">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif;color:#fcfbf8">Snapshots</p></div>
+<h1 class="div-title" style="font-size:160px;letter-spacing:-2px;line-height:1">Casa de<br>São Lourenço</h1>
+<p class="sn">Agora vamos ver estes princípios aplicados. Começamos pela Casa de São Lourenço.</p>
+</section>
+
+<section data-id="home-hero" data-t="A Serra inteira, vista de cima" class="slide" data-flat style="background:#121b15; padding:0">
+<video class="hero-video" src="img/hero.mp4" poster="img/hero-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Voo de drone sobre a Serra da Estrela: neve, turfeiras e floresta no outono" style="position:absolute; left:0px; top:0px; width:1920px; height:1080px; object-fit:cover"></video>
+<div style="position:absolute; left:0px; top:0px; width:1920px; height:1080px; background:radial-gradient(ellipse 1100px 520px at 420px 560px, rgba(18,27,21,0.25), rgba(18,27,21,0) 70%), rgba(18,27,21,0.4)"></div>
+<img src="img/logo-csl-white.svg" alt="Casa de São Lourenço" style="position:absolute; left:873px; top:25px; width:173px; height:65px; object-fit:contain">
+<p class="hero-menu" role="button" tabindex="0" aria-label="Abrir menu">Menu <svg width="21" height="21" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="#fff" stroke-width="1"/></svg></p>
+<img src="img/logo-rc.png" alt="Relais &amp; Châteaux" style="position:absolute; right:53px; top:21px; width:71px; height:73px; object-fit:contain">
+<div style="position:absolute; left:53px; top:398px; width:1100px">
+<h2 style="font-family:'Timeless Serif Light', Georgia, serif; font-weight:400; font-size:107px; line-height:1; color:#fff; text-shadow:0 2px 30px rgba(10,15,12,0.35)"><span class="blind"><span>A Serra inteira,</span></span><span class="blind"><span style="font-family:'Timeless Serif Light Italic', Georgia, serif">vista de cima</span></span></h2>
+<p class="hero-btn rise" style="margin-top:40px">Ver quartos</p>
+</div>
+<div class="book">
+<div class="f" data-k="in"><span class="l">Chegada</span><span class="v">dd/mm/aaaa</span></div>
+<span class="sep"></span>
+<div class="f" data-k="out"><span class="l">Partida</span><span class="v">dd/mm/aaaa</span></div>
+<span class="sep"></span>
+<div class="f"><span class="l">Hóspedes</span><span class="v">2 Adultos</span><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="margin-left:-10px"><path d="M4 6l4 4 4-4" fill="none" stroke="#000" stroke-width="1.2"/></svg></div>
+<span class="go">Ver disponibilidade</span>
+</div>
+<div class="bk" aria-hidden="true">
+<div class="bk-dim"></div>
+<img class="bk-img" src="img/home-serra-desf.webp" alt="" aria-hidden="true">
+<div class="bk-cal" role="dialog" aria-label="Escolher datas"></div>
+</div>
+<div class="hm" aria-hidden="true">
+<div class="hm-dim"></div>
+<div class="hm-panel" role="dialog" aria-label="Menu">
+<p class="hm-label">Menu</p>
+<nav class="hm-links"><a href="#" onclick="return false"><span class="w">A Serra</span><span class="th" style="--c:#ADA59B"><img src="img/t-serra.png" alt="" style="width:80px;height:80px"></span></a><a href="#" onclick="return false"><span class="w">Quartos</span><span class="th" style="--c:#AD9BA9"><img src="img/t-quartos.png" alt="" style="width:67px;height:67px"></span></a><a href="#" onclick="return false"><span class="w">Spa</span><span class="th" style="--c:#B4BCAE"><img src="img/t-spa.png" alt="" style="width:67px;height:67px"></span></a><a href="#" onclick="return false"><span class="w">Restaurante</span><span class="th" style="--c:#AEBCBC"><img src="img/t-restaurante.png" alt="" style="width:67px;height:67px"></span></a><a href="#" onclick="return false"><span class="w">Programas</span><span class="th" style="--c:#AEB5BC"><img src="img/t-quartos.png" alt="" style="width:80px;height:80px"></span></a><a href="#" onclick="return false"><span class="w">Atividades</span><span class="th" style="--c:#ADA59B"><img src="img/t-serra.png" alt="" style="width:80px;height:80px"></span></a><a href="#" onclick="return false"><span class="w">A Casa</span><span class="th" style="--c:#AD9BA9"><img src="img/t-casa.png" alt="" style="width:80px;height:80px"></span></a><a href="#" onclick="return false"><span class="w">Revista</span><span class="th" style="--c:#B4BCAE"><img src="img/t-revista.png" alt="" style="width:80px;height:80px"></span></a></nav>
+<div class="hm-line"></div>
+<p class="hm-foot"><span>PT <svg width="21" height="21" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="#000" stroke-width="1"/></svg></span><span>Vales-oferta</span></p>
+</div>
+</div>
+<p class="sn">A home abre com a Serra em ecrã inteiro e uma frase curta: a Serra inteira, vista de cima. A reserva está sempre à mão, mas sem pressionar. [abrir o menu] O menu abre por cima da paisagem. [clicar nas datas] E o calendário abre sobre uma textura.</p>
+</section>
+
+<section data-id="home-serra" data-t="A natureza encontra-se com a alma" class="slide" data-flat style="background:#FFFFFF; padding:0">
+<div class="pg">
+<div class="pg-head"><p class="pg-menu">Menu <svg width="21" height="21" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="#000" stroke-width="1"/></svg></p><img src="img/logo-csl.svg" alt="Casa de São Lourenço" class="pg-logo"><img src="img/logo-rc-color.png" alt="Relais &amp; Châteaux" class="pg-rc"></div>
+<p class="pg-eyebrow in-label">A natureza</p>
+<h2 class="pg-title in-title">Aqui, a natureza encontra-se com a alma. Descubra o nosso mundo, ao seu ritmo.</h2>
+<div class="pg-line"></div>
+<p class="pg-text in-text"><span class="pg-tag">Manteigas Dez 2026</span>&nbsp; Em São Lourenço, a Serra vê-se inteira da janela: o vale glaciário ao fundo, o nevoeiro a subir de manhã, a luz a mudar até ao fim da tarde. Não há pressa. Há lã, madeira e pedra, uma mesa posta com o que a estação dá, e tempo para olhar.</p>
+<div class="pg-land in-land"><img src="img/serra-longe.webp" alt="Encostas verdes da Serra da Estrela com um trilho em primeiro plano"></div>
+</div>
+<div class="grow in-frame"><img src="img/home-serra-desf.webp" alt="Encostas da Serra em movimento, desfocadas, em tons de verde e areia"></div>
+<p class="grow-quote">“Na Serra o céu repousa sobre os cumes e o silêncio ganha asas”</p>
+<p class="grow-author">Nome do autor</p>
+<p class="sn">Uma página editorial. [fazer scroll] O texto é curto e a imagem cresce até ocupar o ecrã, até chegarmos a uma citação. É o ritmo do miradouro: devagar, com espaço.</p>
+</section>
+
+<section data-id="um-dia" data-t="Um dia na casa" class="slide" data-flat style="background:#121b15; padding:0">
+<div class="day-bg"><img class="dbg on" src="img/dia-0.webp?v=2" alt="Encostas da Serra da Estrela com trilho entre o mato"><img class="dbg" src="img/dia-1.webp?v=2" alt="Encosta com mato ao amanhecer"><img class="dbg" src="img/dia-2.webp?v=2" alt="Vale glaciário com lagoa"><img class="dbg" src="img/dia-3.webp?v=2" alt="Trilho pela Serra"><img class="dbg" src="img/dia-4.webp?v=2" alt="Serra desfocada em tons quentes"><img class="dbg" src="img/dia-5.webp?v=2" alt="Serra coberta de neve vista de cima"></div>
+<div style="position:absolute;inset:0;z-index:3;pointer-events:none">
+<p class="hero-menu" style="pointer-events:auto">Menu <svg width="21" height="21" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="#fff" stroke-width="1"/></svg></p>
+<img src="img/logo-csl-white.svg" alt="Casa de São Lourenço" style="position:absolute; left:873px; top:25px; width:173px; height:65px; object-fit:contain">
+<img src="img/logo-rc.png" alt="Relais &amp; Châteaux" style="position:absolute; right:53px; top:21px; width:71px; height:73px; object-fit:contain">
+</div>
+<div class="day">
+<div class="dcard" tabindex="0" style="background:#ADA59B"><p class="t">09:00</p><div class="more"><h3>Pequeno-almoço no terraço</h3><span class="b">Ver restaurante</span></div></div>
+<div class="dcard" tabindex="0" style="background:#AD9BA9"><p class="t">10:30</p><div class="more"><h3>Terraço sobre o Vale Glaciário</h3><span class="b">Ver quartos</span></div></div>
+<div class="dcard" tabindex="0" style="background:#B4BCAE"><p class="t">12:00</p><div class="more"><h3>Caminhada pela Serra</h3><span class="b">Ver atividades</span></div></div>
+<div class="dcard" tabindex="0" style="background:#AEBCBC"><p class="t">16:00</p><div class="more"><h3>Spa com vista</h3><span class="b">Ver spa</span></div></div>
+<div class="dcard" tabindex="0" style="background:#AEB5BC"><p class="t">20:00</p><div class="more"><h3>Jantar no Fatiga</h3><span class="b">Ver restaurante</span></div></div>
+</div>
+<p class="sn">Um dia na casa, hora a hora: do pequeno-almoço no terraço ao jantar no Fatiga. Responde à pergunta "o que há para fazer" sem uma lista de atividades. [passar o rato] Cada momento abre-se e leva para a página certa.</p>
+</section>
+
+<section data-id="hoje" data-t="Hoje na casa" class="slide" data-flat data-transition="fade" style="padding:0;background:#FFFFFF">
+<div class="hj" style="left:0;top:185px">
+<p class="hj-k">Hoje na casa</p>
+<p class="hj-w">Sol 6° <svg class="hj-sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6" fill="none" stroke="#000" stroke-width=".8"/><g class="hj-rays"><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4" stroke="#000" stroke-width=".8"/></g></svg></p>
+<div class="hj-line"></div>
+<p class="hj-t">Caminhada guiada na Rota das Faias</p>
+<p class="hj-m">Ponto de encontro: Receção</p>
+<img class="hj-i1" src="img/hoje-1.webp" alt="Duas pessoas a caminhar num trilho de montanha">
+<img class="hj-i2" src="img/hoje-2.webp" alt="">
+</div>
+<p class="sn">Um bloco que muda todos os dias: o tempo lá fora, a atividade do dia e o ponto de encontro. Faz a casa parecer viva.</p>
+</section>
+
+<section data-id="restaurante" data-t="Restaurante" class="slide" data-flat data-transition="fade" style="padding:0;background:#FFFFFF">
+<div class="rs" style="left:152px">
+<img class="rs-prato" src="img/rest-prato.webp" alt="Prato do restaurante sobre mármore">
+<video class="rs-flor" src="img/book-panel.mp4" poster="img/book-poster.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+<p class="rs-txt">Está convidado a descobrir os sabores desta nossa viagem pela gastronomia da região das Beiras, pela sazonalidade dos ingredientes da Montanha, das receitas ancestrais que reinterpretámos.</p>
+<button class="rs-btn" type="button">Reservar</button>
+</div>
+<div class="rs-modal" aria-hidden="true">
+<div class="rs-dim"></div>
+<div class="rs" style="left:152px;pointer-events:none">
+<div class="rs-panel" role="dialog" aria-label="Faça a sua reserva">
+<img class="rs-ceu" src="img/rest-ceu.webp" alt="">
+<img class="rs-chef" src="img/rest-chef.webp" alt="Chef a empratar">
+<p class="rs-eb">Reserva</p>
+<p class="rs-h">Faça a sua reserva</p>
+<button class="rs-x" type="button" aria-label="Fechar"><svg width="17" height="17" viewBox="0 0 17 17"><path d="M8.5 0v17M0 8.5h17" stroke="#000" stroke-width="1" transform="rotate(45 8.5 8.5)"/></svg></button>
+<div class="rs-list">
+<div class="rs-l"><span>Email</span><b>booking@casadesaolourenco.pt</b></div>
+<div class="rs-l"><span>Telefone</span><b>+351 275 249 730</b></div>
+<div class="rs-l"><span>Grupos e eventos</span><b>Pedir proposta</b></div>
+</div>
+</div>
+</div>
+</div>
+<p class="sn">O restaurante tem mais protagonismo e identidade própria, também para quem não está hospedado. [clicar em Reservar] A reserva abre aqui mesmo, com email e telefone.</p>
+</section>
+
+<section data-id="fatiga" data-t="Fatiga, a mesa com sabor a montanha" class="slide" data-flat data-transition="fade" style="padding:0;background:#FFFFFF">
+<div class="ft" style="left:65px">
+<p class="ft-eb">Restaurante Fatiga</p>
+<h2 class="ft-h">Fatiga, a mesa com sabor a montanha</h2>
+<p class="ft-p">Sabores que contam histórias, inspirados na sazonalidade da montanha</p>
+<span class="ft-btn">Conhecer</span>
+<div class="ft-row"><div class="ft-t" style="--c:#ADA59B;width:276px;background:#e7e7e7"><img src="img/fatiga-1.webp?v=3" alt="Prato do Fatiga em cerâmica branca, vista de cima"></div><div class="ft-t" style="--c:#AD9BA9;width:276px;background:#e7e7e7"><img src="img/fatiga-2.webp?v=3" alt="Taça escura com caldo vermelho e rábano fino"></div><div class="ft-t" style="--c:#B4BCAE;width:277px;background:#d9d9d9"><img src="img/fatiga-3.webp?v=3" alt="Prato em cerâmica azul com molho claro"></div><div class="ft-t" style="--c:#AEBCBC;width:276px;background:#e7e7e7"><img src="img/fatiga-4.webp?v=3" alt="Camarão com flores de borragem em taça branca"></div><div class="ft-t" style="--c:#AEB5BC;width:276px;background:#d9d9d9"><img src="img/fatiga-5.webp?v=3" alt="Amêijoas com grão em prato oval"></div></div>
+</div>
+<p class="sn">A página do Fatiga, a mesa com sabor a montanha. Os pratos aparecem como o resto da casa: do desfocado para o nítido.</p>
+</section>
+
+<section data-id="quartos" data-t="Quartos" class="slide" data-flat data-transition="fade" style="padding:0;background:#FFFFFF">
+<div class="qt" style="left:158px">
+<p class="qt-eb">Quartos</p>
+<div class="qt-col"><button class="qt-t on" type="button" data-i="0" style="--c:#B4BCAE"><img src="img/q-t1.webp?v=2" alt="Varanda com cadeiras sobre o vale"></button><button class="qt-t" type="button" data-i="1" style="--c:#AEB5BC"><img src="img/q-t2.webp?v=2" alt="Quarto com cama e janelas para o vale"></button><button class="qt-t" type="button" data-i="2" style="--c:#ADA59B"><img src="img/q-t3.webp?v=2" alt="Suite com cadeira de madeira e obras na parede"></button></div>
+<div class="qt-names"><p class="qt-n on" style="top:247px">Premium Panorama Plus</p><p class="qt-n" style="top:427px">Suite Conforto Montanha</p><p class="qt-n" style="top:607px">Suite Panorama</p></div>
+<div class="qt-big"><img class="qt-b on" src="img/q-b1.webp?v=2" alt="Varanda com cadeiras sobre o vale"><img class="qt-b" src="img/q-b2.webp?v=2" alt="Quarto com cama e janelas para o vale"><img class="qt-b" src="img/q-b3.webp?v=2" alt="Suite com cadeira de madeira e obras na parede"></div>
+<span class="qt-btn">Ver quartos</span>
+</div>
+<p class="sn">Os quartos. [passar o rato nas miniaturas] Ao passar por cada um, muda o nome e a fotografia grande. Mostramos o quarto com a vista, porque a vista é o que se reserva.</p>
+</section>
+
+<section data-id="csl-bento" data-t="Casa de São Lourenço · Destaques" class="slide dark" data-flat data-transition="fade" style="padding:0;background:#000">
+<div class="eb" style="position:absolute;left:40px;top:40px"><span class="eb-dot" style="border-color:#fcfbf8"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif;color:#fcfbf8">Destaques</p><p class="eb-s" style="font-family:'Timeless Serif Light Italic', sans-serif;font-size:24px;color:#fcfbf8">Casa de São Lourenço</p></div>
+<div class="bn">
+<div class="bt bt-hero" style="grid-column:1/3;grid-row:1/3"><img src="img/hero-poster.webp" alt="A Serra vista de cima"><span class="bt-ov"></span><img class="bt-logo" src="img/logo-csl-white.svg" alt=""><p class="bt-big">A Serra inteira,<br><i>vista de cima</i></p></div>
+<div class="bt bt-type"><p class="bt-aa">Aa</p></div>
+<div class="bt bt-pal"><div class="bt-sw"><i style="background:#FFFFFF"></i><i style="background:#B4BCAE"></i><i style="background:#AEB5BC"></i><i style="background:#AEBCBC"></i><i style="background:#AD9BA9"></i><i style="background:#ADA59B"></i><i style="background:#121B15"></i></div></div>
+<div class="bt bt-mo"><p class="bt-mist">A Serra</p></div>
+<div class="bt" style="grid-row:2/4;grid-column:4"><img src="img/q-b3.webp?v=2" alt="Suite com cadeira de madeira"></div>
+<div class="bt" style="grid-column:1/3"><img src="img/home-serra-desf.webp" alt="Textura da Serra desfocada"></div>
+<div class="bt" style="background:#EEECDF"><img src="img/fatiga-wide2.webp" alt="Prato do Fatiga"></div>
+<div class="bt bt-day"><div class="bt-sq"><i style="background:#ADA59B"></i><i style="background:#AD9BA9"></i><i style="background:#B4BCAE"></i><i style="background:#AEBCBC"></i><i style="background:#AEB5BC"></i></div></div>
+</div>
+<p class="sn">Em resumo, São Lourenço: a paisagem, a serif, os pastéis frios, o nevoeiro como movimento, a textura e a mesa.</p>
+</section>
+
+<section data-id="div-cpd" data-t="Casa das Penhas Douradas" class="slide dark" data-transition="fade">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif;color:#fcfbf8">Snapshots</p></div>
+<h1 class="div-title" style="font-size:160px;letter-spacing:-2px;line-height:1">Casa das<br>Penhas Douradas</h1>
+<p class="sn">Passamos à Casa das Penhas Douradas.</p>
+</section>
+
+<section data-id="cpd-nota" data-t="Primeiros apontamentos." class="slide" data-flat data-transition="fade" style="padding:0;background:#EEECDF">
+<div class="eb" style="position:absolute;left:53px;top:43px"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif">Casa das Penhas Douradas</p></div>
+<h2 class="mo-title" style="top:380px;font-family:'Timeless Sans Grotesk Light',Arial,sans-serif;letter-spacing:-1.5px">Primeiros apontamentos.</h2>
+<p class="nt-p">Em 1881, a expedição às Penhas Douradas começou por reconhecer o terreno antes de traçar o mapa. Fazemos o mesmo: este site chega depois de São Lourenço, e o que aqui mostramos são os primeiros apontamentos do caminho, o tom, a cor e o ritmo. O mapa completo desenha-se a seguir.</p>
+<p class="sn">Uma nota antes: este site chega depois de São Lourenço. Como a expedição de 1881, primeiro reconhecemos o terreno. O que mostramos são os primeiros apontamentos: o tom, a cor e o ritmo. O mapa completo desenha-se a seguir.</p>
+</section>
+
+<section data-id="cpd-quartos" data-t="Nenhum é igual." class="slide" data-flat data-transition="fade" style="padding:0;background:#EEECDF">
+<div class="cq-pg"><div class="cq"><div class="cq-hd"><p class="cq-menu">Menu <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="#000" stroke-width="1"/></svg></p><img src="img/logo-cpd.svg" alt="Casa das Penhas Douradas" class="cq-logo"><span class="cq-res">Reservar</span></div>
+<p class="cq-chip">15 quartos &amp; 5 suites</p>
+<h2 class="cq-h">Nenhum é igual.</h2>
+<p class="cq-lede">Adormecer no silêncio da montanha e despertar com o panorama a entrar pelas grandes janelas.</p>
+<img class="cq-i" src="img/cq-1.webp?v=4" alt="Quarto com janela grande para o pinhal" style="left:38px;top:391px;width:453px;height:598px">
+<div class="cq-i" style="left:491px;top:391px;width:454px;height:598px;background:#832A2C"></div>
+<img class="cq-i" src="img/cq-s1.webp?v=4" alt="Banheira de madeira ao ar livre entre os pinheiros" style="left:618px;top:590px;width:200px;height:200px">
+<img class="cq-i" src="img/cq-3.webp?v=4" alt="Varanda com mantas de lã e a fachada vermelha" style="left:945px;top:391px;width:453px;height:598px">
+<p class="cq-cap" style="top:1020px"><b>Quarto Duplo Conforto com Vista Montanha</b> Conforto sereno com vista para a montanha.</p>
+<img class="cq-i" src="img/cq-4.webp?v=4" alt="Janela de sótão aberta para as árvores" style="left:38px;top:1178px;width:453px;height:598px">
+<img class="cq-i" src="img/cq-5.webp?v=4" alt="Cama com manta de xadrez e candeeiro de leitura" style="left:491px;top:1178px;width:454px;height:598px">
+<div class="cq-i" style="left:945px;top:1178px;width:453px;height:598px;background:#CCBEB0"></div>
+<img class="cq-i" src="img/cq-s2.webp?v=4" alt="Cadeirão e secretária no quarto de sótão" style="left:1072px;top:1365px;width:200px;height:200px">
+<p class="cq-cap" style="top:1807px"><b>Suite Junior</b> Conforto e tranquilidade com vista para a Serra.</p>
+</div></div>
+<p class="sn">Os quartos das Penhas Douradas. Nenhum é igual, e a grelha mostra isso: fotografias e blocos de cor da casa, lado a lado. [fazer scroll] O título sobe com calma e as etiquetas revelam-se, como no caminho.</p>
+</section>
+
+<section data-id="galeria" data-t="Galeria" class="slide" data-flat data-transition="fade" style="padding:0;background:#EEECDF">
+<div class="gl">
+<img src="img/cq-1.webp?v=4" alt="Quarto com janela grande para o pinhal" style="position:absolute;left:25px;top:31px;width:673px;height:904px;object-fit:cover">
+<img src="img/gl-1.webp" alt="Piscina interior com janelas para a Serra" style="position:absolute;left:861px;top:206px;width:200px;height:269px;object-fit:cover"><img src="img/gl-2.webp" alt="Secretária e cadeira de madeira escura" style="position:absolute;left:1077px;top:206px;width:200px;height:269px;object-fit:cover"><img src="img/cq-s1.webp?v=4" alt="Banheira de madeira ao ar livre entre os pinheiros" style="position:absolute;left:861px;top:491px;width:200px;height:269px;object-fit:cover"><img src="img/gl-4.webp" alt="Piscina exterior estreita junto ao jardim" style="position:absolute;left:1077px;top:491px;width:200px;height:269px;object-fit:cover">
+<p class="gl-link">Ver as 16 fotografias</p>
+</div>
+<p class="sn">Uma galeria simples: uma fotografia grande, quatro pequenas e o acesso a todas.</p>
+</section>
+
+<section data-id="nubbin-intro" data-t="Nubbin · O ingrediente principal é a Montanha." class="slide" data-flat data-transition="fade" style="padding:0;background:#677B63">
+<img src="img/nb-tex.webp" alt="" style="position:absolute;left:960px;top:0;width:960px;height:1080px;object-fit:cover">
+<div class="nb">
+<p class="nb-t" style="top:274px">O ingrediente principal</p>
+<img src="img/nb-prato.webp" alt="Prato do restaurante visto de cima" style="position:absolute;left:232px;top:341px;width:268px;height:268px">
+<p class="nb-t" style="top:654px">é a Montanha.</p>
+<div style="position:absolute;left:946px;top:341px;width:268px;height:268px;background:#677B63"></div>
+<img src="img/mn-logo.svg" alt="Nubbin" style="position:absolute;left:1026px;top:466px;width:108.82px;height:17.4px">
+</div>
+<p class="sn">O restaurante, o Nubbin. Abre com uma frase: o ingrediente principal é a Montanha.</p>
+</section>
+<section data-id="menu-degust" data-t="Menu degustação" class="slide" data-flat data-transition="fade" style="padding:0;background:#EEECDF">
+<div style="position:absolute;left:0;top:0;width:947px;height:1080px;background:#677B63"></div>
+<div class="mn" style="left:150px">
+<img src="img/mn-logo.svg" alt="Logótipo do restaurante" style="position:absolute;left:287.5px;transform:translateX(-50%);top:142.8px;width:184px;height:30.4px">
+<img src="img/mn-foto.png?v=2" alt="Pratos do menu sobre pedra" style="position:absolute;left:299.5px;transform:translateX(-50%);top:261px;width:393px;height:500px">
+<span class="mn-btn">Reservar</span>
+<div class="mn-tabs"><button type="button">Brunch</button><button type="button" class="on">Almoço</button><button type="button">Jantar</button></div>
+<img src="img/mn-flor.png" alt="" style="position:absolute;left:1140.9px;transform:translateX(-50%);top:279px;width:105px;height:173px">
+<div class="mn-r"><p class="mn-chip">menu degustação</p><p class="mn-list">Requeijão da Serra . Bife Tártaro de Boi . Foie Gras . Cabrito Assado . Bacalhau Confitado com Puré . Carne Barrosã . Mousse de Pera</p><p class="mn-price">120/PP</p></div>
+</div>
+<p class="sn">O menu. [trocar de separador] Brunch, almoço e jantar; ao trocar, a lista revela-se, que é o movimento das Penhas Douradas em pequeno.</p>
+</section>
+
+<section data-id="conceito-chef" data-t="O ingrediente principal é a Montanha." class="slide" data-flat data-transition="fade" style="padding:0;background:#EEECDF">
+<div class="cc ccx">
+<div class="cc-vline"></div>
+<p class="cc-chip">o conceito</p>
+<h2 class="cc-h">O ingrediente<br>principal<br>é a Montanha.</h2>
+<p class="cc-p">Receitas ancestrais das Beiras, reinterpretadas com criatividade e com o que cada estação dá. Cada prato é uma viagem pela gastronomia da região e uma memória de quem a fez antes de nós.</p>
+<div class="cc-hline"></div>
+<div class="cc-rows"><div class="cc-row"><span>A mesa</span><span>Receitas das Beiras, reinterpretadas</span></div><div class="cc-row"><span>A estação</span><span>O menu muda com a Serra</span></div><div class="cc-row"><span>A sala</span><span>Vista quase 360° e teto de estrelas em burel dourado</span></div><div class="cc-row"><span>O território</span><span>Economia local e saber-fazer</span></div></div>
+<img class="cc-prato" src="img/cc-prato3.webp" alt="Prato do restaurante visto de cima">
+<span class="cc-cta" role="button" tabindex="0">Conhecer o chef</span>
+<div class="cc-scrim"></div>
+<div class="cc-panel"><span class="cc-x" role="button" tabindex="0" aria-label="Fechar">Fechar <span aria-hidden="true">×</span></span><div class="cc-in">
+<img src="img/cc-mesa.webp" alt="Pratos servidos sobre pedra" style="position:absolute;left:23px;top:24px;width:389px;height:413px;object-fit:cover">
+<img src="img/cc-chef.webp" alt="O chef de pé junto à janela da sala" style="position:absolute;left:457px;top:24px;width:531px;height:816px;object-fit:cover">
+<p class="cc-chip2" style="left:19px;top:507px">chef executivo</p>
+<p class="cc-name">Miguel Ramos</p>
+<p class="cc-txt" style="top:660px;width:404px">A cozinha de Miguel Ramos parte das receitas das Beiras: o que se fazia em casa, no forno de lenha, com o que cada estação trazia à mesa.<br><br>No Nubbin, essas receitas ganham técnica e leveza, sem perder o sabor de origem. Há pratos que voltam todos os anos e outros que só existem enquanto a estação deixa. É uma cozinha de memória, feita para quem se senta hoje à mesa.</p>
+<p class="cc-q" style="top:965px">Que a montanha suba a esta mesa, onde a memória nos fará regressar.</p>
+<p class="cc-txt" style="top:1110px;width:774px">Cada menu começa no produto: queijo da Serra, cabrito, castanha, cogumelos e ervas da montanha, escolhidos com produtores da região. O que não é da estação não entra na carta.<br><br>A sala acompanha o ritmo da cozinha: poucas mesas, a Serra à janela e tempo para cada prato.</p>
+</div></div>
+</div>
+<p class="sn">O conceito: receitas das Beiras, reinterpretadas, com o que cada estação dá. [clicar em Conhecer o chef] O chef entra num painel por cima da página, sem sair dela. [fazer scroll] E termina numa citação.</p>
+</section>
+<section data-id="cpd-natureza" data-t="A Serra de perto, ao passo de quem a caminha." class="slide" data-flat data-transition="fade" style="padding:0;background:#EEECDF">
+<div class="nt-pg"><div class="nt"><div class="cq-hd"><p class="cq-menu">Menu <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="#000" stroke-width="1"/></svg></p><img src="img/logo-cpd.svg" alt="Casa das Penhas Douradas" class="cq-logo"><span class="cq-res">Reservar</span></div>
+<div class="nt-top"><p class="nt-eb">A natureza</p><h2 class="nt-h">A Serra de perto, ao passo de quem a caminha.</h2></div>
+<p class="nt-txt" style="left:527px;top:350px">Nas Penhas Douradas, a Serra não se vê ao longe: está à porta. Os trilhos começam junto à casa, entre pinheiros, penedos de granito e giesta, e seguem para o planalto e as lagoas.<br><br>Foi assim que a casa nasceu, em 1881, como ponto de partida para conhecer a montanha. Continua a sê-lo: sai-se de manhã, volta-se ao fim do dia, com frio nas mãos e vontade de lareira.</p>
+<div class="nt-band"></div>
+<img class="nt-i" src="img/nt-chef.webp" alt="O chef de pé junto à janela da sala" style="left:164px;top:873px;width:531px;height:816px">
+<img class="nt-i" src="img/nt-prato.webp" alt="Pratos servidos sobre pedra" style="left:744px;top:873px;width:531px;height:816px">
+<div class="nt-chef"><p>chef</p><p>Miguel Ramos</p></div>
+<p class="nt-txt" style="left:518px;top:1944px">À mesa do Nubbin chega o que a Serra dá em cada estação: o queijo e o requeijão, o cabrito, as ervas colhidas por perto. A cozinha parte das receitas das Beiras e reinventa-as sem as esquecer.<br><br>Cada prato é uma forma de contar o lugar a quem chegou há pouco.</p>
+<img class="nt-i" src="img/nt-serra.webp" alt="Trilho entre giestas com a Serra ao fundo" style="left:39px;top:2242px;width:912px;height:1423px">
+<img class="nt-i" src="img/nt-quarto.webp" alt="Quarto ao entardecer com a montanha vista pela janela" style="left:951px;top:2242px;width:449px;height:557px">
+<p class="nt-txt" style="left:518px;top:3748px">Depois de um dia lá fora, a casa recebe devagar: lã nas camas, madeira no chão, janelas abertas para o pinhal. Os quartos são todos diferentes, como os caminhos que levam até eles.<br><br>De manhã, a Serra volta a estar à porta.</p>
+</div></div>
+<p class="sn">Uma página editorial: a Serra de perto, ao passo de quem a caminha. [fazer scroll] A natureza, a mesa e os quartos, contados em sequência, como um caderno de campo.</p>
+</section>
+
+<section data-id="cpd-bento" data-t="Casa das Penhas Douradas · Destaques" class="slide dark" data-flat data-transition="fade" style="padding:0;background:#000">
+<div class="eb" style="position:absolute;left:40px;top:40px"><span class="eb-dot" style="border-color:#fcfbf8"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif;color:#fcfbf8">Destaques</p><p class="eb-s" style="font-family:'Timeless Serif Light Italic', sans-serif;font-size:24px;color:#fcfbf8">Casa das Penhas Douradas</p></div>
+<div class="bn">
+<div class="bt" style="grid-column:1/3;grid-row:1/3;background:#EEECDF"><p class="bt-big" style="left:48px;top:48px;bottom:auto;color:#000;font-family:'Timeless Sans Grotesk Light',Arial,sans-serif;font-size:96px;letter-spacing:-1.5px;line-height:1.05">Nenhum<br>é igual.</p><img src="img/cq-3.webp" alt="Varanda com mantas de lã e a fachada vermelha" style="position:absolute;right:32px;bottom:32px;width:46%;height:72%;object-fit:cover"></div>
+<div class="bt bt-type"><p class="bt-aa" style="font-family:'Timeless Sans Grotesk Light',Arial,sans-serif">Aa</p></div>
+<div class="bt bt-pal"><div class="bt-sw"><i style="background:#EEECDF"></i><i style="background:#DCCBB0"></i><i style="background:#CCBEB0"></i><i style="background:#D9B3A5"></i><i style="background:#BDB89C"></i><i style="background:#677B63"></i><i style="background:#832A2C"></i><i style="background:#2E2C2A"></i></div></div>
+<div class="bt" style="background:#DCCBB0"><div class="mo-wipe cpd" style="background:#D9B3A5"></div><p class="bt-mist" style="font-family:'Timeless Sans Grotesk Light',Arial,sans-serif;animation:none"><span class="mo-word cpd" style="font-size:72px">O trilho</span></p></div>
+<div class="bt" style="grid-row:2/4;grid-column:4"><img src="img/cc-chef.webp" alt="O chef de pé junto à janela da sala"></div>
+<div class="bt" style="grid-column:1/3"><img src="img/cq-5.webp?v=2" alt="Tabuleiro com vinho sobre a cama" style="object-position:50% 65%"></div>
+<div class="bt" style="background:#677B63"><img src="img/mn-foto.png?v=2" alt="Pratos sobre pedra, com a borda rasgada" style="position:absolute;left:50%;top:52%;height:96%;width:auto;transform:translate(-50%,-50%)"></div>
+</div>
+<p class="sn">Em resumo, as Penhas Douradas: a sans como voz, os pastéis quentes com as cores do caminho, e o movimento nos detalhes.</p>
+</section>
+
+<section data-id="duas-casas" data-t="A mesma Serra, duas distâncias." class="slide" data-transition="fade" data-flat style="padding:0;background:#FCFBF8">
+<div class="eb" style="position:absolute;left:53px;top:43px;z-index:2"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif">Sumário</p></div>
+<div class="dd-rule"></div>
+<h2 class="dd-title">A mesma Serra, duas distâncias.</h2>
+<div class="dd-txt" style="left:107px">
+<p class="dd-k">São Lourenço · <i>ao longe</i></p>
+<p class="dd-p" style="font-family:'Timeless Serif Light', Georgia, serif">Panorama e nevoeiro, em pastéis frios. A serif fala primeiro, devagar, com espaço para respirar.</p>
+</div>
+<div class="dd-txt" style="left:1067px">
+<p class="dd-k">Penhas Douradas · <i>de perto</i></p>
+<p class="dd-p" style="font-family:'Timeless Sans Grotesk Light', Arial, sans-serif;letter-spacing:-0.3px">Trilhos e penedos, em pastéis quentes e cores da casa. A sans à frente, solta, como um caderno de campo.</p>
+</div>
+<p class="sn">A mesma Serra, duas distâncias. São Lourenço vê-a ao longe, com calma. As Penhas Douradas vivem-na de perto. Diferentes, mas claramente da mesma família.</p>
+</section>
+
+<section data-id="obrigado" data-t="Obrigado" class="slide dark" data-flat data-transition="fade" style="padding:0;background:#000">
+<div class="cs-wrap"><p class="cs-txt" style="font-size:96px;line-height:1.1">Obrigado. <i>Perguntas?</i></p></div>
+<p class="sn">Obrigado. Ficamos com as vossas perguntas e comentários.</p>
+</section>
+
+<section data-id="pdf" data-t="Descarregar em PDF" class="slide dark no-print">
+<div class="eb"><span class="eb-dot"></span><p class="eb-k" style="font-family:'Timeless Serif Light Italic', sans-serif;color:#fcfbf8">Burel Mountain Hotels</p></div>
+<div style="margin-top:auto;margin-bottom:auto">
+<h2 class="title" style="color:#F5F3EE">Levar a apresentação consigo.</h2>
+<p class="lede" style="color:#B9B4AA;width:auto">A versão em PDF tem todos os slides, para ler offline, imprimir ou partilhar.</p>
+<button class="dl pdf" hidden>Descarregar PDF <span aria-hidden="true">↓</span></button>
+<p class="dl-meta" id="dlmeta">PDF · 45 páginas</p>
+</div>
+<p class="sn">A apresentação fica disponível em PDF para lerem com calma.</p>
+</section>
+</div></div>
+<div class="prog" id="prog"></div>
+<aside class="orador" id="orador" aria-live="polite"><div class="or-top"><span class="or-cnt" id="ocnt"></span><span class="or-time"><b id="otime">00:00</b><button type="button" id="oreset">Repor</button><button type="button" id="oclose">Sair do modo orador</button></span></div><p class="or-now" id="onow"></p><p class="or-sc" id="oscript"></p><p class="or-next" id="onext"></p></aside>
+<aside class="notes" id="notes" aria-live="polite"><p class="meta"><span id="nnext"></span><span>Tempo <b id="ntime">00:00</b></span></p><p class="nt" id="ntext"></p></aside>
+<nav class="ctl" aria-label="Controlos da apresentação">
+  <div class="g">
+    <button id="first" class="hide-s" aria-label="Primeiro slide">⇤</button>
+    <button id="prev" aria-label="Slide anterior">←</button>
+    <span class="cnt" id="cnt" aria-live="polite">1 / 1</span>
+    <button id="next" class="main" aria-label="Slide seguinte">→</button>
+    <button id="last" class="hide-s" aria-label="Último slide">⇥</button>
+  </div>
+  <div class="g">
+    <select id="jump" aria-label="Ir para o slide"></select>
+    <button id="nb" aria-pressed="false" title="Notas (N)">Notas</button><button id="ob" class="hide-s" title="Modo orador (P)" aria-pressed="false">Orador</button><button id="fs" class="hide-s">Ecrã inteiro</button>
+    <button id="pdfb" class="hide-s pdf" hidden>PDF</button>
+  </div>
+</nav>
+
+<script>
+
+{
+  const stage = document.getElementById('stage');
+  const slides = [...stage.querySelectorAll('.slide')];
+  let cur = 0;
+  const titleOf = i => slides[i] ? slides[i].dataset.t : '';
+  slides.forEach((s, i) => s.setAttribute('aria-label', `${i + 1}. ${titleOf(i)}`));
+  document.getElementById('jump').innerHTML = slides.map((s, i) => `<option value="${i}">${i + 1}. ${titleOf(i).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</option>`).join('');
+
+  const fit = () => {
+    const vp = document.getElementById('vp');
+    const s = Math.min(vp.clientWidth / 1920, vp.clientHeight / 1080);
+    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+  };
+
+  let t0 = null, remote = false;
+  const notesEl = document.getElementById('notes');
+  const showNotes = () => {
+    const n = slides[cur] && slides[cur].querySelector('.sn');
+    document.getElementById('ntext').textContent = n ? n.textContent : 'Sem notas para este slide.';
+    const nx = titleOf(cur + 1); document.getElementById('nnext').textContent = nx ? 'A seguir: ' + nx : 'Último slide';
+  };
+  const toggleNotes = on => {
+    on = on === undefined ? !notesEl.classList.contains('on') : on;
+    notesEl.classList.toggle('on', on); document.getElementById('nb').setAttribute('aria-pressed', String(on));
+    document.body.classList.toggle('notes-on', on); fit();
+    if (on && !t0) t0 = Date.now(); showNotes();
+  };
+  setInterval(() => { if (!t0) return; const s = Math.floor((Date.now() - t0) / 1000); document.getElementById('ntime').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 1000);
+  let bc = null; try { bc = new BroadcastChannel('bmh-look-and-feel'); bc.onmessage = e => { if (typeof e.data === 'number') { remote = true; go(e.data); remote = false; } }; } catch (e) {}
+  const go = i => {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, j) => { s.classList.toggle('on', j === cur); s.setAttribute('aria-hidden', j === cur ? 'false' : 'true'); });
+    document.getElementById('cnt').textContent = `${cur + 1} / ${slides.length}`;
+    document.getElementById('jump').value = String(cur);
+    document.getElementById('prog').style.width = `${(cur + 1) / slides.length * 100}%`;
+    document.getElementById('prev').disabled = cur === 0;
+    document.getElementById('next').disabled = cur === slides.length - 1;
+    const h = `#s${cur + 1}`;
+    if (location.hash !== h) { try { history.replaceState(null, '', h); } catch (e) {} }
+    showNotes(); showOr(); if (bc && !remote) { try { bc.postMessage(cur); } catch (e) {} }
+  };
+  const fromHash = () => { const m = /^#s(\d+)$/.exec(location.hash); return m ? +m[1] - 1 : 0; };
+
+  document.getElementById('prev').addEventListener('click', () => go(cur - 1));
+  document.getElementById('next').addEventListener('click', () => go(cur + 1));
+  document.getElementById('first').addEventListener('click', () => go(0));
+  document.getElementById('last').addEventListener('click', () => go(slides.length - 1));
+  document.getElementById('jump').addEventListener('change', e => go(+e.target.value));
+  const fsBtn = document.getElementById('fs');
+  const toggleFs = async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch (e) { fsBtn.textContent = 'Indisponível'; } };
+  fsBtn.addEventListener('click', toggleFs);
+  let ot0 = null;
+  const showOr = () => {
+    if (!document.body.classList.contains('or-on')) return;
+    const n = slides[cur] && slides[cur].querySelector('.sn');
+    document.getElementById('oscript').textContent = n ? n.textContent : 'Sem script para este slide.';
+    document.getElementById('ocnt').textContent = 'Slide ' + (cur + 1) + ' / ' + slides.length;
+    document.getElementById('onow').textContent = titleOf(cur) || '';
+    const nx = titleOf(cur + 1); document.getElementById('onext').textContent = nx ? 'A seguir: ' + nx : 'Último slide';
+  };
+  const isOrWin = /[?&]orador\b/.test(location.search);
+  const openOrador = on => {
+    if (on === undefined && !isOrWin && !document.body.classList.contains('or-on')) {
+      let w = null; try { w = window.open(location.pathname + '?orador#s' + (cur + 1), 'bmh-orador', 'width=1280,height=800'); } catch (e) {}
+      if (w) return;
+    }
+    on = on === undefined ? !document.body.classList.contains('or-on') : on;
+    document.body.classList.toggle('or-on', on); document.getElementById('ob').setAttribute('aria-pressed', String(on));
+    if (on) { toggleNotes(false); if (!ot0) ot0 = Date.now(); }
+    fit(); showOr();
+  };
+  setInterval(() => { if (!ot0) return; const s = Math.floor((Date.now() - ot0) / 1000); document.getElementById('otime').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 1000);
+  document.getElementById('oreset').addEventListener('click', () => { ot0 = Date.now(); document.getElementById('otime').textContent = '00:00'; });
+  document.getElementById('oclose').addEventListener('click', () => openOrador(false));
+  document.getElementById('nb').addEventListener('click', () => toggleNotes());
+  document.getElementById('ob').addEventListener('click', () => openOrador());
+  if (isOrWin) setTimeout(() => openOrador(true), 0);
+  document.addEventListener('fullscreenchange', () => { fsBtn.textContent = document.fullscreenElement ? 'Sair do ecrã inteiro' : 'Ecrã inteiro'; fit(); });
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'SELECT') return;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { if (e.key === 'Enter' && e.target.tagName === 'A') return; e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'p' || e.key === 'P') openOrador();
+    else if (e.key === 'Escape' && document.body.classList.contains('or-on')) openOrador(false);
+  });
+  let sx = null;
+  document.getElementById('vp').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  document.getElementById('vp').addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); sx = null; });
+  window.addEventListener('hashchange', () => go(fromHash()));
+  new ResizeObserver(fit).observe(document.getElementById('vp'));
+  fit(); go(fromHash());
+
+  // Hero video: respect reduced motion
+  {
+    const v = document.querySelector('.hero-video');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    if (v) { const set = () => { if (calm.matches) { v.pause(); v.removeAttribute('autoplay'); } else { v.play().catch(() => {}); } }; set(); calm.addEventListener('change', set); }
+  }
+  // Um dia na casa: one card open at a time, on hover, focus or tap
+  {
+    const cards = [...document.querySelectorAll('.dcard')];
+    const bgs = [...document.querySelectorAll('.day-bg img')];
+    const open = c => {
+      cards.forEach(x => x.classList.toggle('open', x === c));
+      const i = c ? cards.indexOf(c) + 1 : 0;
+      bgs.forEach((b, j) => b.classList.toggle('on', j === i));
+    };
+    cards.forEach(c => {
+      c.addEventListener('mouseenter', () => open(c));
+      c.addEventListener('focus', () => open(c));
+      c.addEventListener('click', () => open(c.classList.contains('open') ? null : c));
+    });
+    const row = document.querySelector('.day');
+    if (row) row.addEventListener('mouseleave', () => open(null));
+  }
+  // Editorial page: scroll moves the page down to the framed photo, then the photo grows to fill the screen
+  {
+    const g = document.querySelector('.grow');
+    if (g) {
+      const sl = g.closest('.slide'), pg = sl.querySelector('.pg');
+      const MAXY = 2197 - 1080, G = 900, TOP = 1193;
+      const A = {l:712,t:TOP-MAXY,w:496,h:633,b:13}, B = {l:0,t:0,w:1920,h:1080,b:0};
+      let v = 0, q = 0, raf = 0;
+      const ease = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2;
+      const draw = () => {
+        q += (v - q) * 0.12; if (Math.abs(v - q) < 0.5) q = v;
+        const y = Math.min(q, MAXY), gp = Math.max(0, q - MAXY) / G;
+        pg.style.transform = 'translateY(' + (-y) + 'px)';
+        if (gp <= 0) Object.assign(g.style, {left:A.l+'px', top:(TOP-y)+'px', width:A.w+'px', height:A.h+'px', borderWidth:A.b+'px'});
+        else { const e = ease(gp), m = k => A[k] + (B[k] - A[k]) * e;
+          Object.assign(g.style, {left:m('l')+'px', top:m('t')+'px', width:m('w')+'px', height:m('h')+'px', borderWidth:m('b')+'px'}); }
+        sl.classList.toggle('full', v >= MAXY + G * 0.98 && gp > 0.9);
+        raf = q !== v ? requestAnimationFrame(draw) : 0;
+      };
+      const set = n => { v = Math.min(MAXY + G, Math.max(0, n)); if (!raf) raf = requestAnimationFrame(draw); };
+      sl.addEventListener('wheel', e => { e.preventDefault(); set(v + e.deltaY); }, { passive: false });
+      let ty = null;
+      sl.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+      sl.addEventListener('touchmove', e => { if (ty == null) return; const y = e.touches[0].clientY; set(v + (ty - y) * 1.6); ty = y; }, { passive: true });
+      new MutationObserver(() => { if (!sl.classList.contains('on')) { v = q = 0; draw(); } }).observe(sl, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+  // Hero: hamburger opens the menu panel; click outside or Esc closes it
+  {
+    const hm = document.querySelector('.hm'), btn = document.querySelector('.hero-menu');
+    if (hm && btn) {
+      const set = o => { hm.classList.toggle('open', o); hm.setAttribute('aria-hidden', !o); };
+      btn.addEventListener('click', e => { e.stopPropagation(); set(!hm.classList.contains('open')); });
+      btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(true); } });
+      hm.querySelector('.hm-dim').addEventListener('click', () => set(false));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && hm.classList.contains('open')) { e.stopPropagation(); set(false); } }, true);
+      const sl = hm.closest('.slide');
+      new MutationObserver(() => { if (!sl.classList.contains('on')) set(false); }).observe(sl, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+  // Hero: clicking the booking bar opens the date picker (Figma 164:738)
+  {
+    const bar = document.querySelector('#stage .book'), bk = document.querySelector('.bk');
+    if (bar && bk) {
+      const sl = bk.closest('.slide'), cal = bk.querySelector('.bk-cal');
+      const MES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+      let y = 2026, m = 11, ci = null, co = null;
+      const key = d => d.getFullYear()*10000 + d.getMonth()*100 + d.getDate();
+      const fmt = d => String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + '/' + d.getFullYear();
+      const fields = { in: bar.querySelector('[data-k="in"] .v'), out: bar.querySelector('[data-k="out"] .v') };
+      const render = () => {
+        const first = new Date(y, m, 1), start = new Date(y, m, 1 - ((first.getDay() + 6) % 7));
+        let h = '<div class="mh"><span>' + MES[m] + ' ' + y + '</span><span><button data-n="-1" aria-label="Mês anterior">‹</button><button data-n="1" aria-label="Mês seguinte">›</button></span></div>';
+        h += '<div class="dw">' + ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(d => '<span>' + d + '</span>').join('') + '</div><div class="dd">';
+        for (let i = 0; i < 42; i++) {
+          const d = new Date(start); d.setDate(start.getDate() + i);
+          const k = key(d), out = d.getMonth() !== m;
+          let c = out ? 'o' : '';
+          if (!out && ci && (k === key(ci) || (co && k === key(co)))) c = 's';
+          else if (!out && ci && co && k > key(ci) && k < key(co)) c = 'r';
+          h += '<span class="' + c + '" data-t="' + d.getTime() + '">' + d.getDate() + '</span>';
+        }
+        cal.innerHTML = h + '</div>';
+      };
+      const vid = bk.querySelector('video'), hero = sl.querySelector('.hero-video');
+      const open = o => {
+        sl.classList.toggle('bko', o); bk.setAttribute('aria-hidden', !o);
+        if (o) { render(); vid && vid.play().catch(() => {}); hero && hero.pause(); }
+        else { vid && vid.pause(); if (hero && sl.classList.contains('on') && !matchMedia('(prefers-reduced-motion: reduce)').matches) hero.play().catch(() => {}); }
+      };
+      bar.addEventListener('click', e => { if (!e.target.closest('.go')) open(true); });
+      bk.querySelector('.bk-dim').addEventListener('click', () => open(false));
+      cal.addEventListener('click', e => {
+        const n = e.target.closest('button'); if (n) { m += +n.dataset.n; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } render(); return; }
+        const t = e.target.closest('.dd span:not(.o)'); if (!t) return;
+        const d = new Date(+t.dataset.t);
+        if (!ci || co || key(d) <= key(ci)) { ci = d; co = null; } else co = d;
+        fields.in.textContent = ci ? fmt(ci) : 'dd/mm/aaaa'; fields.out.textContent = co ? fmt(co) : 'dd/mm/aaaa';
+        render();
+      });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && sl.classList.contains('bko')) { e.stopPropagation(); open(false); } }, true);
+      new MutationObserver(() => { if (!sl.classList.contains('on') && sl.classList.contains('bko')) open(false); }).observe(sl, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+  // Restaurante: "Reservar" opens the contact panel
+  {
+    const sl = document.querySelector('[data-id="restaurante"]');
+    if (sl) {
+      const set = o => { sl.classList.toggle('rso', o); sl.querySelector('.rs-modal').setAttribute('aria-hidden', !o); };
+      sl.querySelector('.rs-btn').addEventListener('click', () => set(true));
+      sl.querySelector('.rs-x').addEventListener('click', () => set(false));
+      sl.querySelector('.rs-dim').addEventListener('click', () => set(false));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && sl.classList.contains('rso')) { e.stopPropagation(); set(false); } }, true);
+      new MutationObserver(() => { if (!sl.classList.contains('on') && sl.classList.contains('rso')) set(false); }).observe(sl, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+  // Quartos: hovering a thumbnail shows its name and swaps the large photo
+  {
+    const q = document.querySelector('.qt');
+    if (q) {
+      const ts = [...q.querySelectorAll('.qt-t')], ns = [...q.querySelectorAll('.qt-n')], bs = [...q.querySelectorAll('.qt-big img')];
+      const show = i => { ts.forEach((t, j) => t.classList.toggle('on', j === i)); ns.forEach((n, j) => n.classList.toggle('on', j === i)); bs.forEach((b, j) => b.classList.toggle('on', j === i)); };
+      ts.forEach((t, i) => { t.addEventListener('mouseenter', () => show(i)); t.addEventListener('focus', () => show(i)); t.addEventListener('click', () => show(i)); });
+      q.querySelector('.qt-col').addEventListener('mouseleave', () => show(0));
+    }
+  }
+  // CPD quartos: wheel/touch scrolls the page
+  {
+    const sl = document.querySelector('[data-id="cpd-quartos"]');
+    if (sl) {
+      const pg = sl.querySelector('.cq-pg'), MAX = 2492 - 1080;
+      let v = 0, q = 0, raf = 0;
+      const draw = () => { q += (v - q) * 0.14; if (Math.abs(v - q) < 0.5) q = v; pg.style.transform = 'translateY(' + (-q) + 'px)'; raf = q !== v ? requestAnimationFrame(draw) : 0; };
+      const set = n => { v = Math.min(MAX, Math.max(0, n)); if (!raf) raf = requestAnimationFrame(draw); };
+      sl.addEventListener('wheel', e => { e.preventDefault(); set(v + e.deltaY); }, { passive: false });
+      let ty = null;
+      sl.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+      sl.addEventListener('touchmove', e => { if (ty == null) return; const y = e.touches[0].clientY; set(v + (ty - y) * 1.6); ty = y; }, { passive: true });
+      new MutationObserver(() => { if (!sl.classList.contains('on')) { v = q = 0; draw(); } }).observe(sl, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+  // Menu degustação: tabs
+  document.querySelectorAll('.mn-tabs').forEach(t => t.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; t.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }));
+  // CPD natureza: wheel/touch scrolls the page
+  {
+    const sl = document.querySelector('[data-id="cpd-natureza"]');
+    if (sl) {
+      const pg = sl.querySelector('.nt-pg'), MAX = 5431 - 1080;
+      let v = 0, q = 0, raf = 0;
+      const draw = () => { q += (v - q) * 0.14; if (Math.abs(v - q) < 0.5) q = v; pg.style.transform = 'translateY(' + (-q) + 'px)'; raf = q !== v ? requestAnimationFrame(draw) : 0; };
+      const set = n => { v = Math.min(MAX, Math.max(0, n)); if (!raf) raf = requestAnimationFrame(draw); };
+      sl.addEventListener('wheel', e => { e.preventDefault(); set(v + e.deltaY); }, { passive: false });
+      let ty = null;
+      sl.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+      sl.addEventListener('touchmove', e => { if (ty == null) return; const y = e.touches[0].clientY; set(v + (ty - y) * 1.6); ty = y; }, { passive: true });
+      new MutationObserver(() => { if (!sl.classList.contains('on')) { v = q = 0; draw(); } }).observe(sl, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+  // Conceito: "Conhecer o chef" opens the chef panel (slides in), wheel scrolls it, close via button, scrim or Esc
+  {
+    const sl = document.querySelector('[data-id="conceito-chef"]');
+    if (sl) {
+      const pn = sl.querySelector('.cc-panel'), inn = sl.querySelector('.cc-in'), sc = sl.querySelector('.cc-scrim');
+      const MAX = 1315 - 810, io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      let v = 0, q = 0, raf = 0, st = 0, tm = 0, isOpen = false;
+      const pos = o => { pn.style.transform = 'translateX(' + ((1 - o) * 100) + '%)'; sc.style.opacity = o; };
+      const tween = (from, to) => { cancelAnimationFrame(tm); const t0 = performance.now(); const f = now => { const t = Math.min(1, (now - t0) / 800); st = from + (to - from) * io(t); pos(st); if (t < 1) tm = requestAnimationFrame(f); }; tm = requestAnimationFrame(f); };
+      const draw = () => { q += (v - q) * 0.14; if (Math.abs(v - q) < 0.5) q = v; inn.style.transform = 'translateY(' + (-q / 1.3333) + 'px)'; raf = q !== v ? requestAnimationFrame(draw) : 0; };
+      const set = n => { v = Math.min(MAX * 1.3333, Math.max(0, n)); if (!raf) raf = requestAnimationFrame(draw); };
+      const open = () => { if (isOpen) return; isOpen = true; v = q = 0; draw(); sc.classList.add('open'); tween(st, 1); };
+      const close = () => { if (!isOpen) return; isOpen = false; sc.classList.remove('open'); tween(st, 0); };
+      const key = (el, fn) => { el.addEventListener('click', e => { e.stopPropagation(); fn(); }); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }); };
+      key(sl.querySelector('.cc-cta'), open); key(sl.querySelector('.cc-x'), close);
+      sc.addEventListener('click', close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen && sl.classList.contains('on')) close(); });
+      sl.addEventListener('wheel', e => { if (!isOpen) return; e.preventDefault(); set(v + e.deltaY); }, { passive: false });
+      let ty = null;
+      sl.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+      sl.addEventListener('touchmove', e => { if (ty == null || !isOpen) return; const y = e.touches[0].clientY; set(v + (ty - y) * 1.6); ty = y; }, { passive: true });
+      const reset = () => { cancelAnimationFrame(tm); isOpen = false; st = 0; sc.classList.remove('open'); pos(0); v = q = 0; draw(); };
+      reset();
+      new MutationObserver(() => { if (!sl.classList.contains('on')) reset(); }).observe(sl, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+  // CPD motion: elements wipe in as they come into view (ease-in-out, .8s)
+  {
+    const IDS = ['cpd-nota','cpd-quartos','galeria','nubbin-intro','menu-degust','conceito-chef','cpd-natureza'];
+    const COLS = ['#DCCBB0','#D9B3A5','#BDB89C','#CCBEB0'];
+    const TXT = '.eb,h1,h2,p:not(.sn),.cc-row,.mn-tabs,.mn-btn,.nt-chef,.cc-hline,.cc-vline,.nb-t,.cc-chip,.cc-chip2,.mn-chip';
+    const SLIDE = 'h1,h2,.cc-h,.nt-h,.mo-title';
+    const WIPE = '.cq-chip,.mn-chip,.cc-chip,.cc-chip2,.nt-eb,.cc-hline';
+    IDS.forEach(id => {
+      const sl = document.querySelector('[data-id="' + id + '"]'); if (!sl) return;
+      const scope = id === 'chef' ? sl.querySelector('.cc-panel') : sl;
+      const inPanel = el => id !== 'chef' && el.closest('.cc-panel');
+      let items = [];
+      const cands = [...scope.querySelectorAll(TXT)].filter(el => !inPanel(el) && !el.closest('.sn') && !el.closest('.cq-hd'));
+      const tx = cands.filter(el => !cands.some(o => o !== el && o.contains(el)));
+      tx.forEach(el => { el.classList.add(el.matches(SLIDE) ? 'mx-t' : el.matches(WIPE) ? 'mx-r' : el.matches('.cc-vline') ? 'mx-v' : 'mx-f'); items.push({ el, parts: [el] }); });
+      let ci = 0;
+      [].forEach(el => {
+        if (inPanel(el) || tx.some(t => t.contains(el)) || el.closest('.cq-hd')) return;
+        const src = el.getAttribute('src') || '';
+        if (/\.(png|svg)/.test(src) || el.classList.contains('cc-prato')) { el.classList.add('mx-f'); items.push({ el, parts: [el] }); return; }
+        el.classList.add('mx-w'); items.push({ el, parts: [el] }); return;
+        const bar = document.createElement('div'); bar.className = 'mx-bar';
+        bar.style.background = COLS[ci++ % COLS.length];
+        el.after(bar); el.classList.add('mx-i'); items.push({ el, parts: [el, bar], bar });
+      });
+      let raf = 0, first = true;
+      const tick = () => {
+        const R = sl.getBoundingClientRect(), lim = R.bottom - R.height * 0.08;
+        const batch = items.filter(it => !it.done).map(it => ({ it, r: it.el.getBoundingClientRect() }))
+          .filter(o => o.r.width > 0 && o.r.top < lim && o.r.bottom > R.top).sort((a, b) => a.r.top - b.r.top || a.r.left - b.r.left);
+        batch.forEach((o, i) => { o.it.done = true; const b = o.it.bar, e = o.it.el; if (b) { b.style.left = e.offsetLeft + 'px'; b.style.top = e.offsetTop + 'px'; b.style.width = e.offsetWidth + 'px'; b.style.height = e.offsetHeight + 'px'; } const d = (first ? 0.15 : 0) + (o.it.el.classList.contains('mx-w') ? 0.2 : 0); o.it.parts.forEach(p => { p.style.setProperty('--d', d + 's'); p.classList.add('in'); }); });
+        if (batch.length) first = false;
+        raf = requestAnimationFrame(tick);
+      };
+      const reset = () => { cancelAnimationFrame(raf); raf = 0; first = true; items.forEach(it => { it.done = false; it.parts.forEach(p => p.classList.remove('in')); }); };
+      new MutationObserver(() => { if (sl.classList.contains('on')) { if (!raf) raf = requestAnimationFrame(tick); } else reset(); }).observe(sl, { attributes: true, attributeFilter: ['class'] });
+      if (sl.classList.contains('on')) raf = requestAnimationFrame(tick);
+    });
+    // menu tabs: the list wipes out and back in
+    document.querySelectorAll('.mn-tabs').forEach(t => t.addEventListener('click', () => { const l = t.parentNode.querySelector('.mn-r'); if (!l) return; l.classList.remove('mx-r', 'in'); void l.offsetWidth; l.style.setProperty('--d', '0s'); l.classList.add('mx-r', 'in'); }));
+  }
+  // controls: show on pointer near the bottom or keyboard use, hide after a pause
+  {
+    const c = document.querySelector('.ctl'); let t = 0;
+    const show = () => { c.classList.add('show'); clearTimeout(t); t = setTimeout(() => c.classList.remove('show'), 2200); };
+    document.addEventListener('mousemove', e => { if (e.clientY > innerHeight - 140) show(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Tab') show(); });
+    document.addEventListener('touchstart', show, { passive: true });
+  }
+  // PDF via the downloads capability
+  (async () => {
+    let dl = null;
+    try { dl = await (window.claude && claude.use ? claude.use('downloads') : null); } catch (e) {}
+    if (!dl) {
+      document.querySelectorAll('.pdf').forEach(b => { b.hidden = false; b.addEventListener('click', () => { const a = document.createElement('a'); a.href = 'look-and-feel.pdf'; a.download = 'Burel Mountain Hotels - Look and Feel.pdf'; document.body.appendChild(a); a.click(); a.remove(); }); });
+      return;
+    }
+    document.querySelectorAll('.pdf').forEach(b => {
+      b.hidden = false;
+      b.addEventListener('click', async () => {
+        try {
+          const r = await fetch('look-and-feel.pdf'); const blob = await r.blob();
+          await dl.save({ filename: 'Burel Mountain Hotels - Look and Feel.pdf', data: blob });
+        } catch (e) { if (e && e.code !== 'declined') document.getElementById('dlmeta').textContent = 'Não foi possível descarregar agora. Tenta de novo.'; }
+      });
+    });
+  })();
+}
+</script>
+</body>
+</html>
