@@ -1,6 +1,6 @@
 {
-  "versao": "V3",
-  "atualizado": "2026-11-16",
+  "versao": "V4",
+  "atualizado": "2026-12-15",
   "inicio": "2026-11-16",
   "fim": "2027-07-12",
   "fechos": [
@@ -49,18 +49,25 @@
       "feito": true,
       "aprovacoes": [
         {
-          "data": "2026-12-16",
+          "data": "2026-12-18",
           "nome": "Protótipo CSL",
           "feito": false
         }
       ],
       "feedback": {
         "data": "2026-12-10",
-        "feito": false
-      }
+        "feito": true
+      },
+      "entregas": [
+        {
+          "data": "2026-12-15",
+          "nome": "Wireframes revistos com o vosso feedback",
+          "feito": false
+        }
+      ]
     },
     {
-      "data": "2026-12-17",
+      "data": "2026-12-22",
       "hotel": "CSL",
       "tema": "Direção de arte CSL",
       "detalhe": "Snapshots da direção de arte, antes de ser aplicada a qualquer página.",

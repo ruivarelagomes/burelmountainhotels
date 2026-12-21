@@ -221,7 +221,7 @@ footer .fc{display:inline-flex;flex-wrap:wrap;gap:8px 24px}
 
     /* próximo passo */
     const ev = [];
-    D.reunioes.forEach(r => { ev.push({ data: r.data, f: r.feito, txt: `Reunião · ${r.tema}` }); r.aprovacoes.forEach(a => ev.push({ data: a.data, f: a.feito, txt: `Aprovação · ${a.nome}` })); });
+    D.reunioes.forEach(r => { ev.push({ data: r.data, f: r.feito, txt: `Reunião · ${r.tema}` }); (r.entregas || []).forEach(x => ev.push({ data: x.data, f: x.feito, txt: `Entrega · ${x.nome}` })); r.aprovacoes.forEach(a => ev.push({ data: a.data, f: a.feito, txt: `Aprovação · ${a.nome}` })); });
     D.sprints.forEach(s => s.datas.forEach(x => ev.push({ data: x.data, f: x.feito, txt: `${x.nome} · ${s.id} ${s.hotel}` })));
     D.marcos.forEach(m => ev.push({ data: m.data, f: m.feito, txt: m.nome }));
     ev.sort((a, b) => a.data.localeCompare(b.data));
@@ -269,10 +269,11 @@ footer .fc{display:inline-flex;flex-wrap:wrap;gap:8px 24px}
       const ap = r.aprovacoes.length
         ? r.aprovacoes.map(a => `<div><span>${esc(a.nome)}</span><span>${dia(a.data)} ${curto(a.data)}${st(a.data, a.feito)}</span></div>`).join('')
         : '<div><span>Sem aprovação</span></div>';
+      const ent = (r.entregas || []).length ? '<div class="h"><span>Entrega Casulo</span></div>' + r.entregas.map(x => `<div><span>${esc(x.nome)}</span><span>${dia(x.data)} ${curto(x.data)}${st(x.data, x.feito)}</span></div>`).join('') : '';
       const allDone = r.feito && r.aprovacoes.every(a => a.feito);
       li += `<li class="${allDone ? 'done' : ''}"><div class="d">${curto(r.data)}<span>${dia(r.data)}</span></div>` +
         `<div class="t">${esc(r.tema)}<span class="tag ${cls(r.hotel)}">${r.hotel}</span>${st(r.data, r.feito)}<p>${esc(r.detalhe)}</p></div>` +
-        `<div class="ap"><div class="h"><span>Aprovação por escrito</span></div>${ap}</div></li>`;
+        `<div class="ap">${ent}<div class="h"><span>Aprovação por escrito</span></div>${ap}</div></li>`;
     });
     const dz = D.marcos.find(x => x.hotel === 'Ambos');
     if (dz) li += `<li class="end${dz.feito ? ' done' : ''}"><div class="d">${curto(dz.data)}<span>${dia(dz.data)}</span></div><div class="t">${esc(dz.nome)}${st(dz.data, dz.feito)}</div><div></div></li>`;
