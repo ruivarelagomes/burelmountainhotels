@@ -163,7 +163,7 @@ footer .in{display:flex;align-items:center;gap:12px;font-size:15px}
   const hubP = fetch('hub.json').then(r => r.json());
   hubP.then(H => {
     FB = (H.feedback || []).filter(f => !f.fechado);
-    document.getElementById('fb').innerHTML = FB.map(f => `<div class="fb"><p><b>O vosso feedback</b> · ${esc(f.nome)} · ${f.prazo >= hoje ? 'até ' + dia(f.prazo) + ' ' + curto(f.prazo) : 'em falta desde ' + dia(f.prazo) + ' ' + curto(f.prazo)}</p><a href="${esc(f.url)}" target="_blank" rel="noopener">Dar feedback <span aria-hidden="true">↗</span></a></div>`).join('');
+    document.getElementById('fb').innerHTML = FB.map(f => `<div class="fb"><p><b>O vosso feedback</b> · ${esc(f.nome)} ${f.prazo >= hoje ? ' · até ' + dia(f.prazo) + ' ' + curto(f.prazo) : ''}</p><a href="${esc(f.url)}" target="_blank" rel="noopener">Dar feedback <span aria-hidden="true">↗</span></a></div>`).join('');
     document.getElementById('sub').textContent = H.subtitulo || '';
     if (H.versao) document.getElementById('pver').textContent = H.versao;
     const last = l => (l.historico || []).reduce((m, h) => h.data > m ? h.data : m, '');
