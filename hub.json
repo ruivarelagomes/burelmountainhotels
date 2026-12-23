@@ -71,14 +71,14 @@
   ],
   "apresentacoes": [
     {
-      "nome": "Look & Feel · Casa de São Lourenço",
+      "nome": "Look & Feel",
       "data": "2026-12-23",
       "url": "look-and-feel/",
       "historico": [
         {
           "versao": "V1",
           "data": "2026-12-23",
-          "nota": "Direção de arte da Casa de São Lourenço."
+          "nota": "Direção de arte da Casa de São Lourenço, com um primeiro olhar sobre a Casa das Penhas Douradas."
         }
       ]
     },
@@ -126,7 +126,7 @@
       "versao": "V14",
       "data": "2026-12-23",
       "notas": [
-        "Apresentação Look & Feel da Casa de São Lourenço no hub"
+        "Apresentação Look & Feel no hub (CSL, com um primeiro olhar sobre a CPD)"
       ]
     },
     {
