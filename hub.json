@@ -8,9 +8,15 @@
       "url": "calendario/",
       "historico": [
         {
+          "versao": "V5",
+          "data": "2026-12-23",
+          "nota": "Direção de arte da CSL apresentada a 22 dez. Wireframes revistos marcados como entregues."
+        },
+        {
           "versao": "V4",
           "data": "2026-12-15",
-          "nota": "Wireframes revistos entregues a 15 dez. Feedback e aprovação do protótipo até sex 18 dez. Direção de arte da CSL passa para ter 22 dez."
+          "nota": "Wireframes revistos entregues a 15 dez. Feedback e aprovação do protótipo até sex 18 dez. Direção de arte da CSL passa para ter 22 dez.",
+          "url": "calendario-v4/"
         },
         {
           "versao": "V3",
@@ -72,7 +78,7 @@
   "apresentacoes": [
     {
       "nome": "Look & Feel",
-      "data": "2026-12-23",
+      "data": "2026-12-22",
       "url": "look-and-feel/",
       "historico": [
         {
@@ -118,7 +124,8 @@
     {
       "nome": "Protótipo CSL",
       "prazo": "2026-12-10",
-      "url": "https://docs.google.com/forms/d/e/1FAIpQLSeJYZHq2c87uSnthgyaEJmMGMLzzzgcY-s3KbspGe0KhwRN-w/viewform"
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSeJYZHq2c87uSnthgyaEJmMGMLzzzgcY-s3KbspGe0KhwRN-w/viewform",
+      "fechado": true
     }
   ],
   "registo": [
@@ -126,7 +133,9 @@
       "versao": "V14",
       "data": "2026-12-23",
       "notas": [
-        "Apresentação Look & Feel no hub (CSL, com um primeiro olhar sobre a CPD)"
+        "Apresentação Look & Feel no hub (CSL, com um primeiro olhar sobre a CPD)",
+        "Calendário V5: direção de arte da CSL apresentada a 22 dez",
+        "Formulário de feedback do protótipo CSL v4 sempre visível no topo"
       ]
     },
     {
