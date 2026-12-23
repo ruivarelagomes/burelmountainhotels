@@ -116,6 +116,12 @@
   "versao": "V14",
   "feedback": [
     {
+      "nome": "Direção de arte CSL · feedback e aprovação",
+      "prazo": "2026-12-23",
+      "aprovacao": "Direção de arte CSL",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSeKiWqatfdfOnUMACz2b83W0y_qnVOXuCfXDoh2LMfZtXnpnw/viewform"
+    },
+    {
       "nome": "Protótipo CSL v4 · pontos a validar e aprovação",
       "prazo": "2026-12-18",
       "aprovacao": "Protótipo CSL",
@@ -135,7 +141,8 @@
       "notas": [
         "Apresentação Look & Feel no hub (CSL, com um primeiro olhar sobre a CPD)",
         "Calendário V5: direção de arte da CSL apresentada a 22 dez",
-        "Formulário de feedback do protótipo CSL v4 sempre visível no topo"
+        "Formulário de feedback do protótipo CSL v4 sempre visível no topo",
+        "Formulário de feedback da direção de arte CSL"
       ]
     },
     {
