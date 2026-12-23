@@ -118,7 +118,8 @@
     {
       "nome": "Protótipo CSL",
       "prazo": "2026-12-10",
-      "url": "https://docs.google.com/forms/d/e/1FAIpQLSeJYZHq2c87uSnthgyaEJmMGMLzzzgcY-s3KbspGe0KhwRN-w/viewform"
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSeJYZHq2c87uSnthgyaEJmMGMLzzzgcY-s3KbspGe0KhwRN-w/viewform",
+      "fechado": true
     }
   ],
   "registo": [
