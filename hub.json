@@ -51,18 +51,6 @@
       ]
     },
     {
-      "nome": "Protótipo · Casa das Penhas Douradas",
-      "nota": "Wireframes navegáveis do site da CPD",
-      "url": "prototipos/cpd/",
-      "historico": [
-        {
-          "versao": "V1",
-          "data": "2026-12-23",
-          "nota": "Primeira versão publicada."
-        }
-      ]
-    },
-    {
       "nome": "Mapa do site · Casa de São Lourenço",
       "nota": "Cada caixa abre a página no protótipo.",
       "url": "mapa-v2/",
@@ -90,7 +78,7 @@
         {
           "versao": "V1",
           "data": "2026-12-23",
-          "nota": "Direção de arte das duas casas, com snapshots da CSL e primeiros apontamentos da CPD."
+          "nota": "Direção de arte da Casa de São Lourenço, com um primeiro olhar sobre a Casa das Penhas Douradas."
         }
       ]
     },
@@ -138,8 +126,7 @@
       "versao": "V14",
       "data": "2026-12-23",
       "notas": [
-        "Apresentação Look & Feel no hub",
-        "Protótipo da Casa das Penhas Douradas no hub"
+        "Apresentação Look & Feel no hub (CSL, com um primeiro olhar sobre a CPD)"
       ]
     },
     {
