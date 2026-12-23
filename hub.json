@@ -10,7 +10,7 @@
         {
           "versao": "V5",
           "data": "2026-12-23",
-          "nota": "Direção de arte da CSL apresentada a 22 dez. Wireframes revistos marcados como entregues."
+          "nota": "Direção de arte da CSL apresentada a 22 dez; feedback e aprovação até 31 dez. Wireframes revistos marcados como entregues."
         },
         {
           "versao": "V4",
@@ -117,7 +117,7 @@
   "feedback": [
     {
       "nome": "Direção de arte CSL · feedback e aprovação",
-      "prazo": "2026-12-23",
+      "prazo": "2026-12-31",
       "aprovacao": "Direção de arte CSL",
       "url": "https://docs.google.com/forms/d/e/1FAIpQLSeKiWqatfdfOnUMACz2b83W0y_qnVOXuCfXDoh2LMfZtXnpnw/viewform"
     },
